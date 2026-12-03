@@ -1,0 +1,260 @@
+{
+  "Tegami/App/TegamiApp.swift": {
+    "mtime": 1796334961.957597,
+    "seen": 1796335387.850902,
+    "ast_hash": "fa32308eebb0a23773ac2a8a3e598e54",
+    "semantic_hash": ""
+  },
+  "Tegami/Models/Explanation.swift": {
+    "mtime": 1796333753.164615,
+    "seen": 1796335387.850912,
+    "ast_hash": "e369bed3e9be1e2768143caf1d7df02f",
+    "semantic_hash": ""
+  },
+  "Tegami/Models/Letter.swift": {
+    "mtime": 1796333886.1207538,
+    "seen": 1796335387.8509161,
+    "ast_hash": "3b13373996b6856ba7acd2e720e44bea",
+    "semantic_hash": ""
+  },
+  "Tegami/Paywall/PaywallView.swift": {
+    "mtime": 1796334961.9722397,
+    "seen": 1796335387.8509178,
+    "ast_hash": "28d4b182a6717129ed44694deaf64695",
+    "semantic_hash": ""
+  },
+  "Tegami/Resources/Assets.xcassets/AccentColor.colorset/Contents.json": {
+    "mtime": 1796334313.8278947,
+    "seen": 1796335387.85092,
+    "ast_hash": "0f19f945c29b216b8c43143ed46607cd",
+    "semantic_hash": ""
+  },
+  "Tegami/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1796334313.8415372,
+    "seen": 1796335387.8509219,
+    "ast_hash": "cec0d5d363589096eb82f3892e072135",
+    "semantic_hash": ""
+  },
+  "Tegami/Resources/Assets.xcassets/Contents.json": {
+    "mtime": 1796334313.82439,
+    "seen": 1796335387.850923,
+    "ast_hash": "6f266f38436c1b8465f1c0b241ffd07e",
+    "semantic_hash": ""
+  },
+  "Tegami/Resources/Assets.xcassets/LaunchBackground.colorset/Contents.json": {
+    "mtime": 1796334313.8373032,
+    "seen": 1796335387.850925,
+    "ast_hash": "8358ec4bdd1d3d735e08a19ccae2b30b",
+    "semantic_hash": ""
+  },
+  "Tegami/Result/ResultView.swift": {
+    "mtime": 1796335185.7306478,
+    "seen": 1796335387.8509262,
+    "ast_hash": "3dbfaf0df5ae4e0198984bf7952ecb5a",
+    "semantic_hash": ""
+  },
+  "Tegami/Scan/ScanFlow.swift": {
+    "mtime": 1796334961.9694326,
+    "seen": 1796335387.850928,
+    "ast_hash": "0eb8a75ee1106f16af5365c0001b03ce",
+    "semantic_hash": ""
+  },
+  "Tegami/Services/ExplainClient.swift": {
+    "mtime": 1796334770.5079193,
+    "seen": 1796335387.85093,
+    "ast_hash": "a452ac3c95c46cd1b5b37799f2195e09",
+    "semantic_hash": ""
+  },
+  "Tegami/Services/Firebase.swift": {
+    "mtime": 1796333888.7899723,
+    "seen": 1796335387.850932,
+    "ast_hash": "e7ea29b06e8ed9fc071e8f0307ebe9d1",
+    "semantic_hash": ""
+  },
+  "Tegami/Services/Helpers.swift": {
+    "mtime": 1796335185.7326555,
+    "seen": 1796335387.850933,
+    "ast_hash": "55f49eeeec7fcc3a90d963ecc78ec270",
+    "semantic_hash": ""
+  },
+  "Tegami/Services/ProStore.swift": {
+    "mtime": 1796333984.811728,
+    "seen": 1796335387.850935,
+    "ast_hash": "1a35168831be5720bbda453f3dba11b1",
+    "semantic_hash": ""
+  },
+  "Tegami/Settings/SettingsView.swift": {
+    "mtime": 1796334961.9549158,
+    "seen": 1796335387.8509362,
+    "ast_hash": "95cbf09135d478601a92b2d022c75d6d",
+    "semantic_hash": ""
+  },
+  "TegamiTests/TegamiTests.swift": {
+    "mtime": 1796334417.5607362,
+    "seen": 1796335387.850938,
+    "ast_hash": "d69e36a8055dbfc52735666920307832",
+    "semantic_hash": ""
+  },
+  "backend/firebase.json": {
+    "mtime": 1796334447.85596,
+    "seen": 1796335387.8509388,
+    "ast_hash": "1f32015006f273ea2d56d8f44de8ee4a",
+    "semantic_hash": ""
+  },
+  "backend/functions/package.json": {
+    "mtime": 1796334459.5851936,
+    "seen": 1796335387.850969,
+    "ast_hash": "2c2dfac02cc4743238b642db936dcfb1",
+    "semantic_hash": ""
+  },
+  "backend/functions/scripts/fetch_apple_certs.sh": {
+    "mtime": 1796334447.8751285,
+    "seen": 1796335387.850972,
+    "ast_hash": "7379a8aeefe010a67f1084d5f75c118d",
+    "semantic_hash": ""
+  },
+  "backend/functions/src/appstore.ts": {
+    "mtime": 1796333605.4579625,
+    "seen": 1796335387.8509738,
+    "ast_hash": "5d21d2674773880ef9cff922fe6e155e",
+    "semantic_hash": ""
+  },
+  "backend/functions/src/index.ts": {
+    "mtime": 1796333608.7167935,
+    "seen": 1796335387.850976,
+    "ast_hash": "8dd2c92ea4dabca26ecfa35932ae114b",
+    "semantic_hash": ""
+  },
+  "backend/functions/src/prompt.ts": {
+    "mtime": 1796333538.1559935,
+    "seen": 1796335387.850991,
+    "ast_hash": "0bf2dfa79488ffda69c7849fffb9d6d3",
+    "semantic_hash": ""
+  },
+  "backend/functions/src/quota.test.ts": {
+    "mtime": 1796333530.476589,
+    "seen": 1796335387.851001,
+    "ast_hash": "b7bcaaf2bc051e10dba990f310b64514",
+    "semantic_hash": ""
+  },
+  "backend/functions/src/quota.ts": {
+    "mtime": 1796333550.8569436,
+    "seen": 1796335387.851003,
+    "ast_hash": "f5de0f997e4e4834c73ec6bef4aec363",
+    "semantic_hash": ""
+  },
+  "backend/functions/src/schema.ts": {
+    "mtime": 1796333502.1161385,
+    "seen": 1796335387.8510048,
+    "ast_hash": "f370ce024fcdd278e13cfb898f66f116",
+    "semantic_hash": ""
+  },
+  "backend/functions/tsconfig.json": {
+    "mtime": 1796333499.6289945,
+    "seen": 1796335387.851006,
+    "ast_hash": "1133742916db86e2854c2a630ac4047e",
+    "semantic_hash": ""
+  },
+  "tools/analytics/add_firebase_config.sh": {
+    "mtime": 1796334434.9674618,
+    "seen": 1796335387.851008,
+    "ast_hash": "cda2688b2a0c221995493a2622f9c1b0",
+    "semantic_hash": ""
+  },
+  "tools/icon/make_icon.swift": {
+    "mtime": 1796334357.337241,
+    "seen": 1796335387.85101,
+    "ast_hash": "57d5b0490c98cb3833867e5de099de89",
+    "semantic_hash": ""
+  },
+  ".github/workflows/ci.yml": {
+    "mtime": 1796334475.280776,
+    "seen": 1796335387.851011,
+    "ast_hash": "c6a809da2e98223145e4b4c433444c24",
+    "semantic_hash": ""
+  },
+  ".github/workflows/functions.yml": {
+    "mtime": 1796334475.290379,
+    "seen": 1796335387.851082,
+    "ast_hash": "ae70601563896ad61677f57b98979df8",
+    "semantic_hash": ""
+  },
+  ".github/workflows/testflight.yml": {
+    "mtime": 1796334475.215118,
+    "seen": 1796335387.851087,
+    "ast_hash": "b0a74ffe44994651834d9c4b0e77c424",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1796334509.8441865,
+    "seen": 1796335387.851089,
+    "ast_hash": "dbef1d3c5cf6fe85c7ab4bfe0360649a",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796334511.6571407,
+    "seen": 1796335387.85109,
+    "ast_hash": "225b4d1426e9453a58fc33f4b3391aa8",
+    "semantic_hash": ""
+  },
+  "docs/appstore/listing.md": {
+    "mtime": 1796334757.684364,
+    "seen": 1796335387.8510919,
+    "ast_hash": "285ce8b458be7d137c1ea5c1f6b35242",
+    "semantic_hash": ""
+  },
+  "docs/appstore/review-notes.md": {
+    "mtime": 1796334676.6151197,
+    "seen": 1796335387.851093,
+    "ast_hash": "e330d783326078c3c3225a8a666d055d",
+    "semantic_hash": ""
+  },
+  "docs/growth.md": {
+    "mtime": 1796334742.9837654,
+    "seen": 1796335387.851095,
+    "ast_hash": "c3e20d4fa74c96c7373e6126c8b07527",
+    "semantic_hash": ""
+  },
+  "docs/privacy.md": {
+    "mtime": 1796334685.239722,
+    "seen": 1796335387.8510962,
+    "ast_hash": "881af83c67ddc9a529aed4c05efa4ed9",
+    "semantic_hash": ""
+  },
+  "docs/quality.md": {
+    "mtime": 1796334745.8353899,
+    "seen": 1796335387.851098,
+    "ast_hash": "2c9715a685331f6ab06e6a5198e8faaf",
+    "semantic_hash": ""
+  },
+  "docs/setup.md": {
+    "mtime": 1796334615.0449045,
+    "seen": 1796335387.8510988,
+    "ast_hash": "45fba49018b0e72678c583bbff26e294",
+    "semantic_hash": ""
+  },
+  "project.yml": {
+    "mtime": 1796333750.3072152,
+    "seen": 1796335387.851101,
+    "ast_hash": "57ac1c8d4eaaf91677c6076773ab7c38",
+    "semantic_hash": ""
+  },
+  "Tegami/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024-dark.png": {
+    "mtime": 1796334376.1428652,
+    "seen": 1796335387.8511019,
+    "ast_hash": "a6cc734fb61b1017389011c39e359d19",
+    "semantic_hash": ""
+  },
+  "Tegami/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024-tinted.png": {
+    "mtime": 1796334376.2739515,
+    "seen": 1796335387.851104,
+    "ast_hash": "2a627b100769cda92143d448b5837924",
+    "semantic_hash": ""
+  },
+  "Tegami/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png": {
+    "mtime": 1796334375.9941068,
+    "seen": 1796335387.851105,
+    "ast_hash": "21b12c9707affe1a47e024ddf69d4670",
+    "semantic_hash": ""
+  }
+}

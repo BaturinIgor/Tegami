@@ -1,0 +1,103 @@
+// JSON schema of the explanation the app shows. The iOS model (Tegami/Models/Explanation.swift)
+// decodes exactly these keys: change both together.
+
+const str = { type: "string" } as const;
+const nullableStr = { type: ["string", "null"] } as const;
+
+export const explanationSchema = {
+  type: "object",
+  additionalProperties: false,
+  required: [
+    "readable", "is_official", "sender", "doc_type", "title_ja", "category", "urgency", "summary",
+    "deadline", "amounts", "steps", "bring_items", "contact", "if_ignored", "key_terms",
+    "counter_phrase", "full_translation", "uncertain", "confidence",
+  ],
+  properties: {
+    readable: { type: "boolean", description: "False if the photo is too blurry, cut off or not a letter." },
+    is_official: { type: "boolean", description: "Looks like it comes from a public office, utility, employer, school or company." },
+    sender: {
+      type: "object",
+      additionalProperties: false,
+      required: ["name", "name_ja"],
+      properties: { name: str, name_ja: str },
+    },
+    doc_type: { type: "string", description: "Short plain title in the target language, e.g. 'Resident tax bill, 1st installment'." },
+    title_ja: str,
+    category: {
+      type: "string",
+      enum: [
+        "resident_tax", "income_tax", "health_insurance", "pension", "immigration", "my_number",
+        "city_office", "school_childcare", "medical", "utility", "housing", "employment", "bank_card",
+        "court_police", "delivery", "advertising", "other",
+      ],
+    },
+    urgency: {
+      type: "string",
+      enum: ["pay", "act", "reply", "keep", "info", "suspicious"],
+      description:
+        "pay: money must be paid. act: a visit, form or procedure is required. reply: send something back. " +
+        "keep: keep this document (certificate, card, receipt). info: nothing to do. suspicious: signs of a scam.",
+    },
+    summary: { type: "string", description: "2-3 short sentences: what this is and what the reader must do." },
+    deadline: {
+      type: "object",
+      additionalProperties: false,
+      required: ["date", "what"],
+      properties: {
+        date: { type: ["string", "null"], description: "YYYY-MM-DD, Gregorian. Convert Reiwa dates (令和8年 = 2026)." },
+        what: nullableStr,
+      },
+    },
+    amounts: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["label", "yen", "due"],
+        properties: {
+          label: str,
+          yen: { type: "integer" },
+          due: { type: ["string", "null"], description: "YYYY-MM-DD or null" },
+        },
+      },
+    },
+    steps: {
+      type: "array",
+      description: "Ordered, concrete steps. Empty if nothing to do.",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["title", "detail"],
+        properties: { title: str, detail: str },
+      },
+    },
+    bring_items: { type: "array", items: str },
+    contact: {
+      type: "object",
+      additionalProperties: false,
+      required: ["office", "office_ja", "phone", "address_ja", "hours"],
+      properties: { office: nullableStr, office_ja: nullableStr, phone: nullableStr, address_ja: nullableStr, hours: nullableStr },
+    },
+    if_ignored: { type: ["string", "null"], description: "What happens if the reader does nothing, only if the letter says so." },
+    key_terms: {
+      type: "array",
+      description: "3-8 Japanese terms from the letter worth knowing.",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["ja", "reading", "meaning"],
+        properties: { ja: str, reading: str, meaning: str },
+      },
+    },
+    counter_phrase: {
+      type: "object",
+      additionalProperties: false,
+      required: ["ja", "reading", "meaning"],
+      description: "One polite Japanese sentence the reader can show at the office counter or say on the phone about this letter.",
+      properties: { ja: str, reading: str, meaning: str },
+    },
+    full_translation: { type: "string", description: "Faithful translation of the whole letter into the target language." },
+    uncertain: { type: "array", items: str, description: "Parts that could not be read or are ambiguous." },
+    confidence: { type: "string", enum: ["high", "medium", "low"] },
+  },
+} as const;

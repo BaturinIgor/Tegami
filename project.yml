@@ -1,0 +1,94 @@
+name: Tegami
+options:
+  bundleIdPrefix: com.tegami
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: "12.0.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: 46V47ZSX5V
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]
+targets:
+  Tegami:
+    type: application
+    platform: iOS
+    sources:
+      - path: Tegami
+        excludes:
+          - Resources/Tegami.storekit
+    dependencies:
+      # FirebaseAnalyticsCore, not FirebaseAnalytics: no IDFA, no ATT prompt.
+      - package: Firebase
+        product: FirebaseAnalyticsCore
+      - package: Firebase
+        product: FirebaseAppCheck
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseFunctions
+    entitlements:
+      path: Tegami/Resources/Tegami.entitlements
+      properties:
+        com.apple.developer.devicecheck.appattest-environment: production
+    info:
+      path: Tegami/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Tegami
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleAllowMixedLocalizations: true
+        CFBundleLocalizations: [en, vi, zh-Hans, zh-Hant, ko, pt-BR, es, id, th, ne, fil, my, ru, uk, ja]
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: Tegami uses the camera to scan a letter so it can explain it to you.
+        NSPhotoLibraryUsageDescription: Choose a photo of a letter for Tegami to explain.
+        NSCalendarsWriteOnlyAccessUsageDescription: Tegami adds the deadline from your letter to your calendar.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        FirebaseAutomaticScreenReportingEnabled: false
+        FirebaseAppDelegateProxyEnabled: false
+        GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS: false
+        GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED: false
+        GOOGLE_ANALYTICS_REGISTRATION_WITH_AD_NETWORK_ENABLED: false
+        FIREBASE_ANALYTICS_COLLECTION_ENABLED: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tegami.tegami
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+  TegamiTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - TegamiTests
+    dependencies:
+      - target: Tegami
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Tegami:
+    build:
+      targets:
+        Tegami: all
+        TegamiTests: [test]
+    run:
+      config: Debug
+      storeKitConfiguration: Tegami/Resources/Tegami.storekit
+    test:
+      targets:
+        - TegamiTests
