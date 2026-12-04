@@ -130,6 +130,8 @@ struct ScanFlow: View {
         case .offline: ("No connection", "Check your internet connection and try again. Your free explanation was not used.")
         case .notConfigured: ("Not available in this build", "Scanning needs the App Store version of Tegami.")
         case .fairUse: ("Monthly limit reached", "You've explained 100 letters this month. The limit resets on the 1st.")
+        case .appleUnavailable: ("Apple Intelligence isn't ready", "Turn on Apple Intelligence in Settings and wait until it finishes downloading, or switch back to the standard engine in Tegami settings.")
+        case .languageNotSupported: ("Language not supported", "Apple Intelligence can't write in this language yet. Choose another language or switch back to the standard engine in Tegami settings.")
         case .refused, .server, .freeUsedUp: ("Couldn't explain this letter", "Try again with the whole page in the photo, flat and in good light. Your free explanation was not used.")
         }
         return ContentUnavailableView {
@@ -137,7 +139,7 @@ struct ScanFlow: View {
         } description: {
             Text(message)
         } actions: {
-            if error != .notConfigured && error != .fairUse {
+            if ![.notConfigured, .fairUse, .appleUnavailable, .languageNotSupported].contains(error) {
                 Button("Try again") { Task { await send() } }.buttonStyle(.borderedProminent)
             }
         }
@@ -145,15 +147,22 @@ struct ScanFlow: View {
 
     private func send() async {
         let language = ExplainLanguage.find(languageCode) ?? ExplainLanguage.current
-        if !store.isPro && ExplainClient.shared.freeRemaining <= 0 {
+        let appleEngine = AppleEngine.selected
+        if appleEngine == nil && !store.isPro && ExplainClient.shared.freeRemaining <= 0 {
             stage = .paywall
             return
         }
         stage = .working
         started = Date()
-        Analytics.shared.log("scan_submitted", ["pages": pages.count, "language": language.code, "source": request.source.rawValue])
+        let engine = appleEngine?.rawValue ?? "claude"
+        Analytics.shared.log("scan_submitted", ["pages": pages.count, "language": language.code, "source": request.source.rawValue, "engine": engine])
         do {
-            let explanation = try await ExplainClient.shared.explain(pages: pages, language: language, transaction: store.transactionJWS)
+            let explanation: Explanation
+            if let appleEngine {
+                explanation = try await explainWithApple(appleEngine, language: language)
+            } else {
+                explanation = try await ExplainClient.shared.explain(pages: pages, language: language, transaction: store.transactionJWS)
+            }
             let letter = Letter(explanation: explanation, languageCode: language.code, thumbnail: pages.first.flatMap(ExplainClient.thumbnail))
             context.insert(letter)
             try? context.save()
@@ -169,10 +178,11 @@ struct ScanFlow: View {
                 "has_deadline": explanation.deadlineDate != nil,
                 "has_amount": !explanation.amounts.isEmpty,
                 "is_pro": store.isPro,
+                "engine": engine,
             ])
             done(letter)
         } catch let error as ExplainError {
-            Analytics.shared.log("scan_failed", ["reason": "\(error)", "seconds": Int(Date().timeIntervalSince(started))])
+            Analytics.shared.log("scan_failed", ["reason": "\(error)", "seconds": Int(Date().timeIntervalSince(started)), "engine": engine])
             if error == .freeUsedUp {
                 ExplainClient.shared.freeRemaining = 0
                 stage = .paywall
@@ -181,6 +191,30 @@ struct ScanFlow: View {
             }
         } catch {
             stage = .failed(.server)
+        }
+    }
+
+    /// Experiment: Apple's models instead of Claude (Settings → Experimental). Free, no server of ours involved.
+    private func explainWithApple(_ engine: AppleEngine, language: ExplainLanguage) async throws -> Explanation {
+        guard #available(iOS 27.0, *) else { throw ExplainError.appleUnavailable }
+        // Re-encode so every page is upright (photos from the library can carry an EXIF rotation).
+        let images = pages.prefix(4).compactMap { ExplainClient.jpeg($0).flatMap(UIImage.init(data:))?.cgImage }
+        var tokyo = Calendar(identifier: .gregorian)
+        tokyo.timeZone = TimeZone(identifier: "Asia/Tokyo")!
+        let today = Date().formatted(Date.ISO8601FormatStyle(timeZone: tokyo.timeZone).year().month().day())
+        do {
+            return try await AppleExplainer.explain(images: images, engine: engine,
+                                                    languageName: "\(language.englishName) (\(language.nativeName))",
+                                                    languageCode: language.code, today: today).explanation
+        } catch let error as AppleExplainerError {
+            switch error {
+            case .unavailable: throw ExplainError.appleUnavailable
+            case .languageNotSupported: throw ExplainError.languageNotSupported
+            case .refused: throw ExplainError.refused
+            case .quotaReached: throw ExplainError.fairUse
+            case .offline: throw ExplainError.offline
+            case .tooLong, .failed: throw ExplainError.server
+            }
         }
     }
 }

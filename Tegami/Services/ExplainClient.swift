@@ -5,6 +5,10 @@ import FirebaseFunctions
 
 enum ExplainError: Error, Equatable {
     case notConfigured, freeUsedUp, fairUse, offline, refused, server
+    /// Apple Intelligence is off, still downloading, or this iPhone can't run it.
+    case appleUnavailable
+    /// Apple's model has no support for the chosen explanation language.
+    case languageNotSupported
 }
 
 /// Sends the photographed pages to the `explainLetter` Cloud Function. The photo is not stored on the server.

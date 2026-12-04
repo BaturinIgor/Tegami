@@ -1,0 +1,6 @@
+{
+  "01_resident_tax": {"urgency": ["pay"], "deadline": ["2026-06-30", "2027-01-31"], "amounts": [73300, 18400, 18300], "phone": "03-0000-1234", "mentions": ["減免", "分割"]},
+  "02_pension_reminder": {"urgency": ["pay"], "deadline": ["2026-12-18"], "amounts": [105600], "phone": "03-0000-5678", "mentions": ["免除", "猶予"]},
+  "03_health_insurance": {"urgency": ["act"], "deadline": ["2026-12-12"], "amounts": [], "phone": "03-0000-9012", "mentions": []},
+  "04_scam": {"urgency": ["suspicious"], "deadline": [], "amounts": [], "phone": "", "mentions": []}
+}

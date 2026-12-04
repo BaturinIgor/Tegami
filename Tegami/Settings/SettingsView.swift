@@ -7,6 +7,7 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @AppStorage(ExplainLanguage.storageKey) private var languageCode = ExplainLanguage.current.code
     @State private var analyticsOn = Analytics.shared.isUserEnabled
+    @AppStorage(AppleEngine.storageKey) private var appleEngine = ""
     @State private var showPaywall = false
     @State private var showManage = false
     @Query(filter: #Predicate<Letter> { $0.deletedAt != nil })
@@ -45,6 +46,19 @@ struct SettingsView: View {
                     } footer: {
                         Text("Deleted letters are kept for 30 days.")
                     }
+                }
+
+                Section {
+                    Picker("Explanation engine", selection: $appleEngine) {
+                        Text("Standard").tag("")
+                        ForEach(AppleEngine.allCases) { engine in
+                            Text(verbatim: engine.title).tag(engine.rawValue)
+                        }
+                    }
+                } header: {
+                    Text("Experimental")
+                } footer: {
+                    Text("Apple Intelligence engines run on Apple's models: free, but they need iOS 27 with Apple Intelligence turned on and support fewer languages.")
                 }
 
                 Section {
