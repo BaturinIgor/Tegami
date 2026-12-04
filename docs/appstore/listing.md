@@ -7,7 +7,7 @@ Lessons applied from the other apps: name = "Brand: keyword phrase"; subtitle st
 - **Name (30):** Tegami: Japan Mail Explained
 - **Subtitle (30):** Understand letters from Japan
 - **Keywords (100):** translate,japanese,document,scan,tax,pension,city,office,ward,insurance,visa,bill,mynumber,foreigner
-- **Promotional text (170):** Got a letter from the city office or tax office? Take a photo and know what it says, what to do and by when — in Vietnamese, Chinese, Nepali, Tagalog and 19 more languages.
+- **Promotional text (170):** A letter from the city office or tax office? Take a photo and know what it says, what to do and by when — in Vietnamese, Chinese, Nepali, Tagalog and 19 more languages.
 
 **Description**
 
@@ -26,7 +26,7 @@ Take a photo. Tegami tells you in your own language:
 Tegami also warns you when a letter looks like a scam.
 
 EXPLAINED IN 23 LANGUAGES
-English, 简体中文, 繁體中文, Tiếng Việt, 한국어, Filipino, Português, नेपाली, Bahasa Indonesia, မြန်မာ, ไทย, සිංහල, Español, हिन्दी, বাংলা, اردو, Монгол, Oʻzbek, Русский, Українська, Français, Deutsch and easy Japanese (やさしいにほんご).
+English, 简体中文, 繁體中文, Tiếng Việt, 한국어, Filipino, Português, नेपाली, Bahasa Indonesia, Myanmar, ไทย, Sinhala, Español, हिन्दी, বাংলা, اردو, Монгол, O'zbek, Русский, Українська, Français, Deutsch and easy Japanese (やさしいにほんご).
 
 PRIVATE BY DESIGN
 No account. Your letters stay on your iPhone. The photo is sent securely only to explain it and is not stored on our servers.

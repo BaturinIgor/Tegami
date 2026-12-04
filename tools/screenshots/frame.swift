@@ -25,9 +25,9 @@ repeat {
     attrs = [.font: NSFont.systemFont(ofSize: size, weight: .heavy), .foregroundColor: NSColor.white, .paragraphStyle: style]
     box = (caption as NSString).boundingRect(with: NSSize(width: W - 160, height: 10_000), options: [.usesLineFragmentOrigin], attributes: attrs)
     size -= 4
-} while box.height > top - 220 && size > 48
+} while box.height > top - 300 && size > 48
 let textY = H - 160 - (top - 220 + box.height) / 2 - (top - 220 - box.height) / 2
-(caption as NSString).draw(with: NSRect(x: 80, y: H - 150 - box.height - max(0, (top - 220 - box.height) / 2), width: W - 160, height: box.height + 10),
+(caption as NSString).draw(with: NSRect(x: 80, y: H - 150 - box.height - max(0, (top - 300 - box.height) / 2), width: W - 160, height: box.height + 10),
                            options: [.usesLineFragmentOrigin], attributes: attrs)
 _ = textY
 

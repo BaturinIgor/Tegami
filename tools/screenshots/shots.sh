@@ -22,14 +22,16 @@ sleep 8
 
 for loc in $LOCALES; do
   mkdir -p "$RAW/$loc" "docs/appstore/screenshots/$loc"
+  # Store locale -> app language and explanation language (ja page shows easy Japanese).
+  case "$loc" in fr-FR) app=fr; ex=fr ;; es-MX) app=es; ex=es ;; ja) app=ja; ex=ja-easy ;; *) app=$loc; ex=$loc ;; esac
   # The "in your language" and scam scenes have English/Vietnamese content: English set only.
   if [ "$loc" = en ]; then SCENES="result steps counter home vi scam"; else SCENES="result steps counter home"; fi
   n=1
   for scene in $SCENES; do
     xcrun simctl terminate "$SIM" com.tegami.tegami 2>/dev/null || true
     # The first launch after install sometimes returns no process: retry once.
-    xcrun simctl launch "$SIM" com.tegami.tegami -Screenshots "$scene" -AppleLanguages "($loc)" >/dev/null 2>&1 || {
-      sleep 2; xcrun simctl launch "$SIM" com.tegami.tegami -Screenshots "$scene" -AppleLanguages "($loc)" >/dev/null; }
+    xcrun simctl launch "$SIM" com.tegami.tegami -Screenshots "$scene" -AppleLanguages "($app)" -explainLanguage "$ex" >/dev/null 2>&1 || {
+      sleep 2; xcrun simctl launch "$SIM" com.tegami.tegami -Screenshots "$scene" -AppleLanguages "($app)" -explainLanguage "$ex" >/dev/null; }
     sleep 6
     xcrun simctl io "$SIM" screenshot "$RAW/$loc/$scene.png" >/dev/null 2>&1
     caption=$(python3 -c "import json,sys;print(json.load(open('tools/screenshots/captions.json'))[sys.argv[1]][sys.argv[2]])" "$loc" "$scene")

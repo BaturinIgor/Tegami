@@ -370,6 +370,7 @@ struct HomeView: View {
             case "result", "steps", "counter", "ask": if let first = upcoming.first { path = [first] }
             case "scam": if let scam = letters.first(where: { $0.explanation?.urgency == .suspicious }) { path = [scam] }
             case "vi": if let vi = letters.first(where: { $0.languageCode == "vi" }) { path = [vi] }
+            case "paywall": showPaywall = true
             default: break
             }
         }

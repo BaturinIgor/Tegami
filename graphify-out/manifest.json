@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "Tegami/Services/Helpers.swift": {
-    "mtime": 1796385735.8878384,
-    "seen": 1796386104.265759,
-    "ast_hash": "8dc55f722ff830cfa128d6c6830ad112",
+    "mtime": 1796391312.313195,
+    "seen": 1796391336.273814,
+    "ast_hash": "1c6c8516f603ac1ad07e2a125fde7db9",
     "semantic_hash": ""
   },
   "Tegami/Services/ProStore.swift": {
@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "Tegami/Settings/SettingsView.swift": {
-    "mtime": 1796385235.2106388,
-    "seen": 1796386104.2657611,
-    "ast_hash": "937492b131c787b07fbe10b85afa90bf",
+    "mtime": 1796391148.9185245,
+    "seen": 1796391336.273848,
+    "ast_hash": "5c43290c9f26d0027dfe61d54379f847",
     "semantic_hash": ""
   },
   "TegamiTests/TegamiTests.swift": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "project.yml": {
-    "mtime": 1796389421.2850316,
-    "seen": 1796389577.871284,
-    "ast_hash": "70d129de417631f84407966dd43f69bb",
+    "mtime": 1796389984.177261,
+    "seen": 1796391336.2749171,
+    "ast_hash": "77055f81074381c03e55043a4b9bfe56",
     "semantic_hash": ""
   },
   "Tegami/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024-dark.png": {
