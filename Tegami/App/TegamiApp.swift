@@ -197,6 +197,7 @@ struct HomeView: View {
     @State private var photoItems: [PhotosPickerItem] = []
     @State private var showSettings = false
     @State private var showPaywall = false
+    @State private var showFileImporter = false
     private let store = ProStore.shared
 
     private var upcoming: [Letter] {
@@ -325,8 +326,20 @@ struct HomeView: View {
             .buttonStyle(.bordered)
             .controlSize(.large)
             .simultaneousGesture(TapGesture().onEnded { Analytics.shared.log("scan_started", ["source": "photos"]) })
+            Button {
+                Analytics.shared.log("scan_started", ["source": "files"])
+                showFileImporter = true
+            } label: {
+                Label("Import a PDF or file", systemImage: "doc.badge.plus").font(.subheadline).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderless)
         }
         .padding(.vertical, 8)
+        .fileImporter(isPresented: $showFileImporter, allowedContentTypes: FileImport.types, allowsMultipleSelection: true) { result in
+            guard case .success(let urls) = result else { return }
+            let pages = FileImport.pages(from: urls)
+            if !pages.isEmpty { scan = ScanRequest(source: .files, pages: pages) }
+        }
     }
 
     @ViewBuilder private var freeFooter: some View {

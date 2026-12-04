@@ -3,7 +3,7 @@ import SwiftUI
 import VisionKit
 
 struct ScanRequest: Identifiable {
-    enum Source: String { case camera, photos }
+    enum Source: String { case camera, photos, files }
     let id = UUID()
     let source: Source
     let pages: [UIImage]

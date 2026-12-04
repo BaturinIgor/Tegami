@@ -54,3 +54,19 @@ final class NextDeadlineTests: XCTestCase {
         XCTAssertTrue(NextDeadline.save(nil))
     }
 }
+
+final class FileImportTests: XCTestCase {
+    func testPDFPagesRenderUpToFour() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("letter.pdf")
+        let a4 = CGRect(x: 0, y: 0, width: 595, height: 842)
+        try UIGraphicsPDFRenderer(bounds: a4).writePDF(to: url) { ctx in
+            for i in 1...5 {
+                ctx.beginPage()
+                ("第\(i)期 納付書" as NSString).draw(at: CGPoint(x: 72, y: 72), withAttributes: [.font: UIFont.systemFont(ofSize: 24)])
+            }
+        }
+        let pages = FileImport.pages(from: [url])
+        XCTAssertEqual(pages.count, 4)
+        XCTAssertEqual(pages[0].size.height, 1800, accuracy: 1)
+    }
+}
