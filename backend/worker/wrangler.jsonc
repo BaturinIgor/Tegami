@@ -7,7 +7,7 @@
   "vars": {
     // Firebase -> Project settings -> General.
     "FIREBASE_PROJECT_ID": "tegami-1a8ba",
-    "FIREBASE_PROJECT_NUMBER": "",
+    "FIREBASE_PROJECT_NUMBER": "1091801753317",
     // The iOS app's "App ID" (1:…:ios:…); empty allows any app of the project.
     "FIREBASE_APP_IDS": ""
   },
