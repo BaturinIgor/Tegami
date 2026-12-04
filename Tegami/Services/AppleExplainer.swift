@@ -72,7 +72,9 @@ enum LetterOCR {
     }
 }
 
-#if canImport(FoundationModels)
+// The iOS 27 FoundationModels API (Private Cloud Compute, image attachments) needs the Xcode 27 SDK (Swift 6.4).
+// Built with an older Xcode (e.g. on CI runners), the Apple engines compile to the stub below and report "unavailable".
+#if canImport(FoundationModels) && compiler(>=6.4)
 
 @available(iOS 27.0, macOS 27.0, *)
 @Generable
@@ -333,6 +335,30 @@ enum AppleExplainer {
             counterPhrase: .init(ja: a.counterPhrase.ja, reading: a.counterPhrase.reading, meaning: a.counterPhrase.meaning),
             fullTranslation: a.fullTranslation, uncertain: a.uncertain,
             confidence: Explanation.Confidence(rawValue: "\(a.confidence)") ?? .low)
+    }
+}
+#else
+
+@available(iOS 27.0, macOS 27.0, *)
+enum AppleExplainer {
+    struct Result {
+        var explanation: Explanation
+        var seconds: Double
+        var ocrText: String?
+    }
+
+    static func availability(_ engine: AppleEngine) -> String? { "sdkTooOld" }
+    static func supports(_ engine: AppleEngine, languageCode: String) async -> Bool { false }
+    static func prewarm(_ engine: AppleEngine) {}
+
+    static func explain(images: [CGImage], engine: AppleEngine, languageName: String, languageCode: String, today: String,
+                        useFacts: Bool = true) async throws -> Result {
+        throw AppleExplainerError.unavailable("sdkTooOld")
+    }
+
+    static func answer(_ question: String, about e: Explanation, history: [(q: String, a: String)],
+                       languageName: String, languageCode: String) async throws -> (text: String, engine: AppleEngine) {
+        throw AppleExplainerError.unavailable("sdkTooOld")
     }
 }
 #endif
