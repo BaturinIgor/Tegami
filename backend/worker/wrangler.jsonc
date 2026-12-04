@@ -13,6 +13,6 @@
   },
   "d1_databases": [
     // database_id comes from `npm run db:create`.
-    { "binding": "DB", "database_name": "tegami", "database_id": "", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "tegami", "database_id": "15cd87ba-7fb8-4506-979b-1927b55d779e", "migrations_dir": "migrations" }
   ]
 }
