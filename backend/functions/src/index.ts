@@ -7,6 +7,7 @@ import { logger } from "firebase-functions/v2";
 import { isActivePro } from "./appstore.js";
 import { SYSTEM_PROMPT, userText } from "./prompt.js";
 import { decide, decideQuestion, refund, type Usage } from "./quota.js";
+import { escalation, FIRST_MODEL, SECOND_MODEL, tidy, type Escalation } from "./route.js";
 import { ASK_SYSTEM_PROMPT, askMessages, validateAsk } from "./ask.js";
 import { explanationSchema } from "./schema.js";
 
@@ -17,6 +18,7 @@ const anthropicKey = defineSecret("ANTHROPIC_API_KEY");
 // Numeric Apple ID of the app (App Store Connect -> App Information). Needed to verify production purchases.
 const appAppleId = defineString("APP_APPLE_ID", { default: "" });
 
+// Follow-up questions (Pro) stay on Opus; letters go through route.ts (Haiku first, Opus when unsure).
 const MODEL = "claude-opus-5-5";
 const MAX_PAGES = 4;
 const MAX_PAGE_BASE64 = 3_000_000; // ~2.2 MB JPEG; the app sends ~1600 px pages at ~300 KB
@@ -74,9 +76,11 @@ export const explainLetter = onCall(
 
     const started = Date.now();
     try {
-      const explanation = await callClaude(input);
-      // Log sizes and timings only: never the letter or the explanation.
-      logger.info("explained", { pages: input.pages.length, lang: input.languageCode, plan: decision.plan, ms: Date.now() - started });
+      const { explanation, model, escalated } = await explain(input);
+      // Log sizes, timings and enum values only: never the letter or the explanation.
+      logger.info("explained", {
+        pages: input.pages.length, lang: input.languageCode, plan: decision.plan, ms: Date.now() - started, model, escalated,
+      });
       return { explanation, plan: decision.plan, remainingFree: decision.remainingFree };
     } catch (err) {
       await ref.set(refund(decision.next, decision.plan));
@@ -87,13 +91,35 @@ export const explainLetter = onCall(
   },
 );
 
-async function callClaude(input: Request): Promise<unknown> {
-  const client = new Anthropic({ apiKey: anthropicKey.value(), maxRetries: 2, timeout: 150_000 });
+/** Haiku first; Opus when Haiku is unsure, sees a possible scam or fails. Opus failing after a usable Haiku answer keeps Haiku's. */
+async function explain(input: Request): Promise<{ explanation: unknown; model: "haiku" | "opus"; escalated: Escalation }> {
+  // The app waits 180 s; both calls together must answer before that.
+  const deadline = Date.now() + 170_000;
+  let first: Record<string, unknown> | undefined;
+  let reason: Escalation;
+  try {
+    first = (await callClaude(input, FIRST_MODEL, Math.min(60_000, deadline - Date.now()))) as Record<string, unknown>;
+    reason = escalation(first as { confidence?: string; urgency?: string });
+    if (reason === "none") return { explanation: tidy(first), model: "haiku", escalated: reason };
+  } catch {
+    reason = "failed"; // includes a refusal: Opus has a server-side fallback for those
+  }
+  try {
+    return { explanation: tidy((await callClaude(input, SECOND_MODEL, deadline - Date.now())) as Record<string, unknown>), model: "opus", escalated: reason };
+  } catch (err) {
+    if (first) return { explanation: tidy(first), model: "haiku", escalated: reason };
+    throw err;
+  }
+}
+
+async function callClaude(input: Request, model: string, timeoutMs: number): Promise<unknown> {
+  if (timeoutMs < 20_000) throw new HttpsError("deadline-exceeded", "no_time");
+  const client = new Anthropic({ apiKey: anthropicKey.value(), maxRetries: 1, timeout: timeoutMs });
   const response = await client.beta.messages.create({
-    model: MODEL,
+    model,
     max_tokens: 16000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
+    // Server-side refusal fallback exists for Opus, not for Haiku.
+    ...(model === SECOND_MODEL ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
     output_config: {
       effort: "medium",
       format: { type: "json_schema", schema: explanationSchema as unknown as Record<string, unknown> },

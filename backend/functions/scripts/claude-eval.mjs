@@ -11,6 +11,7 @@ import { basename, dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SYSTEM_PROMPT, userText } from "../lib/prompt.js";
 import { explanationSchema } from "../lib/schema.js";
+import { tidy } from "../lib/route.js";
 
 const [imagesDir, modelsArg, langsArg] = process.argv.slice(2);
 if (!imagesDir) throw new Error("usage: node scripts/claude-eval.mjs <images dir> [models] [languages]");
@@ -66,7 +67,7 @@ for (const model of models) {
         totals[model].cost += cost;
         totals[model].letters += 1;
         if (response.stop_reason !== "end_turn") { console.log(`${model}\t${lang}\t${name}\t${sec.toFixed(0)}\t\tSTOP ${response.stop_reason}`); continue; }
-        const e = JSON.parse(response.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
+        const e = tidy(JSON.parse(response.content.filter((b) => b.type === "text").map((b) => b.text).join(""))); // as the server does
         writeFileSync(join(outDir, `${name}__${model}__${lang}.json`), JSON.stringify(e, null, 1));
         const x = expected[key];
         let cols = ["?", "?", "?", "?", "?"];

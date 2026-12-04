@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "backend/functions/src/index.ts": {
-    "mtime": 1796356284.7822316,
-    "seen": 1796382284.7263129,
-    "ast_hash": "94fd16326a1a3061b92c46442acce0dd",
+    "mtime": 1796384334.323341,
+    "seen": 1796384342.756452,
+    "ast_hash": "79d32951423b16faed58e64ec6159ab4",
     "semantic_hash": ""
   },
   "backend/functions/src/prompt.ts": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796356497.8666327,
-    "seen": 1796382284.726325,
-    "ast_hash": "16f41d9c4b7e7f251861abbaa72a8162",
+    "mtime": 1796384341.532782,
+    "seen": 1796384342.756476,
+    "ast_hash": "8011b86f5d852f494323931bc0acd0ae",
     "semantic_hash": ""
   },
   "README.md": {
@@ -222,9 +222,9 @@
     "semantic_hash": ""
   },
   "docs/quality.md": {
-    "mtime": 1796383337.90135,
-    "seen": 1796383338.761516,
-    "ast_hash": "a934b1bb9a88163fb47ab51ba568d5fd",
+    "mtime": 1796384334.3241048,
+    "seen": 1796384342.756481,
+    "ast_hash": "030c54080f106792cd14db94e30e16d7",
     "semantic_hash": ""
   },
   "docs/setup.md": {
@@ -456,9 +456,9 @@
     "semantic_hash": ""
   },
   "tools/apple-eval/letters/expected.json": {
-    "mtime": 1796382283.4243057,
-    "seen": 1796382284.7263181,
-    "ast_hash": "2086942ec84f9d27def552f891778aeb",
+    "mtime": 1796384075.2054796,
+    "seen": 1796384342.75646,
+    "ast_hash": "362e506701c9533db623eb82f2c7ed22",
     "semantic_hash": ""
   },
   "tools/apple-eval/render.swift": {
@@ -522,9 +522,9 @@
     "semantic_hash": ""
   },
   "tools/apple-eval/letters/real/SOURCES.md": {
-    "mtime": 1796382283.4282336,
-    "seen": 1796382284.726333,
-    "ast_hash": "909484edfacd090128fc5859ce8c0f1f",
+    "mtime": 1796384075.2095585,
+    "seen": 1796384342.7564852,
+    "ast_hash": "de503bd560b23e8462dc47ae5600cb6d",
     "semantic_hash": ""
   },
   "tools/apple-eval/letters/real/real_01_juminzei_notice.png": {
@@ -570,9 +570,105 @@
     "semantic_hash": ""
   },
   "backend/functions/scripts/claude-eval.mjs": {
-    "mtime": 1796382857.2311764,
-    "seen": 1796383338.761495,
-    "ast_hash": "5ddf9c5928cbe1918d83bc4143e148be",
+    "mtime": 1796384334.3235118,
+    "seen": 1796384342.756449,
+    "ast_hash": "b76033ce818caa497c666391b723cd4d",
+    "semantic_hash": ""
+  },
+  "backend/functions/src/route.test.ts": {
+    "mtime": 1796384291.928744,
+    "seen": 1796384342.756455,
+    "ast_hash": "ee00ae3f4108ab63123eee4cbd276930",
+    "semantic_hash": ""
+  },
+  "backend/functions/src/route.ts": {
+    "mtime": 1796384291.5792658,
+    "seen": 1796384342.756456,
+    "ast_hash": "9fdfad86ac391f16ce5d829b7245c732",
+    "semantic_hash": ""
+  },
+  "tools/apple-eval/letters/real/results-claude/real_01_juminzei_notice__claude-haiku-5-5__en.json": {
+    "mtime": 1796383931.676763,
+    "seen": 1796384342.7564611,
+    "ast_hash": "8397633ed724712a6b1d96c8764c34df",
+    "semantic_hash": ""
+  },
+  "tools/apple-eval/letters/real/results-claude/real_01_juminzei_notice__claude-opus-5-5__en.json": {
+    "mtime": 1796383733.8617868,
+    "seen": 1796384342.7564611,
+    "ast_hash": "fb146ebb1c94e9577426f8bcdc813826",
+    "semantic_hash": ""
+  },
+  "tools/apple-eval/letters/real/results-claude/real_02_nenkin_special_reminder__claude-haiku-5-5__en.json": {
+    "mtime": 1796383950.1784692,
+    "seen": 1796384342.756462,
+    "ast_hash": "c87b99ff85f22770f72ed14a4148afc8",
+    "semantic_hash": ""
+  },
+  "tools/apple-eval/letters/real/results-claude/real_02_nenkin_special_reminder__claude-opus-5-5__en.json": {
+    "mtime": 1796383765.3501546,
+    "seen": 1796384342.756462,
+    "ast_hash": "79eba367d93c7a4cacced8c3c60b8a99",
+    "semantic_hash": ""
+  },
+  "tools/apple-eval/letters/real/results-claude/real_03_kokuho_shikaku_kakuninsho__claude-haiku-5-5__en.json": {
+    "mtime": 1796383966.1533136,
+    "seen": 1796384342.756463,
+    "ast_hash": "21ad78d2f3e5f1b302dc4b6371541108",
+    "semantic_hash": ""
+  },
+  "tools/apple-eval/letters/real/results-claude/real_03_kokuho_shikaku_kakuninsho__claude-opus-5-5__en.json": {
+    "mtime": 1796383785.2121537,
+    "seen": 1796384342.756463,
+    "ast_hash": "1ec058b49e6807df1b43fd124af56686",
+    "semantic_hash": ""
+  },
+  "tools/apple-eval/letters/real/results-claude/real_03b_kokuho_hokenryo_kettei_tsuchi__claude-haiku-5-5__en.json": {
+    "mtime": 1796383984.8072865,
+    "seen": 1796384342.7564642,
+    "ast_hash": "1f012c5d4ea85848ed49e50cf15e2e7b",
+    "semantic_hash": ""
+  },
+  "tools/apple-eval/letters/real/results-claude/real_03b_kokuho_hokenryo_kettei_tsuchi__claude-opus-5-5__en.json": {
+    "mtime": 1796383827.5101306,
+    "seen": 1796384342.756465,
+    "ast_hash": "66cca540225f3d74e9dbfeb5068ac50d",
+    "semantic_hash": ""
+  },
+  "tools/apple-eval/letters/real/results-claude/real_04_mynumber_card_pickup__claude-haiku-5-5__en.json": {
+    "mtime": 1796384003.2232335,
+    "seen": 1796384342.756465,
+    "ast_hash": "9d5054da30f60adc0836a7b99ac9c895",
+    "semantic_hash": ""
+  },
+  "tools/apple-eval/letters/real/results-claude/real_04_mynumber_card_pickup__claude-opus-5-5__en.json": {
+    "mtime": 1796383855.2957554,
+    "seen": 1796384342.756466,
+    "ast_hash": "eb366ff1ff776bd826ffbf70f05999e1",
+    "semantic_hash": ""
+  },
+  "tools/apple-eval/letters/real/results-claude/real_05_jidouteate_genkyo_notice__claude-haiku-5-5__en.json": {
+    "mtime": 1796384024.7406404,
+    "seen": 1796384342.756466,
+    "ast_hash": "149ab69c994badfd888b58beb86f2bfd",
+    "semantic_hash": ""
+  },
+  "tools/apple-eval/letters/real/results-claude/real_05_jidouteate_genkyo_notice__claude-opus-5-5__en.json": {
+    "mtime": 1796383882.4950774,
+    "seen": 1796384342.7564669,
+    "ast_hash": "be8477298e747d8c0260acbb90558075",
+    "semantic_hash": ""
+  },
+  "tools/apple-eval/letters/real/results-claude/real_06_water_meter_notice__claude-haiku-5-5__en.json": {
+    "mtime": 1796384045.539473,
+    "seen": 1796384342.7564669,
+    "ast_hash": "846a8625c77a653e7f03942369ede995",
+    "semantic_hash": ""
+  },
+  "tools/apple-eval/letters/real/results-claude/real_06_water_meter_notice__claude-opus-5-5__en.json": {
+    "mtime": 1796383910.454301,
+    "seen": 1796384342.756468,
+    "ast_hash": "6b68f7414397b81a664c59087f5bf847",
     "semantic_hash": ""
   }
 }
