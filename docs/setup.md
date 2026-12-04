@@ -39,6 +39,7 @@
 Запись «Tegami: Japan Mail Explained» в App Store Connect уже есть.
 
 1. developer.apple.com → Identifiers → com.tegami.tegami → включить **App Attest** (нужен для App Check).
+   Там же (1.1+): App Groups → **group.com.tegami.tegami**, и включить его у `com.tegami.tegami` и `com.tegami.tegami.widget` (виджет «Next deadline»). Автоподпись в CI обычно создаёт их сама; если сборка TestFlight упадёт на provisioning, создайте вручную.
 2. App Store Connect → Tegami → **App Information**: Category **Utilities**, вторая **Reference**. Не Finance и не Medical: лишние вопросы на ревью. Скопировать **Apple ID** (число) и прислать мне: он нужен в `Support.appStoreID` (ссылка в «поделиться») и в серверной проверке покупок (`APP_APPLE_ID`).
 3. Monetization → Subscriptions → группа **Tegami Pro**:
    - `com.tegami.pro.yearly` — $29.99 в год, Introductory Offer: Free, 1 week, все страны;

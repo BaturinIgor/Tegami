@@ -1,6 +1,7 @@
 import PhotosUI
 import SwiftData
 import SwiftUI
+import WidgetKit
 
 @main
 struct TegamiApp: App {
@@ -203,6 +204,15 @@ struct HomeView: View {
             .sorted { ($0.deadline ?? .distantFuture) < ($1.deadline ?? .distantFuture) }
     }
 
+    /// What the "Next deadline" widget shows: the nearest deadline that has not passed yet.
+    private var nextDeadline: NextDeadline? {
+        let today = Calendar.current.startOfDay(for: .now)
+        let future = upcoming.filter { ($0.deadline ?? .distantPast) >= today }
+        guard let first = future.first, let date = first.deadline, let exp = first.explanation else { return nil }
+        return NextDeadline(title: exp.docType, what: exp.deadline.what, date: date,
+                            isPayment: exp.urgency == .pay, moreCount: future.count - 1)
+    }
+
     var body: some View {
         NavigationStack(path: $path) {
             List {
@@ -277,6 +287,10 @@ struct HomeView: View {
             }
         }
         .analyticsScreen("home")
+        .task(id: nextDeadline) {
+            guard !Screenshots.isActive else { return }
+            if NextDeadline.save(nextDeadline) { WidgetCenter.shared.reloadAllTimelines() }
+        }
         .onAppear {
             guard path.isEmpty, let scene = Screenshots.scene else { return }
             switch scene {

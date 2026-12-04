@@ -37,3 +37,20 @@ final class LetterFactsTests: XCTestCase {
         XCTAssertEqual(LetterFacts(text: "ぼやけ").check(e), e)
     }
 }
+
+final class NextDeadlineTests: XCTestCase {
+    func testDaysLeftUsesTokyoDays() {
+        let now = ISO8601DateFormatter().date(from: "2026-06-27T20:00:00Z")! // June 28, 05:00 in Tokyo
+        let due = Explanation.parseDay("2026-06-30")!
+        XCTAssertEqual(NextDeadline.daysLeft(until: due, now: now), 2)
+    }
+
+    func testSaveReportsChanges() {
+        let value = NextDeadline(title: "t", what: nil, date: .now, isPayment: true, moreCount: 0)
+        NextDeadline.save(nil)
+        XCTAssertTrue(NextDeadline.save(value))
+        XCTAssertFalse(NextDeadline.save(value))
+        XCTAssertEqual(NextDeadline.load(), value)
+        XCTAssertTrue(NextDeadline.save(nil))
+    }
+}

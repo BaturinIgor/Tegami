@@ -28,7 +28,9 @@ targets:
       - path: Tegami
         excludes:
           - Resources/Tegami.storekit
+      - Shared
     dependencies:
+      - target: TegamiWidget
       # FirebaseAnalyticsCore, not FirebaseAnalytics: no IDFA, no ATT prompt.
       - package: Firebase
         product: FirebaseAnalyticsCore
@@ -42,6 +44,7 @@ targets:
       path: Tegami/Resources/Tegami.entitlements
       properties:
         com.apple.developer.devicecheck.appattest-environment: production
+        com.apple.security.application-groups: [group.com.tegami.tegami]
     info:
       path: Tegami/Resources/Info.plist
       properties:
@@ -50,7 +53,7 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: en
         CFBundleAllowMixedLocalizations: true
-        CFBundleLocalizations: [en, vi, zh-Hans, zh-Hant, ko, pt-BR, es, id, th, ne, fil, my, ru, uk, ja]
+        CFBundleLocalizations: [en, vi, zh-Hans, zh-Hant, ko, pt-BR, es, id, th, ne, fil]
         ITSAppUsesNonExemptEncryption: false
         NSCameraUsageDescription: Tegami uses the camera to scan a letter so it can explain it to you.
         NSPhotoLibraryUsageDescription: Choose a photo of a letter for Tegami to explain.
@@ -71,6 +74,31 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: NO
+  TegamiWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - TegamiWidget
+      - Shared
+    entitlements:
+      path: TegamiWidget/TegamiWidget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.tegami.tegami]
+    info:
+      path: TegamiWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Tegami
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tegami.tegami.widget
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
   TegamiTests:
     type: bundle.unit-test
     platform: iOS
