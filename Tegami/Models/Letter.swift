@@ -16,6 +16,13 @@ final class Letter {
     var reminderSet: Bool = false
     var isSample: Bool = false
     @Attribute(.externalStorage) var thumbnail: Data?
+    /// Follow-up questions and answers, JSON of [LetterQuestion]. Added in 1.1: optional, so old stores migrate.
+    var questionsData: Data?
+
+    var questions: [LetterQuestion] {
+        get { questionsData.flatMap { try? JSONDecoder().decode([LetterQuestion].self, from: $0) } ?? [] }
+        set { questionsData = try? JSONEncoder().encode(newValue) }
+    }
 
     init(explanation: Explanation, languageCode: String, thumbnail: Data?, isSample: Bool = false) {
         self.explanationData = (try? Explanation.encoder.encode(explanation)) ?? Data()
@@ -39,6 +46,15 @@ extension Letter {
         let to = calendar.startOfDay(for: deadline)
         return calendar.dateComponents([.day], from: from, to: to).day ?? 0
     }
+}
+
+/// One follow-up question about a letter and its answer.
+struct LetterQuestion: Codable, Hashable {
+    var question: String
+    var answer: String
+    /// "claude" or an AppleEngine raw value: shown as a small "answered by" note.
+    var engine: String
+    var askedAt: Date = .now
 }
 
 /// A built-in example so people see the value before they have a letter at hand (and for review and screenshots).

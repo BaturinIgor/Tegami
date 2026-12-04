@@ -13,11 +13,13 @@ Tegami explains letters you photograph. We built it to collect as little as poss
 
 - Explanations and letter thumbnails are stored **only on your iPhone**. You can delete them at any time; deleted letters stay in "Recently deleted" for 30 days and are then removed.
 - When you ask Tegami to explain a letter, the photo is sent over an encrypted connection to our server (Google Cloud, Tokyo region) and from there to Anthropic's Claude API, which writes the explanation. **We do not store the photo or the explanation on our server.** Anthropic does not use data sent through its API to train its models and keeps it only for a limited time for safety and abuse monitoring, under its commercial terms.
+- When you ask a follow-up question about a letter with Tegami Pro, the question and the letter's explanation (not the photo) are sent the same way and are not stored on our server either.
+- If you use Apple Intelligence (Settings → Experimental, or follow-up questions in the free version on supported iPhones), the letter is processed on your iPhone or by Apple's Private Cloud Compute, under Apple's privacy terms; nothing goes to our server.
 - Letters often contain your name, address and other personal details. They are used only to produce the explanation for you.
 
 ## No account
 
-Tegami has no sign-up. To count your free explanations, the app gets an anonymous ID from Firebase Authentication. It is not connected to your name, email or Apple ID. Our server stores only this ID and how many explanations it used.
+Tegami has no sign-up. To count your free explanations, the app gets an anonymous ID from Firebase Authentication. It is not connected to your name, email or Apple ID. Our server stores only this ID and how many explanations and questions it used.
 
 ## Purchases
 

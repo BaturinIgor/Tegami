@@ -133,7 +133,7 @@ struct ScanFlow: View {
         case .fairUse: ("Monthly limit reached", "You've explained 100 letters this month. The limit resets on the 1st.")
         case .appleUnavailable: ("Apple Intelligence isn't ready", "Turn on Apple Intelligence in Settings and wait until it finishes downloading, or switch back to the standard engine in Tegami settings.")
         case .languageNotSupported: ("Language not supported", "Apple Intelligence can't write in this language yet. Choose another language or switch back to the standard engine in Tegami settings.")
-        case .refused, .server, .freeUsedUp: ("Couldn't explain this letter", "Try again with the whole page in the photo, flat and in good light. Your free explanation was not used.")
+        case .refused, .server, .freeUsedUp, .proOnly: ("Couldn't explain this letter", "Try again with the whole page in the photo, flat and in good light. Your free explanation was not used.")
         }
         return ContentUnavailableView {
             Label(title, systemImage: "exclamationmark.bubble")

@@ -64,7 +64,7 @@ Targets for the first month: 60% of installs see a full explanation (sample or r
 ## 1.1
 - [x] App UI localized: vi, zh-Hans, zh-Hant, ko, pt-BR, id, th, ne, fil, es
 - [x] Example letter in the chosen language (not only English)
-- [ ] Ask a follow-up question about a letter ("can I pay in installments?")
+- [x] Ask a follow-up question about a letter ("can I pay in installments?"): Pro via Claude (`askLetter`), free via Apple Intelligence
 - [ ] Widget: next deadline
 ## 1.2
 - [ ] Draft the reply form (書き方): what to write in each box

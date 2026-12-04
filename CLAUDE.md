@@ -6,7 +6,8 @@ iOS app for foreigners in Japan: photograph an official letter (city office, tax
 
 - Swift and SwiftUI, iOS 18+, iPhone only. XcodeGen (`project.yml`); the `.xcodeproj` is generated and not committed.
 - SwiftData on device. No accounts: Firebase anonymous Auth only identifies the install for the scan allowance.
-- Backend: one Firebase Cloud Function `explainLetter` (`backend/functions`, TypeScript, region asia-northeast1) that calls the Claude API. App Check (App Attest) is enforced; the Anthropic key lives only in Google Secret Manager.
+- Backend: Firebase Cloud Functions `explainLetter` (photo → explanation) and `askLetter` (follow-up question about an explanation, Pro) in `backend/functions` (TypeScript, region asia-northeast1), both calling the Claude API. App Check (App Attest) is enforced; the Anthropic key lives only in Google Secret Manager.
+- Apple Intelligence (FoundationModels, iOS 27) as a free engine: `AppleExplainer` + `LetterFacts` (OCR dates/amounts/phones checked against the answer). Measure changes with `tools/apple-eval/run.sh`.
 - StoreKit 2 for Tegami Pro. The server verifies the signed transaction itself (`backend/functions/src/appstore.ts`).
 - Google Analytics for Firebase (`FirebaseAnalyticsCore`, no IDFA), same scheme as the other apps.
 

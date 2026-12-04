@@ -76,6 +76,8 @@ struct ResultView: View {
 
                 contactCard(exp)
 
+                if !letter.isSample { AskCard(letter: letter, explanation: exp).id("ask") }
+
                 if let ignored = exp.ifIgnored {
                     Card(title: "If you do nothing") { Text(verbatim: ignored) }
                 }
@@ -111,6 +113,7 @@ struct ResultView: View {
         .onAppear {
             // App Store screenshots (-Screenshots steps|counter).
             if Screenshots.scene == "steps" { proxy.scrollTo("steps", anchor: .top) }
+            if Screenshots.scene == "ask" { proxy.scrollTo("ask", anchor: .top) }
             if Screenshots.scene == "counter" { showCounter = true }
         }
         }

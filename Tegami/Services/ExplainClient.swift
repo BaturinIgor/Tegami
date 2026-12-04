@@ -9,6 +9,8 @@ enum ExplainError: Error, Equatable {
     case appleUnavailable
     /// Apple's model has no support for the chosen explanation language.
     case languageNotSupported
+    /// Follow-up questions with the standard engine need Tegami Pro.
+    case proOnly
 }
 
 /// Sends the photographed pages to the `explainLetter` Cloud Function. The photo is not stored on the server.
@@ -44,6 +46,34 @@ final class ExplainClient {
         } catch let error as ExplainError {
             throw error
         } catch let error as NSError {
+            throw Self.map(error)
+        }
+    }
+
+    /// A follow-up question about an explained letter (`askLetter`, Pro). Only the explanation is sent, not the photo.
+    func ask(_ question: String, about explanation: Explanation, history: [LetterQuestion], language: ExplainLanguage,
+             transaction: String?) async throws -> String {
+        guard FirebaseSetup.isConfigured else { throw ExplainError.notConfigured }
+        do {
+            if Auth.auth().currentUser == nil { _ = try await Auth.auth().signInAnonymously() }
+            let json = String(data: try Explanation.encoder.encode(explanation), encoding: .utf8) ?? "{}"
+            var payload: [String: Any] = [
+                "explanation": json,
+                "question": question,
+                "history": history.suffix(6).map { ["q": $0.question, "a": $0.answer] },
+                "languageCode": language.code,
+                "languageName": "\(language.englishName) (\(language.nativeName))",
+            ]
+            if let transaction { payload["transaction"] = transaction }
+            let callable = Functions.functions(region: "asia-northeast1").httpsCallable("askLetter")
+            callable.timeoutInterval = 90
+            let result = try await callable.call(payload)
+            guard let dict = result.data as? [String: Any], let answer = dict["answer"] as? String else { throw ExplainError.server }
+            return answer
+        } catch let error as ExplainError {
+            throw error
+        } catch let error as NSError {
+            if error.domain == FunctionsErrorDomain, error.localizedDescription.contains("pro_only") { throw ExplainError.proOnly }
             throw Self.map(error)
         }
     }

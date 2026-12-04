@@ -35,3 +35,19 @@ test("refund gives the scan back", () => {
   assert.equal(refund({ free_used: 2, month: "2026-12", pro_count: 0 }, "free").free_used, 1);
   assert.equal(refund({ free_used: 0, month: "2026-12", pro_count: 0 }, "pro").pro_count, 0);
 });
+
+test("questions are Pro only and capped per month", async () => {
+  const { decideQuestion, PRO_QUESTIONS_PER_MONTH } = await import("./quota.js");
+  assert.deepEqual(decideQuestion(undefined, false, now), { allowed: false, reason: "pro_only" });
+  const first = decideQuestion(undefined, true, now);
+  assert.ok(first.allowed && first.next.questions === 1);
+  const full = { free_used: 0, month: "2026-12", pro_count: 5, questions: PRO_QUESTIONS_PER_MONTH };
+  assert.deepEqual(decideQuestion(full, true, now), { allowed: false, reason: "pro_fair_use" });
+  const nextMonth = decideQuestion(full, true, new Date("2027-01-02T03:00:00Z"));
+  assert.ok(nextMonth.allowed && nextMonth.next.questions === 1 && nextMonth.next.pro_count === 0);
+});
+
+test("scans keep the question count", () => {
+  const d = decide({ free_used: 0, month: "2026-12", pro_count: 1, questions: 7 }, true, now);
+  assert.ok(d.allowed && d.next.questions === 7);
+});

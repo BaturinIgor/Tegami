@@ -277,6 +277,43 @@ enum AppleExplainer {
         }
     }
 
+    /// Answers a follow-up question from the explanation (not the photo): Apple's server model if it can, else on-device.
+    static func answer(_ question: String, about e: Explanation, history: [(q: String, a: String)],
+                       languageName: String, languageCode: String) async throws -> (text: String, engine: AppleEngine) {
+        var engine = AppleEngine.deviceText
+        if availability(.cloudText) == nil, await supports(.cloudText, languageCode: languageCode) { engine = .cloudText }
+        if let reason = availability(engine) { throw AppleExplainerError.unavailable(reason) }
+        if !(await supports(engine, languageCode: languageCode)) { throw AppleExplainerError.languageNotSupported }
+        // A compact digest: the on-device model's context is small.
+        var facts = ["What it is: \(e.docType) from \(e.sender.name) (\(e.sender.nameJa))", "Summary: \(e.summary)"]
+        if let d = e.deadline.date { facts.append("Deadline: \(d) — \(e.deadline.what ?? "")") }
+        if !e.amounts.isEmpty { facts.append("Amounts: " + e.amounts.map { "\($0.label) ¥\($0.yen)\($0.due.map { " due \($0)" } ?? "")" }.joined(separator: "; ")) }
+        if !e.steps.isEmpty { facts.append("Steps: " + e.steps.map { "\($0.title): \($0.detail)" }.joined(separator: " | ")) }
+        if let phone = e.contact.phone { facts.append("Contact: \(e.contact.office ?? "") \(phone) \(e.contact.hours ?? "")") }
+        if let ignored = e.ifIgnored { facts.append("If ignored: \(ignored)") }
+        facts.append("Letter text (translated): " + String(e.fullTranslation.prefix(engine.usesCloud ? 6000 : 1500)))
+        let rules = """
+        You help a foreigner in Japan with one official letter. Answer in \(languageName) in 2-5 short sentences. \
+        Use only the facts below for amounts, dates, phone numbers and offices; never invent them. General knowledge of \
+        Japanese offices and payments is fine, but say when it depends on the city and suggest asking the office. \
+        Not legal or tax advice.
+        """
+        let session = engine.usesCloud
+            ? LanguageModelSession(model: PrivateCloudComputeLanguageModel(), instructions: rules)
+            : LanguageModelSession(model: SystemLanguageModel.default, instructions: rules)
+        let earlier = history.suffix(3).map { "Q: \($0.q)\nA: \($0.a)" }.joined(separator: "\n")
+        let prompt = facts.joined(separator: "\n") + (earlier.isEmpty ? "" : "\n\nEarlier questions:\n" + earlier)
+            + "\n\nQuestion: \(question)"
+        do {
+            let response = try await session.respond(to: prompt, options: GenerationOptions(temperature: 0.2))
+            return (response.content.trimmingCharacters(in: .whitespacesAndNewlines), engine)
+        } catch let error as LanguageModelError {
+            throw map(error)
+        } catch let error as PrivateCloudComputeLanguageModel.Error {
+            throw map(error)
+        }
+    }
+
     static func convert(_ a: AppleExplanation) -> Explanation {
         func opt(_ s: String) -> String? { s.trimmingCharacters(in: .whitespaces).isEmpty ? nil : s }
         return Explanation(

@@ -6,7 +6,8 @@ import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { logger } from "firebase-functions/v2";
 import { isActivePro } from "./appstore.js";
 import { SYSTEM_PROMPT, userText } from "./prompt.js";
-import { decide, refund, type Usage } from "./quota.js";
+import { decide, decideQuestion, refund, type Usage } from "./quota.js";
+import { ASK_SYSTEM_PROMPT, askMessages, validateAsk } from "./ask.js";
 import { explanationSchema } from "./schema.js";
 
 initializeApp();
@@ -121,3 +122,58 @@ async function callClaude(input: Request): Promise<unknown> {
     throw new HttpsError("unavailable", "bad_json");
   }
 }
+
+export const askLetter = onCall(
+  {
+    region: "asia-northeast1",
+    secrets: [anthropicKey],
+    enforceAppCheck: true,
+    consumeAppCheckToken: false,
+    timeoutSeconds: 90,
+    memory: "256MiB",
+    maxInstances: 20,
+  },
+  async (req) => {
+    const uid = req.auth?.uid;
+    if (!uid) throw new HttpsError("unauthenticated", "sign_in");
+    const input = validateAsk(req.data);
+    const appId = Number(appAppleId.value()) || undefined;
+    const pro = await isActivePro(input.transaction, appId).catch(() => false);
+
+    const ref = db.collection("usage").doc(uid);
+    const decision = await db.runTransaction(async (t) => {
+      const snap = await t.get(ref);
+      const d = decideQuestion(snap.exists ? (snap.data() as Usage) : undefined, pro, new Date());
+      if (d.allowed) t.set(ref, d.next);
+      return d;
+    });
+    if (!decision.allowed) throw new HttpsError("resource-exhausted", decision.reason);
+
+    const started = Date.now();
+    try {
+      const client = new Anthropic({ apiKey: anthropicKey.value(), maxRetries: 2, timeout: 60_000 });
+      const response = await client.beta.messages.create({
+        model: MODEL,
+        max_tokens: 16000,
+        betas: ["server-side-fallback-2026-07-01"],
+        fallbacks: "default",
+        output_config: { effort: "low" }, // a short chat answer about facts already in the explanation
+        system: [{ type: "text", text: ASK_SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
+        messages: askMessages(input),
+      });
+      if (response.stop_reason === "refusal") throw new HttpsError("failed-precondition", "refused");
+      const answer = response.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("").trim();
+      if (!answer) throw new HttpsError("unavailable", "empty");
+      // Sizes and timings only: never the question or the answer.
+      logger.info("answered", { lang: input.languageCode, turns: input.history.length + 1, ms: Date.now() - started });
+      return { answer };
+    } catch (err) {
+      const snap = await ref.get();
+      const usage = snap.data() as Usage | undefined;
+      if (usage) await ref.set({ ...usage, questions: Math.max(0, (usage.questions ?? 1) - 1) });
+      if (err instanceof HttpsError) throw err;
+      logger.error("ask_failed", { name: (err as Error)?.name, status: (err as { status?: number })?.status });
+      throw new HttpsError("unavailable", "model");
+    }
+  },
+);
