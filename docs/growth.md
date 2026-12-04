@@ -60,10 +60,10 @@ Targets for the first month: 60% of installs see a full explanation (sample or r
 - [x] Firebase Analytics with build_type
 - [ ] Firebase project, Anthropic key, first deploy
 - [ ] Quality check on 15 real letters in 4 languages
-- [ ] Screenshots and listing in en, vi, zh-Hans, ko, pt-BR
+- [x] Screenshots and listing in en, vi, zh-Hans, ko, pt-BR (`tools/screenshots/shots.sh`)
 ## 1.1
-- [ ] App UI localized: vi, zh-Hans, zh-Hant, ko, pt-BR, id, th, ne, fil, es
-- [ ] Example letter in the chosen language (not only English)
+- [x] App UI localized: vi, zh-Hans, zh-Hant, ko, pt-BR, id, th, ne, fil, es
+- [x] Example letter in the chosen language (not only English)
 - [ ] Ask a follow-up question about a letter ("can I pay in installments?")
 - [ ] Widget: next deadline
 ## 1.2

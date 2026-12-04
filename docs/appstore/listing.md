@@ -63,6 +63,8 @@ Group display name: Tegami Pro.
 
 ## Screenshots (6.9", 1320×2868)
 
+Generated: `tools/screenshots/shots.sh [locales]` → `docs/appstore/screenshots/<locale>/` (not committed; captions in `tools/screenshots/captions.json`). English has 6 shots, vi/zh-Hans/ko/pt-BR have the first 4 with the explanation in that language.
+
 Launch with `-Screenshots <scene>`; captions above the device, large, one idea each. The first two must sell the app alone.
 
 1. **"What does this letter want?"** — result of the resident tax letter: "Payment needed", ¥18,400, deadline badge.

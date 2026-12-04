@@ -41,6 +41,7 @@ struct ScanFlow: View {
                 }
         }
         .onAppear {
+            if #available(iOS 27.0, *), let engine = AppleEngine.selected { AppleExplainer.prewarm(engine) }
             if !request.pages.isEmpty {
                 pages = request.pages
                 stage = .confirm

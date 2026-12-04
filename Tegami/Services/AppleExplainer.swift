@@ -8,6 +8,8 @@ import FoundationModels
 /// Experiment: explain a letter with Apple's own models instead of Claude. No server, no per-letter cost.
 /// Plain Foundation + Vision + FoundationModels so the same file also builds into tools/apple-eval (a macOS CLI).
 enum AppleEngine: String, CaseIterable, Identifiable {
+    /// Cloud photo engine, falling back to on-device text when the cloud can't answer.
+    case auto
     /// Apple's server model (Private Cloud Compute) reads the photo itself. iOS 27, per-user quota set by Apple.
     case cloudImage = "cloud_image"
     /// Apple's server model gets the text that Vision read from the photo.
@@ -20,6 +22,7 @@ enum AppleEngine: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
+        case .auto: "Apple Intelligence"
         case .cloudImage: "Apple cloud · photo"
         case .cloudText: "Apple cloud · text"
         case .deviceText: "On-device · text"
@@ -152,6 +155,7 @@ enum AppleExplainer {
 
     /// Whether the chosen engine can run here, and if not, why.
     static func availability(_ engine: AppleEngine) -> String? {
+        if engine == .auto { return availability(.cloudImage) == nil ? nil : availability(.deviceText) }
         if engine.usesCloud {
             switch PrivateCloudComputeLanguageModel().availability {
             case .available: return nil
@@ -164,59 +168,112 @@ enum AppleExplainer {
         }
     }
 
-    /// `useFacts`: put the dates, amounts and phones found by OCR into the prompt and drop answers the letter does not contain.
     /// Whether the engine's model can write in this language (Apple's models cover fewer languages than Claude).
     static func supports(_ engine: AppleEngine, languageCode: String) async -> Bool {
-        let locale = Locale(identifier: languageCode)
+        let locale = Locale(identifier: languageCode == "ja-easy" ? "ja" : languageCode)
+        if engine == .auto {
+            if await supports(.cloudImage, languageCode: languageCode) { return true }
+            return await supports(.deviceText, languageCode: languageCode)
+        }
         if engine.usesCloud { return (try? await PrivateCloudComputeLanguageModel().supportsLocale(locale)) ?? false }
         return SystemLanguageModel.default.supportsLocale(locale)
     }
 
+    /// Loads the model ahead of time (call when the scan screen opens): the first answer then starts sooner.
+    static func prewarm(_ engine: AppleEngine) {
+        let resolved = engine == .auto ? (availability(.cloudImage) == nil ? AppleEngine.cloudImage : .deviceText) : engine
+        guard availability(resolved) == nil else { return }
+        session(for: resolved).prewarm()
+    }
+
+    /// `useFacts`: put the dates, amounts and phones found by OCR into the prompt and drop answers the letter does not contain.
+    /// `.auto` uses Apple's server model reading the photo, and the on-device model when the server is out of reach,
+    /// over Apple's quota or does not support the language.
     static func explain(images: [CGImage], engine: AppleEngine, languageName: String, languageCode: String, today: String,
                         useFacts: Bool = true) async throws -> Result {
+        guard engine == .auto else {
+            return try await explainOnce(images: images, engine: engine, languageName: languageName, languageCode: languageCode,
+                                         today: today, useFacts: useFacts)
+        }
+        do {
+            return try await explainOnce(images: images, engine: .cloudImage, languageName: languageName, languageCode: languageCode,
+                                         today: today, useFacts: useFacts)
+        } catch let error as AppleExplainerError {
+            switch error {
+            case .unavailable, .quotaReached, .offline, .languageNotSupported, .failed:
+                return try await explainOnce(images: images, engine: .deviceText, languageName: languageName,
+                                             languageCode: languageCode, today: today, useFacts: useFacts)
+            case .tooLong, .refused:
+                throw error
+            }
+        }
+    }
+
+    private static func session(for engine: AppleEngine) -> LanguageModelSession {
+        engine.usesCloud
+            ? LanguageModelSession(model: PrivateCloudComputeLanguageModel(), instructions: instructions)
+            : LanguageModelSession(model: SystemLanguageModel.default, instructions: instructions)
+    }
+
+    private static func explainOnce(images: [CGImage], engine: AppleEngine, languageName: String, languageCode: String,
+                                    today: String, useFacts: Bool) async throws -> Result {
         if let reason = availability(engine) { throw AppleExplainerError.unavailable(reason) }
         if !(await supports(engine, languageCode: languageCode)) { throw AppleExplainerError.languageNotSupported }
         let started = Date()
         // OCR runs for every engine: the photo engines use it only to check facts.
         let recognized = (engine.usesOCR || useFacts) ? try LetterOCR.text(from: images) : nil
-        let ocrText = engine.usesOCR ? recognized : nil
         let facts = useFacts ? recognized.map(LetterFacts.init(text:)) : nil
         var task = "Target language: \(languageName) (\(languageCode)). Today in Japan: \(today). Explain this letter."
         if let hint = facts?.promptHint, !hint.isEmpty { task += "\n\n" + hint }
 
-        let session: LanguageModelSession = engine.usesCloud
-            ? LanguageModelSession(model: PrivateCloudComputeLanguageModel(), instructions: instructions)
-            : LanguageModelSession(model: SystemLanguageModel.default, instructions: instructions)
-
-        let prompt: Prompt
-        if let ocrText {
-            prompt = Prompt { task; "Text of the letter (read by OCR, may contain errors):\n\(ocrText)" }
-        } else {
-            let attachments = images.map { Attachment($0) }
-            prompt = Prompt { task; attachments }
+        // The on-device model has a small context: a long letter is retried with its text cut to fit.
+        var limits: [Int?] = [nil]
+        if engine.usesOCR, let count = recognized?.count, count > 1500 { limits += [count * 6 / 10, count * 35 / 100] }
+        var lastError: Error = AppleExplainerError.tooLong
+        for limit in limits {
+            let prompt: Prompt
+            if engine.usesOCR, var text = recognized {
+                if let limit, text.count > limit { text = String(text.prefix(limit)) + "\n[… rest of the letter cut for length]" }
+                prompt = Prompt { task; "Text of the letter (read by OCR, may contain errors):\n\(text)" }
+            } else {
+                let attachments = images.map { Attachment($0) }
+                prompt = Prompt { task; attachments }
+            }
+            do {
+                let response = try await session(for: engine).respond(to: prompt, generating: AppleExplanation.self,
+                                                                       options: GenerationOptions(temperature: 0))
+                var explanation = convert(response.content)
+                if limit != nil {
+                    explanation.uncertain.append("The letter was long: only its first part was read.")
+                    if explanation.confidence == .high { explanation.confidence = .medium }
+                }
+                if let facts { explanation = facts.check(explanation) }
+                return Result(explanation: explanation, seconds: Date().timeIntervalSince(started), ocrText: recognized)
+            } catch let error as LanguageModelError {
+                if case .contextSizeExceeded = error { lastError = AppleExplainerError.tooLong; continue }
+                throw map(error)
+            } catch let error as PrivateCloudComputeLanguageModel.Error {
+                throw map(error)
+            }
         }
+        throw lastError
+    }
 
-        do {
-            let response = try await session.respond(to: prompt, generating: AppleExplanation.self,
-                                                     options: GenerationOptions(temperature: 0))
-            var explanation = convert(response.content)
-            if let facts { explanation = facts.check(explanation) }
-            return Result(explanation: explanation, seconds: Date().timeIntervalSince(started), ocrText: recognized)
-        } catch let error as PrivateCloudComputeLanguageModel.Error {
-            switch error {
-            case .quotaLimitReached: throw AppleExplainerError.quotaReached
-            case .networkFailure: throw AppleExplainerError.offline
-            case .serviceUnavailable: throw AppleExplainerError.unavailable("serviceUnavailable")
-            default: break
-            }
-            throw AppleExplainerError.failed("\(error)")
-        } catch let error as LanguageModelError {
-            switch error {
-            case .contextSizeExceeded: throw AppleExplainerError.tooLong
-            case .unsupportedLanguageOrLocale: throw AppleExplainerError.languageNotSupported
-            case .guardrailViolation, .refusal: throw AppleExplainerError.refused
-            default: throw AppleExplainerError.failed("\(error)")
-            }
+    private static func map(_ error: PrivateCloudComputeLanguageModel.Error) -> AppleExplainerError {
+        switch error {
+        case .quotaLimitReached: .quotaReached
+        case .networkFailure: .offline
+        case .serviceUnavailable: .unavailable("serviceUnavailable")
+        default: .failed("\(error)")
+        }
+    }
+
+    private static func map(_ error: LanguageModelError) -> AppleExplainerError {
+        switch error {
+        case .contextSizeExceeded: .tooLong
+        case .unsupportedLanguageOrLocale: .languageNotSupported
+        case .guardrailViolation, .refusal: .refused
+        default: .failed("\(error)")
         }
     }
 

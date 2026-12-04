@@ -1,0 +1,104 @@
+{
+  "amounts": [
+    {
+      "due": "2026-06-30",
+      "label": "1. Rate",
+      "yen": 18400
+    },
+    {
+      "due": "2026-08-31",
+      "label": "2. Rate",
+      "yen": 18300
+    },
+    {
+      "due": "2026-10-31",
+      "label": "3. Rate",
+      "yen": 18300
+    },
+    {
+      "due": "2027-01-31",
+      "label": "4. Rate",
+      "yen": 18300
+    }
+  ],
+  "bring_items": [
+    "Zahlschein (納付書)",
+    "Bargeld oder Bezahl-App"
+  ],
+  "category": "resident_tax",
+  "confidence": "high",
+  "contact": {
+    "address_ja": "東京都新宿区歌舞伎町1-4-1",
+    "hours": "Werktags 8:30–17:00",
+    "office": "Bezirksamt Shinjuku, Steuerabteilung",
+    "office_ja": "新宿区役所 税務課",
+    "phone": "03-5273-4139"
+  },
+  "counter_phrase": {
+    "ja": "この住民税の納税通知書について、分割で払えるか相談したいです。",
+    "meaning": "Ich möchte fragen, ob ich diese Einwohnersteuer in Raten zahlen kann.",
+    "reading": "この じゅうみんぜいの のうぜいつうちしょに ついて、ぶんかつで はらえるか そうだん したいです。 (Kono juuminzei no nouzei tsuuchisho ni tsuite, bunkatsu de haraeru ka soudan shitai desu.)"
+  },
+  "deadline": {
+    "date": "2026-06-30",
+    "what": "1. Rate bezahlen"
+  },
+  "doc_type": "Einwohnersteuer-Bescheid 2026, 1. Rate",
+  "full_translation": "Zahlungsbescheid 2026 über die Einwohnersteuer des Sonderbezirks und die Einwohnersteuer der Präfektur Tokio\n\nIhre Einwohnersteuer für 2026 wurde auf Grundlage Ihres Einkommens im Jahr 2025 wie unten festgesetzt. Bitte zahlen Sie jede Rate bis zu ihrem Fälligkeitsdatum mit den beigefügten Zahlscheinen.\n\nJahresbetrag: 73.300 Yen\n1. Rate: 18.400 Yen, fällig am 30. Juni 2026\n2. Rate: 18.300 Yen, fällig am 31. August 2026\n3. Rate: 18.300 Yen, fällig am 31. Oktober 2026\n4. Rate: 18.300 Yen, fällig am 31. Januar 2027\n\nWenn Sie nicht bis zum Fälligkeitsdatum zahlen, wird ein Säumniszuschlag berechnet. Wenn Sie Schwierigkeiten beim Zahlen haben, wenden Sie sich bitte an die Steuerabteilung.",
+  "if_ignored": "Nach dem Termin bekommen Sie eine Mahnung mit Säumniszuschlag (延滞金). Unbezahlte Einwohnersteuer kann bei der Visumverlängerung Probleme machen.",
+  "is_official": true,
+  "key_terms": [
+    {
+      "ja": "住民税",
+      "meaning": "Einwohnersteuer, die an Ihre Stadt und Präfektur geht",
+      "reading": "じゅうみんぜい (juuminzei)"
+    },
+    {
+      "ja": "納税通知書",
+      "meaning": "Steuerzahlungsbescheid",
+      "reading": "のうぜいつうちしょ (nouzei tsuuchisho)"
+    },
+    {
+      "ja": "納期限",
+      "meaning": "Zahlungsfrist",
+      "reading": "のうきげん (noukigen)"
+    },
+    {
+      "ja": "第1期",
+      "meaning": "1. Rate",
+      "reading": "だいいっき (dai ikki)"
+    },
+    {
+      "ja": "延滞金",
+      "meaning": "Säumniszuschlag",
+      "reading": "えんたいきん (entaikin)"
+    }
+  ],
+  "readable": true,
+  "sender": {
+    "name": "Bezirksamt Shinjuku, Steuerabteilung",
+    "name_ja": "新宿区役所 税務課"
+  },
+  "steps": [
+    {
+      "detail": "Trennen Sie den Zahlschein mit der Aufschrift 第1期 unten am Brief ab. Jede Rate hat einen eigenen Zahlschein.",
+      "title": "Zahlschein für die 1. Rate finden"
+    },
+    {
+      "detail": "Bringen Sie den Zahlschein in einen beliebigen Konbini (7-Eleven, Lawson, FamilyMart) oder zu einer Bank und zahlen Sie bar. Sie können den Barcode auch mit PayPay oder LINE Pay scannen.",
+      "title": "Vor dem 30. Juni zahlen"
+    },
+    {
+      "detail": "Bewahren Sie die abgestempelte Quittung auf. Sie brauchen sie vielleicht für die Verlängerung Ihres Visums.",
+      "title": "Quittung aufbewahren"
+    },
+    {
+      "detail": "Zahlen Sie jeden weiteren Zahlschein bis zu seinem Datum, oder zahlen Sie alles auf einmal mit dem Zahlschein für das ganze Jahr.",
+      "title": "Für die nächsten Raten wiederholen"
+    }
+  ],
+  "summary": "Das ist Ihr Bescheid über die Einwohnersteuer für dieses Jahr. Zahlen Sie die 1. Rate von 18.400 Yen bis zum 30. Juni im Konbini, bei einer Bank oder mit einer Bezahl-App. Wenn das Zahlen schwierig ist, können Sie beim Steueramt nach kleineren Teilzahlungen fragen.",
+  "title_ja": "令和8年度 特別区民税・都民税 納税通知書",
+  "uncertain": [],
+  "urgency": "pay"
+}

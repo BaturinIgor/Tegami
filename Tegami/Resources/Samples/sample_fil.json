@@ -1,0 +1,104 @@
+{
+  "amounts": [
+    {
+      "due": "2026-06-30",
+      "label": "Unang hulog",
+      "yen": 18400
+    },
+    {
+      "due": "2026-08-31",
+      "label": "Ikalawang hulog",
+      "yen": 18300
+    },
+    {
+      "due": "2026-10-31",
+      "label": "Ikatlong hulog",
+      "yen": 18300
+    },
+    {
+      "due": "2027-01-31",
+      "label": "Ikaapat na hulog",
+      "yen": 18300
+    }
+  ],
+  "bring_items": [
+    "Payment slip (納付書)",
+    "Cash o payment app"
+  ],
+  "category": "resident_tax",
+  "confidence": "high",
+  "contact": {
+    "address_ja": "東京都新宿区歌舞伎町1-4-1",
+    "hours": "Lunes hanggang Biyernes, 8:30–17:00",
+    "office": "Tax Division ng Shinjuku City Office",
+    "office_ja": "新宿区役所 税務課",
+    "phone": "03-5273-4139"
+  },
+  "counter_phrase": {
+    "ja": "この住民税の納税通知書について、分割で払えるか相談したいです。",
+    "meaning": "Gusto ko pong itanong kung puwedeng hulugan ang bayad sa resident tax na ito.",
+    "reading": "この じゅうみんぜいの のうぜいつうちしょに ついて、ぶんかつで はらえるか そうだん したいです。 (Kono juuminzei no nouzei tsuuchisho ni tsuite, bunkatsu de haraeru ka soudan shitai desu.)"
+  },
+  "deadline": {
+    "date": "2026-06-30",
+    "what": "Bayaran ang unang hulog"
+  },
+  "doc_type": "Singil sa resident tax para sa 2026, unang hulog",
+  "full_translation": "Abiso ng Pagbabayad ng Special Ward Resident Tax at Metropolitan Resident Tax para sa 2026\n\nNapagpasyahan na ang iyong resident tax para sa 2026 gaya ng nasa ibaba, batay sa iyong kita noong 2025. Pakibayaran ang bawat hulog bago ang takdang petsa gamit ang mga kalakip na payment slip.\n\nKabuuan sa isang taon: ¥73,300\nUnang hulog: ¥18,400, hanggang Hunyo 30, 2026\nIkalawang hulog: ¥18,300, hanggang Agosto 31, 2026\nIkatlong hulog: ¥18,300, hanggang Oktubre 31, 2026\nIkaapat na hulog: ¥18,300, hanggang Enero 31, 2027\n\nKung hindi ka magbabayad bago ang takdang petsa, sisingilin ka ng multa sa late na bayad. Kung nahihirapan kang magbayad, makipag-ugnayan sa Tax Division.",
+  "if_ignored": "Kapag lumampas ang petsa, makakatanggap ka ng paalala na may multa sa late na bayad (延滞金). Ang hindi nabayarang resident tax ay puwedeng magdulot ng problema sa pag-renew ng visa mo.",
+  "is_official": true,
+  "key_terms": [
+    {
+      "ja": "住民税",
+      "meaning": "Resident tax, binabayaran sa iyong lungsod at prefecture",
+      "reading": "じゅうみんぜい (juuminzei)"
+    },
+    {
+      "ja": "納税通知書",
+      "meaning": "Abiso ng pagbabayad ng buwis",
+      "reading": "のうぜいつうちしょ (nouzei tsuuchisho)"
+    },
+    {
+      "ja": "納期限",
+      "meaning": "Huling araw ng pagbabayad",
+      "reading": "のうきげん (noukigen)"
+    },
+    {
+      "ja": "第1期",
+      "meaning": "Unang hulog",
+      "reading": "だいいっき (dai ikki)"
+    },
+    {
+      "ja": "延滞金",
+      "meaning": "Multa sa late na bayad",
+      "reading": "えんたいきん (entaikin)"
+    }
+  ],
+  "readable": true,
+  "sender": {
+    "name": "Tax Division ng Shinjuku City Office",
+    "name_ja": "新宿区役所 税務課"
+  },
+  "steps": [
+    {
+      "detail": "Punitin ang slip na may markang 第1期 sa ibaba ng sulat. May sariling slip ang bawat hulog.",
+      "title": "Hanapin ang payment slip ng unang hulog"
+    },
+    {
+      "detail": "Dalhin ang slip sa kahit anong convenience store (7-Eleven, Lawson, FamilyMart) o bangko at magbayad ng cash. Puwede mo ring i-scan ang barcode gamit ang PayPay o LINE Pay.",
+      "title": "Magbayad bago ang Hunyo 30"
+    },
+    {
+      "detail": "Itago ang resibong may tatak. Baka kailanganin mo ito sa pag-renew ng visa.",
+      "title": "Itago ang resibo"
+    },
+    {
+      "detail": "Bayaran ang bawat natitirang slip bago ang sarili nitong petsa, o bayaran lahat nang isang beses gamit ang slip para sa buong taon.",
+      "title": "Ulitin para sa mga susunod na hulog"
+    }
+  ],
+  "summary": "Ito ang singil mo sa resident tax ngayong taon. Bayaran ang unang hulog na ¥18,400 hanggang Hunyo 30 sa convenience store, bangko, o gamit ang payment app. Kung mahirap magbayad, puwede mong itanong sa tax office kung puwedeng hatiin ito sa mas maliliit na bayad.",
+  "title_ja": "令和8年度 特別区民税・都民税 納税通知書",
+  "uncertain": [],
+  "urgency": "pay"
+}

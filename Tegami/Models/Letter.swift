@@ -32,7 +32,7 @@ final class Letter {
 
 extension Letter {
     /// Whole days from today (Tokyo calendar) to the deadline; negative when it has passed.
-    static func daysLeft(until deadline: Date, now: Date = .now) -> Int {
+    static func daysLeft(until deadline: Date, now: Date = Screenshots.today) -> Int {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "Asia/Tokyo")!
         let from = calendar.startOfDay(for: now)
@@ -43,6 +43,17 @@ extension Letter {
 
 /// A built-in example so people see the value before they have a letter at hand (and for review and screenshots).
 enum SampleLetter {
+    /// The example in the person's explanation language: Resources/Samples/sample_<code>.json, English if missing.
+    static func explanation(in code: String) -> Explanation {
+        guard code != "en", let url = url(code), let data = try? Data(contentsOf: url),
+              let e = try? Explanation.decoder.decode(Explanation.self, from: data) else { return explanation }
+        return e
+    }
+
+    static func hasTranslation(_ code: String) -> Bool { code == "en" || url(code) != nil }
+
+    private static func url(_ code: String) -> URL? { Bundle.main.url(forResource: "sample_\(code)", withExtension: "json") }
+
     static let explanation = Explanation(
         readable: true,
         isOfficial: true,

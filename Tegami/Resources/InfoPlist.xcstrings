@@ -1,0 +1,201 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCalendarsWriteOnlyAccessUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami agrega a tu calendario la fecha límite de tu carta."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idinadagdag ng Tegami sa iyong calendar ang deadline mula sa iyong sulat."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami menambahkan tenggat dari surat Anda ke kalender."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami는 우편물의 기한을 캘린더에 추가합니다."
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami ले तपाईंको चिठीको अन्तिम मिति क्यालेन्डरमा थप्छ।"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Tegami adiciona o prazo da sua carta ao seu calendário."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami เพิ่มกำหนดเวลาจากจดหมายของคุณลงในปฏิทิน"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami thêm hạn chót trong thư vào lịch của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami 会将信中的截止日期添加到你的日历。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami 會將信中的截止日期加入你的行事曆。"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami usa la cámara para escanear una carta y explicártela."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ginagamit ng Tegami ang camera para i-scan ang sulat at maipaliwanag ito sa iyo."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami menggunakan kamera untuk memindai surat agar dapat menjelaskannya kepada Anda."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami는 우편물을 스캔하여 설명하기 위해 카메라를 사용합니다."
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami ले चिठी स्क्यान गरेर तपाईंलाई व्याख्या गर्न क्यामेरा प्रयोग गर्छ।"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Tegami usa a câmera para escanear uma carta e explicá-la para você."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami ใช้กล้องเพื่อสแกนจดหมายและอธิบายให้คุณ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami dùng camera để quét thư và giải thích cho bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami 使用相机扫描信件，以便为你解读。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami 使用相機掃描信件，以便為你解說。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige la foto de una carta para que Tegami la explique."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pumili ng larawan ng sulat para ipaliwanag ng Tegami."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih foto surat untuk dijelaskan oleh Tegami."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami가 설명할 우편물 사진을 선택하세요."
+          }
+        },
+        "ne": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tegami ले व्याख्या गर्ने चिठीको फोटो छान्नुहोस्।"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha a foto de uma carta para o Tegami explicar."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกรูปภาพจดหมายให้ Tegami อธิบาย"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn ảnh chụp thư để Tegami giải thích."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择一张信件照片，让 Tegami 为你解读。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇一張信件照片，讓 Tegami 為你解說。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

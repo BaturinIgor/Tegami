@@ -61,6 +61,7 @@ struct Explanation: Codable, Hashable {
     }
 
     static func formatYen(_ yen: Int) -> String {
-        yen.formatted(.currency(code: "JPY").precision(.fractionLength(0)))
+        // "¥" + the locale's digit grouping: currency styles print "JPY" or "JP¥" in many locales.
+        "¥" + yen.formatted(.number.grouping(.automatic))
     }
 }

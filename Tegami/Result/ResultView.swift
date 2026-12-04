@@ -198,7 +198,7 @@ struct ResultView: View {
                         }
                     }
                     Spacer()
-                    Text(Decimal(amount.yen), format: .currency(code: "JPY").precision(.fractionLength(0))).font(.headline.monospacedDigit())
+                    Text(verbatim: Explanation.formatYen(amount.yen)).font(.headline.monospacedDigit())
                 }
             }
         }

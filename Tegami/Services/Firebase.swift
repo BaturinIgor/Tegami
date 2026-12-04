@@ -246,6 +246,13 @@ extension View {
 /// Screenshot mode for App Store images: `-Screenshots <home|result|steps|counter|scam|vi>`, sample data, no network.
 enum Screenshots {
     static var isActive: Bool { ProcessInfo.processInfo.arguments.contains("-Screenshots") }
+    /// Screenshots are taken "on June 27, 2026": three days before the sample's first payment date.
+    static var today: Date {
+        guard isActive else { return .now }
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "Asia/Tokyo")!
+        return c.date(from: DateComponents(year: 2026, month: 6, day: 27, hour: 9)) ?? .now
+    }
     static var scene: String? {
         let args = ProcessInfo.processInfo.arguments
         guard let i = args.firstIndex(of: "-Screenshots"), i + 1 < args.count else { return nil }
