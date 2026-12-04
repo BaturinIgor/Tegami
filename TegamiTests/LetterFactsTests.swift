@@ -32,6 +32,46 @@ final class LetterFactsTests: XCTestCase {
         XCTAssertEqual(checked.contact.phone, "03-0001-1234")
     }
 
+    func testDateWithoutEraIsReiwaButBirthDatesAreNot() {
+        let water = """
+        水道・下水道使用水量等のお知らせ　請求予定金額 3,289円
+        お支払い方法 口座振替　振替予定日 5年 8月14日
+        生年月日 昭和６３年１２月８日　交付 令和　8年　8月　1日
+        """
+        let f = LetterFacts(text: water)
+        XCTAssertEqual(Set(f.dates.map(\.iso)), ["2023-08-14", "2026-08-01"])
+    }
+
+    private let scam = """
+    【最終通告】未払い料金のお知らせ　民事訴訟管理センター
+    令和8年12月8日までにご連絡がない場合、法的手続きに移行します。
+    未払い料金 298,000円　至急、下記の個人名義口座へお振込みください。
+    お問い合わせ 090-0000-3456
+    """
+
+    func testScamWordsOverrideTheModel() {
+        var e = SampleLetter.explanation
+        e.urgency = .pay
+        e.isOfficial = true
+        e.deadline.date = "2026-12-08"
+        e.amounts = [.init(label: "fee", yen: 298000, due: "2026-12-08")]
+        e.contact.phone = "090-0000-3456"
+        let f = LetterFacts(text: scam)
+        XCTAssertTrue(f.looksLikeScam)
+        let checked = f.check(e)
+        XCTAssertEqual(checked.urgency, .suspicious)
+        XCTAssertFalse(checked.isOfficial)
+        XCTAssertNil(checked.deadline.date)
+        XCTAssertTrue(checked.steps.isEmpty)
+        XCTAssertNil(checked.contact.phone)
+        XCTAssertNil(checked.amounts.first?.due)
+    }
+
+    func testOfficialLettersAreNotScams() {
+        XCTAssertFalse(LetterFacts(text: tax).looksLikeScam)
+        XCTAssertFalse(LetterFacts(text: "納付書により、コンビニエンスストア、金融機関、またはスマートフォン決済アプリで納付してください。電話 03-0000-1234").looksLikeScam)
+    }
+
     func testUnreadablePhotoChangesNothing() {
         let e = SampleLetter.explanation
         XCTAssertEqual(LetterFacts(text: "ぼやけ").check(e), e)

@@ -35,6 +35,11 @@ Pass bar: zero wrong dates or amounts; at most one minor wording issue per lette
 | Date | Model | Letters | Wrong dates/amounts | Notes |
 |---|---|---|---|---|
 | — | claude-opus-5-5 | — | — | not yet run |
+| 2026-12-04 | Apple on-device, text (`device_text`), en | 4 synthetic ×2 (scan, photo) + 7 real samples | 5 of 15 letters | Synthetic: all right after the scam rule. Real: resident-tax 見方 sheet read income figures as payments; pension enclosure "20 yen"; insurance card "act" not "keep"; child allowance missed the deadline; auto-debited water bill "pay". |
+| 2026-12-04 | Apple on-device, photo (`device_image`), en | same | 8 of 15 (1 tooLong) | Worse: child allowance read as a payment, card expiry as a deadline, meter date as a deadline. |
+| 2026-12-04 | Apple cloud (`cloud_text`, `cloud_image`) | — | — | Not measurable from the command line (ModelManagerError 1046); test inside the app on a device. |
+
+Russian is not supported by Apple's models (languageNotSupported). Before the LetterFacts scam rule both on-device engines told people to pay the scam letter. Real samples and their sources: `tools/apple-eval/letters/real/`. Claude models: `backend/functions/scripts/claude-eval.mjs` (same letters, same expected answers).
 
 ## Forms (1.2)
 

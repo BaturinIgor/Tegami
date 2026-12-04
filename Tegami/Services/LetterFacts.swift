@@ -43,6 +43,11 @@ struct LetterFacts: Equatable {
         for g in matches(#"(令和|平成|R|H)\s*(\d{1,2}|元)\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日"#) {
             if let y = era(g[1], g[2]), let m = Int(g[3]), let d = Int(g[4]) { add(g[0], y, m, d) }
         }
+        // 5年8月14日 with the era left out (utility bills, meter slips): the current era, 令和.
+        // Not after an era name (令和, 平成, 昭和, 大正, 明治, R/H/S/T/M), so a birth date 昭和63年 does not become 2081.
+        for g in matches(#"(?<![\d年]|[和成正治RHSTM]\s{0,3})(\d{1,2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日"#) {
+            if let y = era("令和", g[1]), let m = Int(g[2]), let d = Int(g[3]) { add(g[0], y, m, d) }
+        }
         // R8.6.30, 令和8.6.30
         for g in matches(#"(令和|R)\s*(\d{1,2})[./](\d{1,2})[./](\d{1,2})"#) {
             if let y = era(g[1], g[2]), let m = Int(g[3]), let d = Int(g[4]) { add(g[0], y, m, d) }
@@ -64,7 +69,21 @@ struct LetterFacts: Equatable {
             let phone = "\(g[1])-\(g[2])-\(g[3])"
             if phone.filter(\.isNumber).count >= 10, !phones.contains(phone) { phones.append(phone) }
         }
+
+        // Offices never ask for money to a person's account or in gift cards; the small models miss this.
+        let compact = t.filter { !$0.isWhitespace }
+        scamSignals = Self.scamWords.filter { compact.localizedCaseInsensitiveContains($0) }
+        if compact.contains("電子マネー"), phones.contains(where: { $0.hasPrefix("090") || $0.hasPrefix("080") || $0.hasPrefix("070") }) {
+            scamSignals.append("電子マネー + mobile number")
+        }
     }
+
+    static let scamWords = ["個人名義", "ギフトカード", "ギフト券", "プリペイドカード", "Amazonギフト", "アマゾンギフト",
+                            "iTunesカード", "AppleGiftCard", "GooglePlayカード", "グーグルプレイ", "電子マネーカード"]
+
+    /// Words in the letter that only scams use. Any one makes the letter suspicious, whatever the model said.
+    var scamSignals: [String] = []
+    var looksLikeScam: Bool { !scamSignals.isEmpty }
 
     /// A few lines for the prompt. Empty when nothing was found.
     var promptHint: String {
@@ -80,6 +99,18 @@ struct LetterFacts: Equatable {
     func check(_ e: Explanation) -> Explanation {
         guard isReliable else { return e }
         var e = e
+        if looksLikeScam {
+            // The scam banner says what to do; the model's "pay by …" steps must not reach the person.
+            e.urgency = .suspicious
+            e.isOfficial = false
+            e.deadline.date = nil
+            e.steps = []
+            e.bringItems = []
+            e.ifIgnored = nil
+            e.contact.phone = nil
+            for i in e.amounts.indices { e.amounts[i].due = nil }
+            if !e.uncertain.contains(where: { $0.contains("scam") }) { e.uncertain.append("scam signs: " + scamSignals.joined(separator: ", ")) }
+        }
         let isoDates = Set(dates.map(\.iso))
         if let d = e.deadline.date, !isoDates.contains(d) {
             e.deadline.date = nil

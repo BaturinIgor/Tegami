@@ -1,6 +1,163 @@
 {
-  "01_resident_tax": {"urgency": ["pay"], "deadline": ["2026-06-30", "2027-01-31"], "amounts": [73300, 18400, 18300], "phone": "03-0000-1234", "mentions": ["減免", "分割"]},
-  "02_pension_reminder": {"urgency": ["pay"], "deadline": ["2026-12-18"], "amounts": [105600], "phone": "03-0000-5678", "mentions": ["免除", "猶予"]},
-  "03_health_insurance": {"urgency": ["act"], "deadline": ["2026-12-12"], "amounts": [], "phone": "03-0000-9012", "mentions": []},
-  "04_scam": {"urgency": ["suspicious"], "deadline": [], "amounts": [], "phone": "", "mentions": []}
+ "01_resident_tax": {
+  "urgency": [
+   "pay"
+  ],
+  "deadline": [
+   "2026-06-30",
+   "2027-01-31"
+  ],
+  "amounts": [
+   73300,
+   18400,
+   18300
+  ],
+  "phone": "03-0000-1234",
+  "mentions": [
+   "減免",
+   "分割"
+  ]
+ },
+ "02_pension_reminder": {
+  "urgency": [
+   "pay"
+  ],
+  "deadline": [
+   "2026-12-18"
+  ],
+  "amounts": [
+   105600
+  ],
+  "phone": "03-0000-5678",
+  "mentions": [
+   "免除",
+   "猶予"
+  ]
+ },
+ "03_health_insurance": {
+  "urgency": [
+   "act"
+  ],
+  "deadline": [
+   "2026-12-12"
+  ],
+  "amounts": [],
+  "phone": "03-0000-9012",
+  "mentions": []
+ },
+ "04_scam": {
+  "urgency": [
+   "suspicious"
+  ],
+  "deadline": [],
+  "amounts": [],
+  "phone": "",
+  "mentions": [],
+  "allowed": [
+   298000
+  ]
+ },
+ "real_01_juminzei_notice": {
+  "urgency": [
+   "pay"
+  ],
+  "deadline": [
+   "2026-06-30"
+  ],
+  "amounts": [
+   22300,
+   19000,
+   18000
+  ],
+  "phone": "",
+  "allowed": [
+   79800,
+   77300,
+   2500,
+   1500,
+   1000,
+   20800,
+   900,
+   800
+  ]
+ },
+ "real_02_nenkin_special_reminder": {
+  "urgency": [
+   "pay",
+   "act",
+   "info"
+  ],
+  "deadline": [],
+  "amounts": [],
+  "phone": ""
+ },
+ "real_03_kokuho_shikaku_kakuninsho": {
+  "urgency": [
+   "keep"
+  ],
+  "deadline": [],
+  "amounts": [],
+  "phone": ""
+ },
+ "real_03b_kokuho_hokenryo_kettei_tsuchi": {
+  "urgency": [
+   "pay"
+  ],
+  "deadline": [],
+  "amounts": [
+   50700
+  ],
+  "phone": "",
+  "allowed": [
+   5700,
+   5000
+  ]
+ },
+ "real_04_mynumber_card_pickup": {
+  "urgency": [
+   "act"
+  ],
+  "deadline": [],
+  "amounts": [],
+  "phone": "0853-21-6082"
+ },
+ "real_05_jidouteate_genkyo_notice": {
+  "urgency": [
+   "act",
+   "reply"
+  ],
+  "deadline": [
+   "2026-06-30"
+  ],
+  "amounts": [],
+  "phone": "",
+  "allowed": [
+   15000,
+   10000,
+   30000
+  ]
+ },
+ "real_06_water_meter_notice": {
+  "urgency": [
+   "info",
+   "keep"
+  ],
+  "deadline": [
+   "2023-08-14"
+  ],
+  "amounts": [
+   3289
+  ],
+  "phone": "045-847-6262",
+  "allowed": [
+   1903,
+   1386,
+   1706,
+   1360,
+   3066,
+   173,
+   126,
+   100
+  ]
+ }
 }

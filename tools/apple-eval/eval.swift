@@ -5,7 +5,8 @@ import CoreGraphics
 import Foundation
 import ImageIO
 
-struct Expected: Decodable { var urgency: [String]; var deadline: [String]; var amounts: [Int]; var phone: String }
+/// deadline: the accepted dates, empty when the answer must have none. allowed: amounts that may appear besides the required ones.
+struct Expected: Decodable { var urgency: [String]; var deadline: [String]; var amounts: [Int]; var phone: String; var allowed: [Int]? }
 
 @main struct Eval {
     static func main() async throws {
@@ -49,7 +50,7 @@ struct Expected: Decodable { var urgency: [String]; var deadline: [String]; var 
                             let missing = x.amounts.filter { !got.contains($0) }
                             cols.append(missing.isEmpty ? "ok" : "✗ missing \(missing)")
                             cols.append(x.phone.isEmpty ? "-" : (e.contact.phone == x.phone ? "ok" : "✗ \(e.contact.phone ?? "-")"))
-                            let invented = got.filter { yen in !x.amounts.contains(yen) && !(key == "04_scam" && yen == 298000) }
+                            let invented = got.filter { yen in !x.amounts.contains(yen) && !(x.allowed ?? []).contains(yen) }
                             cols.append(invented.isEmpty ? "ok" : "✗ \(invented.sorted())")
                         } else { cols = ["?", "?", "?", "?", "?"] }
                         print("\(engine.rawValue)\t\(lang)\t\(name)\t\(String(format: "%.0f", r.seconds))\t\(cols.joined(separator: "\t"))\t")
