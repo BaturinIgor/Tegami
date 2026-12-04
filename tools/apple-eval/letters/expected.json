@@ -59,18 +59,19 @@
  },
  "real_01_juminzei_notice": {
   "urgency": [
-   "pay"
+   "pay",
+   "info"
   ],
   "deadline": [
+   "",
    "2026-06-30"
   ],
-  "amounts": [
-   22300,
-   19000,
-   18000
-  ],
+  "amounts": [],
   "phone": "",
   "allowed": [
+   22300,
+   19000,
+   18000,
    79800,
    77300,
    2500,
@@ -93,22 +94,26 @@
  },
  "real_03_kokuho_shikaku_kakuninsho": {
   "urgency": [
-   "keep"
+   "keep",
+   "info"
   ],
-  "deadline": [],
+  "deadline": [
+   "",
+   "2027-07-31"
+  ],
   "amounts": [],
   "phone": ""
  },
  "real_03b_kokuho_hokenryo_kettei_tsuchi": {
   "urgency": [
-   "pay"
+   "pay",
+   "info"
   ],
   "deadline": [],
-  "amounts": [
-   50700
-  ],
+  "amounts": [],
   "phone": "",
   "allowed": [
+   50700,
    5700,
    5000
   ]
@@ -143,6 +148,7 @@
    "keep"
   ],
   "deadline": [
+   "",
    "2023-08-14"
   ],
   "amounts": [

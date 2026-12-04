@@ -11,3 +11,7 @@ Official samples (見本 / 記載例) published by Japanese municipalities and t
 | real_04_mynumber_card_pickup.png | マイナンバーカード受取のご案内 (Izumo) | https://www.city.izumo.shimane.jp/www/contents/1746769334401/simple/mainauketori.pdf p.1 |
 | real_05_jidouteate_genkyo_notice.png | 児童手当 現況届のご案内 (Yokohama) | https://www.city.yokohama.lg.jp/kosodate-kyoiku/oyakokenko/teate/teate/jite-genkyo.files/0110_20260526.pdf p.1 |
 | real_06_water_meter_notice.png | 水道・下水道使用水量等のお知らせ, 見本 (Yokohama) | https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/suido-gesui/suido/ryokin/oshirasehyo.html |
+
+## Expected answers
+
+In `../expected.json`, `deadline` lists the accepted dates: `""` in the list means no date is also right, an empty list means there must be none. `real_01` and `real_03b` are 見方 sheets (how to read your notice) with sample figures, so "info" without amounts is a right answer as well as "pay".
