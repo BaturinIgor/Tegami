@@ -42,7 +42,7 @@ Pass bar: zero wrong dates or amounts; at most one minor wording issue per lette
 | 2026-12-04 | Apple on-device, photo (`device_image`), en | same | 8 of 15 (1 tooLong) | Worse: child allowance read as a payment, card expiry as a deadline, meter date as a deadline. |
 | 2026-12-04 | Apple cloud (`cloud_text`, `cloud_image`) | — | — | Not measurable from the command line (ModelManagerError 1046); test inside the app on a device. |
 
-Russian is not supported by Apple's models (languageNotSupported). Before the LetterFacts scam rule both on-device engines told people to pay the scam letter. Real samples and their sources: `tools/apple-eval/letters/real/`. Claude models: `backend/functions/scripts/claude-eval.mjs` (same letters, same expected answers).
+Russian is not supported by Apple's models (languageNotSupported). Before the LetterFacts scam rule both on-device engines told people to pay the scam letter. Real samples and their sources: `tools/apple-eval/letters/real/`. Claude models: `backend/worker/scripts/claude-eval.mjs` (same letters, same expected answers).
 
 ## Forms (1.2)
 

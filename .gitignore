@@ -14,10 +14,10 @@ Tegami/Resources/GoogleService-Info.plist
 tools/analytics/GoogleService-Info.plist
 
 # Backend
-backend/functions/node_modules/
-backend/functions/lib/
-backend/.firebase/
-backend/functions/.secret.local
+backend/worker/node_modules/
+backend/worker/lib/
+backend/worker/.wrangler/
+backend/worker/.dev.vars
 *.local
 
 docs/appstore/screenshots/

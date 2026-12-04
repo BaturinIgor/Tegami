@@ -5,7 +5,7 @@ import FirebaseAnalytics
 import FirebaseAppCheck
 import FirebaseCore
 
-/// Firebase is needed for two things: the explain function (App Check + anonymous Auth) and anonymous analytics.
+/// Firebase (free Spark plan) is needed for two things: App Check + anonymous Auth tokens for the Tegami server, and analytics.
 /// Without GoogleService-Info.plist the app still runs, but scanning is off (screenshot mode, CI tests).
 enum FirebaseSetup {
     private(set) static var isConfigured = false

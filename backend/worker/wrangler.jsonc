@@ -1,0 +1,18 @@
+// Tegami server on Cloudflare Workers (free plan). Setup: docs/setup.md.
+{
+  "name": "tegami-api",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "vars": {
+    // Firebase -> Project settings -> General.
+    "FIREBASE_PROJECT_ID": "tegami-1a8ba",
+    "FIREBASE_PROJECT_NUMBER": "",
+    // The iOS app's "App ID" (1:…:ios:…); empty allows any app of the project.
+    "FIREBASE_APP_IDS": ""
+  },
+  "d1_databases": [
+    // database_id comes from `npm run db:create`.
+    { "binding": "DB", "database_name": "tegami", "database_id": "", "migrations_dir": "migrations" }
+  ]
+}

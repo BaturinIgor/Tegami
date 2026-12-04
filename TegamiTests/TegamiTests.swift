@@ -2,7 +2,7 @@ import XCTest
 @testable import Tegami
 
 final class TegamiTests: XCTestCase {
-    /// A server response in the exact shape of backend/functions/src/schema.ts.
+    /// A server response in the exact shape of backend/worker/src/schema.ts.
     let serverJSON = """
     {"readable":true,"is_official":true,"sender":{"name":"Japan Pension Service","name_ja":"日本年金機構"},
      "doc_type":"Pension payment notice","title_ja":"国民年金保険料納付案内書","category":"pension","urgency":"pay",
@@ -113,6 +113,15 @@ final class TegamiTests: XCTestCase {
         XCTAssertTrue(Letter.matches(e, query: "shinjuku"))
         XCTAssertTrue(Letter.matches(e, query: "納税"))
         XCTAssertFalse(Letter.matches(e, query: "pension zzz"))
+    }
+
+    func testServerErrorsMapToWhatTheAppShows() {
+        XCTAssertEqual(ExplainClient.map(status: 429, reason: "free_used_up"), .freeUsedUp)
+        XCTAssertEqual(ExplainClient.map(status: 429, reason: "pro_fair_use"), .fairUse)
+        XCTAssertEqual(ExplainClient.map(status: 429, reason: "pro_only"), .proOnly)
+        XCTAssertEqual(ExplainClient.map(status: 422, reason: "refused"), .refused)
+        XCTAssertEqual(ExplainClient.map(status: 401, reason: "app_check"), .server)
+        XCTAssertEqual(ExplainClient.map(status: 503, reason: "model"), .server)
     }
 
     func testShareTextEndsWithLink() {

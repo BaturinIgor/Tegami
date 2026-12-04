@@ -1,7 +1,7 @@
 // Follow-up questions about a letter that was already explained ("can I pay in installments?").
 // The app sends its own copy of the explanation: the server never stores letters, so it has nothing to look up.
 import type Anthropic from "@anthropic-ai/sdk";
-import { HttpsError } from "firebase-functions/v2/https";
+import { ApiError } from "./errors.js";
 
 export const MAX_QUESTION = 500;
 export const MAX_HISTORY = 6;
@@ -32,16 +32,16 @@ export interface AskRequest {
 export function validateAsk(data: unknown): AskRequest {
   const r = data as Partial<AskRequest> | null;
   if (!r || typeof r.explanation !== "string" || r.explanation.length === 0 || r.explanation.length > MAX_EXPLANATION)
-    throw new HttpsError("invalid-argument", "explanation");
+    throw new ApiError("invalid-argument", "explanation");
   try {
     JSON.parse(r.explanation);
   } catch {
-    throw new HttpsError("invalid-argument", "explanation");
+    throw new ApiError("invalid-argument", "explanation");
   }
   const question = typeof r.question === "string" ? r.question.trim() : "";
-  if (question.length === 0 || question.length > MAX_QUESTION) throw new HttpsError("invalid-argument", "question");
+  if (question.length === 0 || question.length > MAX_QUESTION) throw new ApiError("invalid-argument", "question");
   if (typeof r.languageCode !== "string" || !/^[a-zA-Z-]{2,12}$/.test(r.languageCode))
-    throw new HttpsError("invalid-argument", "language");
+    throw new ApiError("invalid-argument", "language");
   const history = Array.isArray(r.history)
     ? r.history
         .filter((h) => h && typeof h.q === "string" && typeof h.a === "string")

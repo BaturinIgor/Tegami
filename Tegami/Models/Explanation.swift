@@ -1,6 +1,6 @@
 import Foundation
 
-/// What the server returns for one letter. Keys mirror backend/functions/src/schema.ts: change both together.
+/// What the server returns for one letter. Keys mirror backend/worker/src/schema.ts: change both together.
 struct Explanation: Codable, Hashable {
     struct Sender: Codable, Hashable { var name: String; var nameJa: String }
     struct Deadline: Codable, Hashable { var date: String?; var what: String? }

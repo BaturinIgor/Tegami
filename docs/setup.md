@@ -1,36 +1,42 @@
-# Что сделать руками (Apple, Firebase, Anthropic, GitHub)
+# Что сделать руками (Anthropic, Firebase, Cloudflare, Apple, GitHub)
 
-Код, сервер, CI и тексты готовы. Ниже то, что требует доступа к аккаунтам. Порядок важен: Firebase нужен раньше всего, без него нельзя проверить сканирование даже в симуляторе.
+Код, сервер, CI и тексты готовы. Ниже то, что требует доступа к аккаунтам. Порядок важен: Firebase и Cloudflare нужны раньше всего, без них нельзя проверить сканирование даже в симуляторе.
 
 ## 1. Anthropic (ключ для сервера), 5 минут
 
-1. [console.anthropic.com](https://console.anthropic.com) → Workspaces → создать workspace **Tegami** → в нём Settings → Limits: месячный лимит расходов, например $100.
-2. API keys → Create key в этом workspace. Ключ никуда не вставлять, кроме шага 2.7: он хранится только в Google Secret Manager.
+1. [console.anthropic.com](https://console.anthropic.com) → Workspaces → workspace **tegami** (создан) → Limits: месячный лимит $50 и письмо на $25.
+2. API keys → Create key в workspace tegami. Ключ никуда не вставлять, кроме шага 3.4: он хранится только в секретах Cloudflare.
 
-Цена: Claude Opus 5.5, письмо в 1–2 страницы ≈ $0.05–0.10. Pro-пользователь с 3–5 письмами в месяц обходится в $0.3–0.5 при выручке ≈ $2.1 в месяц с годовой подписки.
+Цена: письмо через Haiku ≈ $0.002, с переходом на Opus ≈ $0.07 (`docs/quality.md`).
 
-## 2. Firebase: отдельный проект, 20 минут
+## 2. Firebase: бесплатный тариф Spark, 10 минут
 
-Отдельный проект, а не общий `zenhab-59f87`: у Tegami платный сервер (тариф Blaze), его расходы и лимиты лучше держать отдельно. DevDash умеет читать GA4 каждого приложения по своему Property ID.
+Только аналитика, анонимный вход и App Check, всё бесплатно. Тариф Blaze и Google Cloud не нужны: сервер живёт в Cloudflare (Google Cloud не принимает российские карты).
 
-1. [console.firebase.google.com](https://console.firebase.google.com) → Add project → **tegami** → Google Analytics: включить, создать новый property.
-2. Upgrade → **Blaze**. Сразу Google Cloud → Billing → Budgets → бюджет $30 с оповещениями на 50/90/100%.
-3. Project settings → Add app → iOS → bundle ID **com.tegami.tegami**, App Store ID пока пусто → скачать **GoogleService-Info.plist** и положить в `~/Developer/Apps/Tegami/tools/analytics/` (файл в .gitignore).
-4. Build → Authentication → Get started → Sign-in method → **Anonymous** → Enable.
-5. Build → Firestore Database → Create → Production mode → регион **asia-northeast1 (Tokyo)**.
-6. Build → App Check → Apps → com.tegami.tegami → **App Attest** → Save (Team ID 46V47ZSX5V). Включать enforcement в консоли не нужно: функция проверяет App Check сама (`enforceAppCheck: true`).
-7. Ключ Anthropic и первый деплой, в терминале:
+1. Проект **tegami** (ID `tegami-1a8ba`) создан, тариф Spark.
+2. Project Overview → **+ Add app** → iOS → bundle ID **com.tegami.tegami** → скачать **GoogleService-Info.plist** и положить в `~/Developer/Apps/Tegami/tools/analytics/` (файл в .gitignore). Остальные шаги мастера пропустить.
+3. Слева **Security → Authentication** → Get started → Sign-in method → **Anonymous** → Enable → Save.
+4. Слева **Security → App Check** → Apps → Tegami → **App Attest** → Team ID `46V47ZSX5V` → Save. Кнопку Enforce не нажимать: токен проверяет сервер.
+5. ⚙ **Project settings → General**: прислать мне **Project number** и **App ID** iOS-приложения (`1:…:ios:…`). Они не секретные, пойдут в `backend/worker/wrangler.jsonc`.
+
+## 3. Cloudflare: сервер, 10 минут
+
+1. [dash.cloudflare.com/sign-up](https://dash.cloudflare.com/sign-up) — регистрация по почте, без карты. Подтвердить почту.
+2. В терминале: `! npx wrangler login` (откроется браузер → Allow).
+3. Дальше это могу сделать я: база счётчика и первая выкладка.
    ```sh
-   npm install -g firebase-tools
-   firebase login
-   cd ~/Developer/Apps/Tegami/backend
-   firebase use --add            # выбрать проект tegami, alias default
-   firebase functions:secrets:set ANTHROPIC_API_KEY   # вставить ключ из шага 1
-   cd functions && npm install && npm run deploy
+   cd ~/Developer/Apps/Tegami/backend/worker
+   npm install
+   npm run db:create          # вывести database_id → вписать в wrangler.jsonc
+   npm run db:migrate
    ```
-   Если хотите, утром это сделаю я: нужен только `firebase login` в вашем терминале (`! firebase login`) и ключ, введённый вами в запрос `secrets:set`.
-8. Google Analytics → Admin → Custom definitions → Create custom dimension, scope **User**: `build_type` (обязательно, иначе DevDash покажет предупреждение), а также `plan`, `explain_language`, `app_language`, `first_seen_week`. В Events пометить как key events: `scan_completed`, `purchase`. Пользовательский параметр события (Custom dimension, scope **Event**): `reason` — для причин 👎 (если ещё не заведён).
-9. DevDash: Analytics → Property access management → добавить email сервисного аккаунта DevDash с ролью Viewer; в карточке Tegami → Изменить → GA4 Property ID (Firebase → Project settings → Integrations → Google Analytics).
+4. Ключ Anthropic — **только вы, в своём терминале**: `npx wrangler secret put ANTHROPIC_API_KEY` и вставить ключ из шага 1.2 по запросу.
+5. `npm run deploy` → адрес вида `https://tegami-api.<имя>.workers.dev`. Его я впишу в `project.yml` (`TEGAMI_SERVER_URL`).
+
+Бесплатный тариф Workers: 100 000 запросов в день, D1 — 5 млн чтений и 100 000 записей в день. Тегами нужны сотни. Логи: dash.cloudflare.com → Workers → tegami-api → Logs (только размеры, время, модель — без писем).
+
+6. Google Analytics → Admin → Custom definitions → Create custom dimension, scope **User**: `build_type` (обязательно, иначе DevDash покажет предупреждение), а также `plan`, `explain_language`, `app_language`, `first_seen_week`. В Events пометить как key events: `scan_completed`, `purchase`. Параметры событий (Custom dimension, scope **Event**): `reason` (причины 👎) и `engine` (какая модель ответила).
+7. DevDash: Analytics → Property access management → добавить email сервисного аккаунта DevDash с ролью Viewer; в карточке Tegami → Изменить → GA4 Property ID (Firebase → Project settings → Integrations → Google Analytics).
 
 Проверка в симуляторе: собрать в Xcode, при первом запуске в консоли будет строка `App Check debug token: …` → Firebase → App Check → Apps → ⋮ → Manage debug tokens → добавить. После этого сканирование из «Choose photos» работает в симуляторе.
 
@@ -39,10 +45,10 @@
 Запись «Tegami: Japan Mail Explained» в App Store Connect уже есть.
 
 1. developer.apple.com → Identifiers → com.tegami.tegami → включить **App Attest** (нужен для App Check).
-   Там же (1.1+): App Groups → **group.com.tegami.tegami**, и включить его у `com.tegami.tegami` и `com.tegami.tegami.widget` (виджет «Next deadline»). Автоподпись в CI обычно создаёт их сама; если сборка TestFlight упадёт на provisioning, создайте вручную.
-2. App Store Connect → Tegami → **App Information**: Category **Utilities**, вторая **Reference**. Не Finance и не Medical: лишние вопросы на ревью. Скопировать **Apple ID** (число) и прислать мне: он нужен в `Support.appStoreID` (ссылка в «поделиться») и в серверной проверке покупок (`APP_APPLE_ID`).
+   Там же: App Groups → **group.com.tegami.tegami**, и включить его у `com.tegami.tegami`, `com.tegami.tegami.widget` (виджет) и `com.tegami.tegami.share` («Поделиться → Tegami»). Автоподпись в CI обычно создаёт их сама; если сборка TestFlight упадёт на provisioning, создайте вручную.
+2. App Store Connect → Tegami → **App Information**: Category **Utilities**, вторая **Reference**. Не Finance и не Medical: лишние вопросы на ревью. Скопировать **Apple ID** (число) и прислать мне: он нужен в `Support.appStoreID` (ссылка в «поделиться»).
 3. Monetization → Subscriptions → группа **Tegami Pro**:
-   - `com.tegami.pro.yearly` — $29.99 в год, Introductory Offer: Free, 1 week, все страны;
+   - `com.tegami.pro.yearly` — $29.99 в год, без пробного периода (3 бесплатных письма и есть проба);
    - `com.tegami.pro.monthly` — $4.99 в месяц.
    Названия и описания возьмите из `docs/appstore/listing.md`. Первые подписки добавляются на странице версии при отправке на ревью (только в веб-интерфейсе).
 4. Pricing and Availability: **все страны**. Многие иностранцы в Японии пользуются App Store своей страны (вьетнамский, филиппинский, бразильский аккаунт).
@@ -58,20 +64,19 @@
 | Секрет | Откуда |
 |---|---|
 | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_PRIVATE_KEY` | те же значения, что в Gumption / Kinledger (ключ App Store Connect API с ролью Admin) |
-| `GOOGLE_SERVICE_INFO_PLIST` | содержимое GoogleService-Info.plist из шага 2.3 |
-| `FIREBASE_SERVICE_ACCOUNT` | Google Cloud (проект tegami) → IAM → Service accounts → создать `github-deploy`, роли: Firebase Admin, Cloud Functions Admin, Service Account User, Secret Manager Viewer, Cloud Build Editor → Keys → Add key → JSON |
-
-И переменную (вкладка Variables): `FIREBASE_PROJECT_ID` = ID проекта из шага 2.1.
+| `GOOGLE_SERVICE_INFO_PLIST` | содержимое GoogleService-Info.plist из шага 2.2 |
+| `CLOUDFLARE_API_TOKEN` | по желанию, для автодеплоя: dash.cloudflare.com → My Profile → API Tokens → шаблон «Edit Cloudflare Workers» + права D1 Edit |
+| `CLOUDFLARE_ACCOUNT_ID` | dash.cloudflare.com → Workers & Pages → справа Account ID |
 
 Settings → Pages → Deploy from a branch → `main`, папка `/docs`. Политика приватности будет по адресу `https://baturinigor.github.io/Tegami/privacy`; эта ссылка уже вписана в приложение.
 
 Что делают workflow:
 - **CI** — тесты iOS и сервера на каждый push.
 - **TestFlight** — Actions → TestFlight → Run workflow (или push в ветку `release/testflight`): сборка, подпись в облаке, загрузка в App Store Connect.
-- **Deploy backend** — деплой функции при изменениях в `backend/` в main.
+- **Deploy backend** — выкладка сервера в Cloudflare при изменениях в `backend/` в main (если заданы секреты Cloudflare; иначе `npm run deploy` руками).
 
 ## 5. Перед отправкой на ревью
 
 - [ ] Реальная проверка на 10–15 настоящих письмах (налог, пенсия, страховка, иммиграция, школа) на 3–4 языках: даты, суммы и телефоны совпадают с письмом (`docs/quality.md`).
 - [ ] Скриншоты (подписи в `docs/appstore/listing.md`).
-- [ ] Покупка в Sandbox: пробный период → функция видит Pro (в логах функции `plan: "pro"`).
+- [ ] Покупка в Sandbox → сервер видит Pro (в логах Worker `plan: "pro"`).
