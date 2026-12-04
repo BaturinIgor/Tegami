@@ -35,3 +35,7 @@ Pass bar: zero wrong dates or amounts; at most one minor wording issue per lette
 | Date | Model | Letters | Wrong dates/amounts | Notes |
 |---|---|---|---|---|
 | — | claude-opus-5-5 | — | — | not yet run |
+
+## Forms (1.2)
+
+For letters that come with a form (国民年金 免除申請書, 児童手当 現況届, 住民税 申告書, school surveys): every box on the form appears in "How to fill in the form" in the printed order; office-only boxes (記入不要, 職員記入欄) are marked as such; the example uses the correct script and date style for that box; nothing invents the person's data.

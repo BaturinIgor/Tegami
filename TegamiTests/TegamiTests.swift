@@ -12,7 +12,8 @@ final class TegamiTests: XCTestCase {
      "contact":{"office":null,"office_ja":null,"phone":"0570-05-1165","address_ja":null,"hours":null},
      "if_ignored":null,"key_terms":[{"ja":"年金","reading":"ねんきん (nenkin)","meaning":"pension"}],
      "counter_phrase":{"ja":"免除を申請したいです。","reading":"めんじょを しんせい したいです。","meaning":"I want to apply for an exemption."},
-     "full_translation":"…","uncertain":[],"confidence":"high"}
+     "full_translation":"…","uncertain":[],"confidence":"high",
+     "form_fields":[{"box_ja":"氏名","meaning":"Full name","what_to_write":"In katakana","example":"グエン バン アン"}]}
     """
 
     func testDecodesServerResponse() throws {
@@ -22,6 +23,16 @@ final class TegamiTests: XCTestCase {
         XCTAssertEqual(exp.totalYen, 17510)
         XCTAssertNotNil(exp.deadlineDate)
         XCTAssertNil(exp.contact.office)
+        XCTAssertEqual(exp.formFields?.first?.boxJa, "氏名")
+        XCTAssertEqual(exp.formFields?.first?.example, "グエン バン アン")
+    }
+
+    /// Letters saved before 1.2 have no form_fields key.
+    func testDecodesWithoutFormFields() throws {
+        var dict = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(serverJSON.utf8)) as? [String: Any])
+        dict["form_fields"] = nil
+        let exp = try Explanation.decoder.decode(Explanation.self, from: JSONSerialization.data(withJSONObject: dict))
+        XCTAssertNil(exp.formFields)
     }
 
     func testRoundTripThroughLetterStorage() throws {

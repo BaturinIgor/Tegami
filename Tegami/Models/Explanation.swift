@@ -10,6 +10,7 @@ struct Explanation: Codable, Hashable {
         var office: String?; var officeJa: String?; var phone: String?; var addressJa: String?; var hours: String?
     }
     struct Term: Codable, Hashable { var ja: String; var reading: String; var meaning: String }
+    struct FormField: Codable, Hashable { var boxJa: String; var meaning: String; var whatToWrite: String; var example: String? }
 
     enum Urgency: String, Codable { case pay, act, reply, keep, info, suspicious }
     enum Confidence: String, Codable { case high, medium, low }
@@ -33,6 +34,8 @@ struct Explanation: Codable, Hashable {
     var fullTranslation: String
     var uncertain: [String]
     var confidence: Confidence
+    /// Added in 1.2: how to fill in a form that came with the letter. Optional so letters saved earlier still decode.
+    var formFields: [FormField]? = nil
 
     static let decoder: JSONDecoder = {
         let d = JSONDecoder()

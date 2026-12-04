@@ -58,6 +58,7 @@ struct ResultView: View {
                 if let deadline = exp.deadlineDate { deadlineCard(exp, deadline: deadline) }
                 if !exp.amounts.isEmpty { amountsCard(exp) }
                 if !exp.steps.isEmpty { stepsCard(exp).id("steps") }
+                if let fields = exp.formFields, !fields.isEmpty { formCard(fields) }
                 if !exp.bringItems.isEmpty {
                     Card(title: "What to bring") {
                         ForEach(exp.bringItems, id: \.self) { item in
@@ -227,6 +228,28 @@ struct ResultView: View {
                     }
                 }
                 .buttonStyle(.plain)
+                .padding(.vertical, 2)
+            }
+        }
+    }
+
+    /// How to fill in the form that came with the letter, box by box.
+    private func formCard(_ fields: [Explanation.FormField]) -> some View {
+        Card(title: "How to fill in the form") {
+            ForEach(Array(fields.enumerated()), id: \.offset) { _, field in
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(verbatim: field.boxJa).font(.headline)
+                        Text(verbatim: field.meaning).font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    Text(verbatim: field.whatToWrite).font(.callout)
+                    if let example = field.example {
+                        Text(verbatim: example)
+                            .font(.callout.monospaced()).textSelection(.enabled)
+                            .padding(.horizontal, 8).padding(.vertical, 4)
+                            .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 6))
+                    }
+                }
                 .padding(.vertical, 2)
             }
         }

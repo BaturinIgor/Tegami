@@ -10,7 +10,7 @@ export const explanationSchema = {
   required: [
     "readable", "is_official", "sender", "doc_type", "title_ja", "category", "urgency", "summary",
     "deadline", "amounts", "steps", "bring_items", "contact", "if_ignored", "key_terms",
-    "counter_phrase", "full_translation", "uncertain", "confidence",
+    "counter_phrase", "full_translation", "uncertain", "confidence", "form_fields",
   ],
   properties: {
     readable: { type: "boolean", description: "False if the photo is too blurry, cut off or not a letter." },
@@ -99,5 +99,26 @@ export const explanationSchema = {
     full_translation: { type: "string", description: "Faithful translation of the whole letter into the target language." },
     uncertain: { type: "array", items: str, description: "Parts that could not be read or are ambiguous." },
     confidence: { type: "string", enum: ["high", "medium", "low"] },
+    form_fields: {
+      type: "array",
+      description:
+        "Only if the photo includes a form the reader must fill in and send back or hand in (申請書, 届, 回答書, 調査票): " +
+        "one item per box, in the order they appear. Empty for letters without a form.",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["box_ja", "meaning", "what_to_write", "example"],
+        properties: {
+          box_ja: { type: "string", description: "The box label exactly as printed, e.g. 氏名 or 生年月日." },
+          meaning: { type: "string", description: "What the box asks for, in the target language." },
+          what_to_write: {
+            type: "string",
+            description: "How to fill it in, in the target language: script (katakana, kanji, romaji), date format (Reiwa or Western), " +
+              "what to tick, whether to stamp (印) or sign. Say if the box is for office use only (記入不要).",
+          },
+          example: { type: ["string", "null"], description: "A filled-in example in Japanese if useful, e.g. 令和8年4月1日 or グエン バン アン." },
+        },
+      },
+    },
   },
 } as const;

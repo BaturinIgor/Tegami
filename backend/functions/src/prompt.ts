@@ -19,6 +19,8 @@ people often do not know they can ask.
 links or phone numbers that do not match the named office. Explain why in the summary.
 - If the photo is unreadable or not a letter, set readable to false, explain in the summary what to retake, and keep other fields minimal.
 - List anything you could not read in "uncertain" and lower confidence. Do not guess silently.
+- If the photo includes a form to fill in (application, notification, reply card, survey), fill form_fields box by box: \
+what each box means and exactly how to write it. Use the reader's details only as placeholders; never invent their data.
 - This is general information, not legal or tax advice; for anything with legal consequences the steps should include asking the office.`;
 
 export function userText(languageCode: string, languageName: string, today: string): string {

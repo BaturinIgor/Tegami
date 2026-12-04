@@ -67,7 +67,7 @@ Targets for the first month: 60% of installs see a full explanation (sample or r
 - [x] Ask a follow-up question about a letter ("can I pay in installments?"): Pro via Claude (`askLetter`), free via Apple Intelligence
 - [x] Widget: next deadline (home and lock screen)
 ## 1.2
-- [ ] Draft the reply form (書き方): what to write in each box
+- [x] Draft the reply form (書き方): what to write in each box (needs the docs/quality.md check on real forms)
 - [ ] PDF and multi-letter import from Files
 - [ ] Family sharing of letters with a partner
 ## Later
