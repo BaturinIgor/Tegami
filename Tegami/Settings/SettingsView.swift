@@ -161,8 +161,9 @@ struct FeedbackView: View {
         guard let url = Support.mailURL(kind, message: text) else { return }
         openURL(url) { accepted in
             if accepted {
-                // No new event name (Firebase limit): a result_action parameter instead.
                 Analytics.shared.log("result_action", ["action": "feedback_sent", "kind": kind.rawValue])
+                // Common cross-app event (same name in all Dawnwell apps).
+                Analytics.shared.log("feedback_sent", ["channel": "mailto", "kind": kind.rawValue])
                 dismiss()
             } else {
                 UIPasteboard.general.string = Support.email
