@@ -276,7 +276,13 @@ struct HomeView: View {
         }
         .analyticsScreen("home")
         .onAppear {
-            if Screenshots.scene == "result", path.isEmpty, let first = upcoming.first { path = [first] }
+            guard path.isEmpty, let scene = Screenshots.scene else { return }
+            switch scene {
+            case "result", "steps", "counter": if let first = upcoming.first { path = [first] }
+            case "scam": if let scam = letters.first(where: { $0.explanation?.urgency == .suspicious }) { path = [scam] }
+            case "vi": if let vi = letters.first(where: { $0.languageCode == "vi" }) { path = [vi] }
+            default: break
+            }
         }
     }
 
@@ -378,12 +384,78 @@ enum ScreenshotData {
         health.sender = .init(name: "Nerima City Office", nameJa: "練馬区役所")
         health.urgency = .keep
         health.deadline = .init(date: nil, what: nil)
-        var resident = SampleLetter.explanation
-        resident.deadline = .init(date: Self.day(in: 3), what: "Pay the 1st installment")
+        let resident = Self.dated(SampleLetter.explanation)
         for exp in [health, pension, resident] {
             context.insert(Letter(explanation: exp, languageCode: "en", thumbnail: nil))
         }
+        // Opened only by their own scenes; kept out of the home screenshot.
+        if Screenshots.scene == "scam" { context.insert(Letter(explanation: scam, languageCode: "en", thumbnail: nil)) }
+        if Screenshots.scene == "vi" {
+            let vi = Self.dated(Self.vietnamese)
+            context.insert(Letter(explanation: vi, languageCode: "vi", thumbnail: nil))
+        }
         try? context.save()
+    }
+
+    static let scam: Explanation = {
+        var e = SampleLetter.explanation
+        e.isOfficial = false
+        e.urgency = .suspicious
+        e.category = "other"
+        e.sender = .init(name: "\"Civil Lawsuit Management Center\" (not a real office)", nameJa: "民事訴訟管理センター")
+        e.docType = "Fake final notice for an unpaid website fee"
+        e.titleJa = "【最終通告】未払い料金のお知らせ"
+        e.summary = "This letter has the classic signs of a scam: it demands ¥298,000 for a website you never used, threatens to seize your salary within days, and asks you to pay into a personal bank account or with prepaid cards. Real courts and offices never do this. Do not pay and do not call the number."
+        e.deadline = .init(date: nil, what: nil)
+        e.amounts = []
+        e.steps = [
+            .init(title: "Don't pay and don't call", detail: "The phone number and bank account belong to the scammers."),
+            .init(title: "Ask the police consultation line", detail: "Call #9110 (police consultation) or your city's consumer center at 188 if you are worried."),
+            .init(title: "Keep the letter", detail: "It can help the police if others receive the same letter."),
+        ]
+        e.bringItems = []
+        e.contact = .init(office: "Police consultation line", officeJa: "警察相談専用電話", phone: "#9110", addressJa: nil, hours: nil)
+        e.ifIgnored = "Nothing. A real lawsuit always comes from a court in a special envelope (特別送達), never as a letter like this."
+        return e
+    }()
+
+    /// The resident tax sample explained in Vietnamese, for the "in your language" screenshot.
+    static let vietnamese: Explanation = {
+        var e = SampleLetter.explanation
+        e.sender.name = "Phòng Thuế, Văn phòng quận Shinjuku"
+        e.docType = "Hóa đơn thuế cư trú năm 2026, kỳ 1"
+        e.summary = "Đây là hóa đơn thuế cư trú năm nay của bạn. Hãy nộp kỳ 1 là ¥18.400 trước hạn tại cửa hàng tiện lợi, ngân hàng hoặc bằng ứng dụng thanh toán. Nếu khó nộp, bạn có thể hỏi phòng thuế về việc chia nhỏ khoản nộp."
+        e.deadline.what = "Nộp kỳ 1"
+        let labels = ["Kỳ 1", "Kỳ 2", "Kỳ 3", "Kỳ 4"]
+        for i in e.amounts.indices { e.amounts[i].label = labels[i] }
+        e.steps = [
+            .init(title: "Tìm phiếu nộp tiền kỳ 1", detail: "Xé phiếu có ghi 第1期 ở cuối thư. Mỗi kỳ có một phiếu riêng."),
+            .init(title: "Nộp trước hạn", detail: "Mang phiếu đến cửa hàng tiện lợi (7-Eleven, Lawson, FamilyMart) hoặc ngân hàng và trả tiền mặt. Bạn cũng có thể quét mã vạch bằng PayPay hoặc LINE Pay."),
+            .init(title: "Giữ biên lai", detail: "Giữ biên lai có đóng dấu. Bạn có thể cần nó khi gia hạn visa."),
+            .init(title: "Làm tương tự cho các kỳ sau", detail: "Nộp từng phiếu còn lại trước hạn của nó, hoặc nộp một lần cho cả năm."),
+        ]
+        e.bringItems = ["Phiếu nộp tiền (納付書)", "Tiền mặt hoặc ứng dụng thanh toán"]
+        e.contact.office = "Phòng Thuế, Văn phòng quận Shinjuku"
+        e.contact.hours = "Ngày thường 8:30–17:00"
+        e.ifIgnored = "Sau hạn nộp, bạn sẽ nhận thư nhắc kèm tiền phạt chậm nộp (延滞金). Thuế cư trú chưa nộp có thể gây khó khăn khi gia hạn visa."
+        let meanings = ["Thuế cư trú, nộp cho thành phố và tỉnh", "Thông báo nộp thuế", "Hạn nộp", "Kỳ 1", "Tiền phạt chậm nộp"]
+        for i in e.keyTerms.indices { e.keyTerms[i].meaning = meanings[i] }
+        e.counterPhrase.meaning = "Tôi muốn hỏi xem có thể nộp hóa đơn thuế cư trú này theo nhiều kỳ không."
+        e.fullTranslation = "Thông báo nộp thuế cư trú đặc khu và thuế cư trú Tokyo năm 2026\n\nSố thuế cả năm: ¥73.300\nKỳ 1: ¥18.400\nKỳ 2: ¥18.300\nKỳ 3: ¥18.300\nKỳ 4: ¥18.300\n\nNếu không nộp đúng hạn, bạn sẽ phải trả tiền phạt chậm nộp. Nếu khó nộp, hãy liên hệ Phòng Thuế."
+        return e
+    }()
+
+    /// The resident tax sample with its first installment due in 3 days, so the countdown and the text agree.
+    static func dated(_ sample: Explanation) -> Explanation {
+        var e = sample
+        let offsets = [3, 65, 126, 188]
+        for i in e.amounts.indices { e.amounts[i].due = day(in: offsets[min(i, offsets.count - 1)]) }
+        e.deadline.date = day(in: 3)
+        let due = Calendar.current.date(byAdding: .day, value: 3, to: .now) ?? .now
+        let printed = due.formatted(.dateTime.month(.wide).day().locale(Locale(identifier: "en_US")))
+        e.summary = e.summary.replacingOccurrences(of: "June 30", with: printed)
+        for i in e.steps.indices { e.steps[i].title = e.steps[i].title.replacingOccurrences(of: "June 30", with: printed) }
+        return e
     }
 
     static func day(in days: Int) -> String {

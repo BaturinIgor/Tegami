@@ -243,7 +243,7 @@ extension View {
     }
 }
 
-/// Screenshot mode for App Store images: `-Screenshots <home|result|counter|paywall>`, sample data, no network.
+/// Screenshot mode for App Store images: `-Screenshots <home|result|steps|counter|scam|vi>`, sample data, no network.
 enum Screenshots {
     static var isActive: Bool { ProcessInfo.processInfo.arguments.contains("-Screenshots") }
     static var scene: String? {

@@ -23,7 +23,7 @@ struct ResultView: View {
 
     private func content(_ exp: Explanation) -> some View {
         let style = Theme.style(exp.urgency)
-        return ScrollView {
+        return ScrollViewReader { proxy in ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 if letter.isSample {
                     Label("This is an example. Scan your own letter from the home screen.", systemImage: "sparkles")
@@ -57,7 +57,7 @@ struct ResultView: View {
 
                 if let deadline = exp.deadlineDate { deadlineCard(exp, deadline: deadline) }
                 if !exp.amounts.isEmpty { amountsCard(exp) }
-                if !exp.steps.isEmpty { stepsCard(exp) }
+                if !exp.steps.isEmpty { stepsCard(exp).id("steps") }
                 if !exp.bringItems.isEmpty {
                     Card(title: "What to bring") {
                         ForEach(exp.bringItems, id: \.self) { item in
@@ -107,6 +107,12 @@ struct ResultView: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
             .padding()
+        }
+        .onAppear {
+            // App Store screenshots (-Screenshots steps|counter).
+            if Screenshots.scene == "steps" { proxy.scrollTo("steps", anchor: .top) }
+            if Screenshots.scene == "counter" { showCounter = true }
+        }
         }
         .background(Color(.systemGroupedBackground))
         .navigationTitle(exp.docType)

@@ -1,0 +1,7 @@
+{
+  "en":      {"home": "Never miss a deadline", "result": "What does this letter want?", "steps": "Pay ¥18,400 in time. Here's how.", "counter": "Show this at the counter", "scam": "Spots scam letters", "vi": "In your language"},
+  "vi":      {"home": "Không bao giờ trễ hạn", "result": "Lá thư này muốn gì?", "steps": "Nộp ¥18.400 đúng hạn. Làm thế này.", "counter": "Đưa cái này ở quầy", "scam": "Phát hiện thư lừa đảo", "vi": "Bằng tiếng của bạn"},
+  "zh-Hans": {"home": "再也不会错过期限", "result": "这封信要我做什么？", "steps": "按时缴纳 ¥18,400，方法在这里", "counter": "在窗口出示给工作人员", "scam": "识别诈骗信件", "vi": "用你的语言解释"},
+  "ko":      {"home": "마감일을 놓치지 마세요", "result": "이 편지는 무슨 내용일까?", "steps": "¥18,400 기한 내 납부, 이렇게 하세요", "counter": "창구에서 이 화면을 보여주세요", "scam": "사기 편지를 알려줘요", "vi": "내 언어로 설명"},
+  "pt-BR":   {"home": "Nunca perca um prazo", "result": "O que esta carta quer?", "steps": "Pague ¥18.400 no prazo. Veja como.", "counter": "Mostre isto no balcão", "scam": "Detecta cartas golpe", "vi": "No seu idioma"}
+}
