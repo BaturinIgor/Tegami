@@ -1,6 +1,7 @@
 import PhotosUI
 import SwiftData
 import SwiftUI
+import WidgetKit
 
 @main
 struct TegamiApp: App {
@@ -69,7 +70,9 @@ struct RootView: View {
     }
 
     static func insertSample(_ context: ModelContext) -> Letter {
-        let letter = Letter(explanation: SampleLetter.explanation, languageCode: "en", thumbnail: nil, isSample: true)
+        let code = ExplainLanguage.current.code
+        let letter = Letter(explanation: SampleLetter.explanation(in: code), languageCode: SampleLetter.hasTranslation(code) ? code : "en",
+                            thumbnail: nil, isSample: true)
         context.insert(letter)
         try? context.save()
         return letter
@@ -188,17 +191,68 @@ struct LanguagePickerRow: View {
 struct HomeView: View {
     @Binding var path: [Letter]
     @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
     @Query(filter: #Predicate<Letter> { $0.deletedAt == nil }, sort: \Letter.createdAt, order: .reverse)
     private var letters: [Letter]
     @State private var scan: ScanRequest?
     @State private var photoItems: [PhotosPickerItem] = []
     @State private var showSettings = false
     @State private var showPaywall = false
+    @State private var showFileImporter = false
+    @State private var query = ""
+    @State private var filter = LetterFilter.all
     private let store = ProStore.shared
+
+    enum LetterFilter: String, CaseIterable, Identifiable {
+        case all, pay, todo, done
+        var id: String { rawValue }
+        var title: LocalizedStringKey {
+            switch self {
+            case .all: "All"
+            case .pay: "To pay"
+            case .todo: "To do"
+            case .done: "Done"
+            }
+        }
+        func keeps(_ letter: Letter, _ exp: Explanation) -> Bool {
+            switch self {
+            case .all: true
+            case .pay: letter.isOpen && exp.urgency == .pay
+            case .todo: letter.isOpen && [.pay, .act, .reply].contains(exp.urgency)
+            case .done: letter.doneAt != nil
+            }
+        }
+    }
+
+    private var isFiltering: Bool { !query.trimmingCharacters(in: .whitespaces).isEmpty || filter != .all }
+
+    private var found: [Letter] {
+        letters.filter { letter in
+            guard let exp = letter.explanation else { return false }
+            return filter.keeps(letter, exp) && Letter.matches(exp, query: query)
+        }
+    }
 
     private var upcoming: [Letter] {
         letters.filter { $0.isOpen && $0.deadline != nil && !$0.isSample }
             .sorted { ($0.deadline ?? .distantFuture) < ($1.deadline ?? .distantFuture) }
+    }
+
+    /// What the "Next deadline" widget shows: the nearest deadline that has not passed yet.
+    private var nextDeadline: NextDeadline? {
+        let today = Calendar.current.startOfDay(for: .now)
+        let future = upcoming.filter { ($0.deadline ?? .distantPast) >= today }
+        guard let first = future.first, let date = first.deadline, let exp = first.explanation else { return nil }
+        return NextDeadline(title: exp.docType, what: exp.deadline.what, date: date,
+                            isPayment: exp.urgency == .pay, moreCount: future.count - 1)
+    }
+
+    /// A letter shared from another app (share extension) waits in the App Group until the app comes to the front.
+    private func takeShared() {
+        guard scan == nil, !Screenshots.isActive, let waiting = SharedInbox.oldest() else { return }
+        let pages = FileImport.pages(from: waiting.files)
+        try? FileManager.default.removeItem(at: waiting.batch)
+        if !pages.isEmpty { scan = ScanRequest(source: .share, pages: pages) }
     }
 
     var body: some View {
@@ -211,14 +265,33 @@ struct HomeView: View {
                         freeFooter
                     }
                 }
-                if !upcoming.isEmpty {
+                if letters.count >= 4 {
+                    Picker("Show", selection: $filter) {
+                        ForEach(LetterFilter.allCases) { Text($0.title).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
+                }
+                if isFiltering {
+                    Section {
+                        ForEach(found) { letter in
+                            NavigationLink(value: letter) { LetterRow(letter: letter, showCountdown: letter.isOpen) }
+                        }
+                        if found.isEmpty {
+                            Text("No letters found").foregroundStyle(.secondary)
+                        }
+                    }
+                } else if !upcoming.isEmpty {
                     Section("Coming up") {
                         ForEach(upcoming) { letter in
                             NavigationLink(value: letter) { LetterRow(letter: letter, showCountdown: true) }
                         }
                     }
                 }
-                if !letters.isEmpty {
+                if isFiltering {
+                    EmptyView()
+                } else if !letters.isEmpty {
                     let upcomingIDs = Set(upcoming.map(\.id))
                     Section(upcoming.isEmpty ? LocalizedStringKey("Letters") : LocalizedStringKey("Other letters")) {
                         ForEach(letters.filter { !upcomingIDs.contains($0.id) }) { letter in
@@ -247,6 +320,9 @@ struct HomeView: View {
                 }
             }
             .navigationTitle("Tegami")
+            .searchable(text: $query, prompt: Text("Search letters"))
+            .onSubmit(of: .search) { Analytics.shared.log("result_action", ["action": "search"]) }
+            .onChange(of: filter) { _, f in Analytics.shared.log("result_action", ["action": "filter_\(f.rawValue)"]) }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showSettings = true } label: { Image(systemName: "gearshape") }
@@ -275,8 +351,28 @@ struct HomeView: View {
             }
         }
         .analyticsScreen("home")
+        .onAppear { takeShared() }
+        .onChange(of: scenePhase) { _, phase in if phase == .active { takeShared() } }
+        // "Open in Tegami" from Files or Mail: iOS hands over a copy.
+        .onOpenURL { url in
+            guard url.isFileURL, scan == nil, !Screenshots.isActive else { return }
+            let pages = FileImport.pages(from: [url])
+            try? FileManager.default.removeItem(at: url)
+            if !pages.isEmpty { scan = ScanRequest(source: .share, pages: pages) }
+        }
+        .task(id: nextDeadline) {
+            guard !Screenshots.isActive else { return }
+            if NextDeadline.save(nextDeadline) { WidgetCenter.shared.reloadAllTimelines() }
+        }
         .onAppear {
-            if Screenshots.scene == "result", path.isEmpty, let first = upcoming.first { path = [first] }
+            guard path.isEmpty, let scene = Screenshots.scene else { return }
+            switch scene {
+            case "result", "steps", "counter", "ask": if let first = upcoming.first { path = [first] }
+            case "scam": if let scam = letters.first(where: { $0.explanation?.urgency == .suspicious }) { path = [scam] }
+            case "vi": if let vi = letters.first(where: { $0.languageCode == "vi" }) { path = [vi] }
+            case "paywall": showPaywall = true
+            default: break
+            }
         }
     }
 
@@ -303,8 +399,20 @@ struct HomeView: View {
             .buttonStyle(.bordered)
             .controlSize(.large)
             .simultaneousGesture(TapGesture().onEnded { Analytics.shared.log("scan_started", ["source": "photos"]) })
+            Button {
+                Analytics.shared.log("scan_started", ["source": "files"])
+                showFileImporter = true
+            } label: {
+                Label("Import a PDF or file", systemImage: "doc.badge.plus").font(.subheadline).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderless)
         }
         .padding(.vertical, 8)
+        .fileImporter(isPresented: $showFileImporter, allowedContentTypes: FileImport.types, allowsMultipleSelection: true) { result in
+            guard case .success(let urls) = result else { return }
+            let pages = FileImport.pages(from: urls)
+            if !pages.isEmpty { scan = ScanRequest(source: .files, pages: pages) }
+        }
     }
 
     @ViewBuilder private var freeFooter: some View {
@@ -368,26 +476,62 @@ struct CountdownBadge: View {
 enum ScreenshotData {
     @MainActor
     static func fill(_ context: ModelContext) {
-        var pension = SampleLetter.explanation
-        pension.docType = "National Pension: payment notice"
-        pension.sender = .init(name: "Japan Pension Service", nameJa: "日本年金機構")
-        pension.urgency = .pay
-        pension.deadline = .init(date: Self.day(in: 12), what: "Pay or apply for an exemption")
-        var health = SampleLetter.explanation
-        health.docType = "Health insurance card renewal"
-        health.sender = .init(name: "Nerima City Office", nameJa: "練馬区役所")
+        // The explanations are in the screenshot's language: what a person with that iPhone language would see.
+        let code = ExplainLanguage.current.code
+        let names = otherLetters[code] ?? otherLetters["en"]!
+        var pension = SampleLetter.explanation(in: code)
+        pension.docType = names[0]
+        pension.sender = .init(name: names[1], nameJa: "日本年金機構")
+        pension.deadline = .init(date: Self.day(in: 12), what: nil)
+        var health = SampleLetter.explanation(in: code)
+        health.docType = names[2]
+        health.sender = .init(name: names[3], nameJa: "練馬区役所")
         health.urgency = .keep
         health.deadline = .init(date: nil, what: nil)
-        var resident = SampleLetter.explanation
-        resident.deadline = .init(date: Self.day(in: 3), what: "Pay the 1st installment")
-        for exp in [health, pension, resident] {
-            context.insert(Letter(explanation: exp, languageCode: "en", thumbnail: nil))
+        for exp in [health, pension, SampleLetter.explanation(in: code)] {
+            context.insert(Letter(explanation: exp, languageCode: code, thumbnail: nil))
+        }
+        // Opened only by their own scenes; kept out of the home screenshot.
+        if Screenshots.scene == "scam" { context.insert(Letter(explanation: scam, languageCode: "en", thumbnail: nil)) }
+        if Screenshots.scene == "vi" {
+            context.insert(Letter(explanation: SampleLetter.explanation(in: "vi"), languageCode: "vi", thumbnail: nil))
         }
         try? context.save()
     }
 
+    /// Pension notice title and sender, health insurance title and sender.
+    static let otherLetters: [String: [String]] = [
+        "en": ["National Pension: payment notice", "Japan Pension Service", "Health insurance card renewal", "Nerima City Office"],
+        "vi": ["Lương hưu quốc dân: thông báo đóng tiền", "Cơ quan Hưu trí Nhật Bản", "Gia hạn thẻ bảo hiểm y tế", "Văn phòng quận Nerima"],
+        "zh-Hans": ["国民年金：缴费通知", "日本年金机构", "健康保险证更新", "练马区役所"],
+        "ko": ["국민연금: 납부 안내", "일본연금기구", "건강보험증 갱신", "네리마 구청"],
+        "pt-BR": ["Pensão Nacional: aviso de pagamento", "Serviço de Pensões do Japão", "Renovação do cartão do seguro de saúde", "Prefeitura de Nerima"],
+    ]
+
+    static let scam: Explanation = {
+        var e = SampleLetter.explanation
+        e.isOfficial = false
+        e.urgency = .suspicious
+        e.category = "other"
+        e.sender = .init(name: "\"Civil Lawsuit Management Center\" (not a real office)", nameJa: "民事訴訟管理センター")
+        e.docType = "Fake final notice for an unpaid website fee"
+        e.titleJa = "【最終通告】未払い料金のお知らせ"
+        e.summary = "This letter has the classic signs of a scam: it demands ¥298,000 for a website you never used, threatens to seize your salary within days, and asks you to pay into a personal bank account or with prepaid cards. Real courts and offices never do this. Do not pay and do not call the number."
+        e.deadline = .init(date: nil, what: nil)
+        e.amounts = []
+        e.steps = [
+            .init(title: "Don't pay and don't call", detail: "The phone number and bank account belong to the scammers."),
+            .init(title: "Ask the police consultation line", detail: "Call #9110 (police consultation) or your city's consumer center at 188 if you are worried."),
+            .init(title: "Keep the letter", detail: "It can help the police if others receive the same letter."),
+        ]
+        e.bringItems = []
+        e.contact = .init(office: "Police consultation line", officeJa: "警察相談専用電話", phone: "#9110", addressJa: nil, hours: nil)
+        e.ifIgnored = "Nothing. A real lawsuit always comes from a court in a special envelope (特別送達), never as a letter like this."
+        return e
+    }()
+
     static func day(in days: Int) -> String {
-        let date = Calendar.current.date(byAdding: .day, value: days, to: .now) ?? .now
+        let date = Calendar.current.date(byAdding: .day, value: days, to: Screenshots.today) ?? Screenshots.today
         let p = Calendar.current.dateComponents([.year, .month, .day], from: date)
         return String(format: "%04d-%02d-%02d", p.year ?? 0, p.month ?? 0, p.day ?? 0)
     }

@@ -5,7 +5,7 @@ import FirebaseAnalytics
 import FirebaseAppCheck
 import FirebaseCore
 
-/// Firebase is needed for two things: the explain function (App Check + anonymous Auth) and anonymous analytics.
+/// Firebase (free Spark plan) is needed for two things: App Check + anonymous Auth tokens for the Tegami server, and analytics.
 /// Without GoogleService-Info.plist the app still runs, but scanning is off (screenshot mode, CI tests).
 enum FirebaseSetup {
     private(set) static var isConfigured = false
@@ -243,9 +243,16 @@ extension View {
     }
 }
 
-/// Screenshot mode for App Store images: `-Screenshots <home|result|counter|paywall>`, sample data, no network.
+/// Screenshot mode for App Store images: `-Screenshots <home|result|steps|counter|scam|vi|paywall>`, sample data, no network.
 enum Screenshots {
     static var isActive: Bool { ProcessInfo.processInfo.arguments.contains("-Screenshots") }
+    /// Screenshots are taken "on June 27, 2026": three days before the sample's first payment date.
+    static var today: Date {
+        guard isActive else { return .now }
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "Asia/Tokyo")!
+        return c.date(from: DateComponents(year: 2026, month: 6, day: 27, hour: 9)) ?? .now
+    }
     static var scene: String? {
         let args = ProcessInfo.processInfo.arguments
         guard let i = args.firstIndex(of: "-Screenshots"), i + 1 < args.count else { return nil }

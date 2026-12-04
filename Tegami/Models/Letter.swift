@@ -16,6 +16,15 @@ final class Letter {
     var reminderSet: Bool = false
     var isSample: Bool = false
     @Attribute(.externalStorage) var thumbnail: Data?
+    /// Follow-up questions and answers, JSON of [LetterQuestion]. Added in 1.1: optional, so old stores migrate.
+    var questionsData: Data?
+    /// "up" or "down_<reason>" from "Was this clear?". Added in 1.2: optional, so old stores migrate.
+    var feedback: String?
+
+    var questions: [LetterQuestion] {
+        get { questionsData.flatMap { try? JSONDecoder().decode([LetterQuestion].self, from: $0) } ?? [] }
+        set { questionsData = try? JSONEncoder().encode(newValue) }
+    }
 
     init(explanation: Explanation, languageCode: String, thumbnail: Data?, isSample: Bool = false) {
         self.explanationData = (try? Explanation.encoder.encode(explanation)) ?? Data()
@@ -25,6 +34,14 @@ final class Letter {
         self.isSample = isSample
     }
 
+    /// Search in the letters list: title, sender (both scripts), Japanese title and summary, case- and width-insensitive.
+    nonisolated static func matches(_ exp: Explanation, query: String) -> Bool {
+        let q = query.trimmingCharacters(in: .whitespaces)
+        guard !q.isEmpty else { return true }
+        let fields = [exp.docType, exp.sender.name, exp.sender.nameJa, exp.titleJa, exp.summary]
+        return fields.contains { $0.range(of: q, options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]) != nil }
+    }
+
     var explanation: Explanation? { try? Explanation.decoder.decode(Explanation.self, from: explanationData) }
 
     var isOpen: Bool { doneAt == nil && deletedAt == nil }
@@ -32,7 +49,7 @@ final class Letter {
 
 extension Letter {
     /// Whole days from today (Tokyo calendar) to the deadline; negative when it has passed.
-    static func daysLeft(until deadline: Date, now: Date = .now) -> Int {
+    static func daysLeft(until deadline: Date, now: Date = Screenshots.today) -> Int {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "Asia/Tokyo")!
         let from = calendar.startOfDay(for: now)
@@ -41,8 +58,28 @@ extension Letter {
     }
 }
 
+/// One follow-up question about a letter and its answer.
+struct LetterQuestion: Codable, Hashable {
+    var question: String
+    var answer: String
+    /// "claude" or an AppleEngine raw value: shown as a small "answered by" note.
+    var engine: String
+    var askedAt: Date = .now
+}
+
 /// A built-in example so people see the value before they have a letter at hand (and for review and screenshots).
 enum SampleLetter {
+    /// The example in the person's explanation language: Resources/Samples/sample_<code>.json, English if missing.
+    static func explanation(in code: String) -> Explanation {
+        guard code != "en", let url = url(code), let data = try? Data(contentsOf: url),
+              let e = try? Explanation.decoder.decode(Explanation.self, from: data) else { return explanation }
+        return e
+    }
+
+    static func hasTranslation(_ code: String) -> Bool { code == "en" || url(code) != nil }
+
+    private static func url(_ code: String) -> URL? { Bundle.main.url(forResource: "sample_\(code)", withExtension: "json") }
+
     static let explanation = Explanation(
         readable: true,
         isOfficial: true,

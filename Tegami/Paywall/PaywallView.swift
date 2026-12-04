@@ -75,29 +75,20 @@ struct PaywallView: View {
         .task {
             if store.products.isEmpty { await store.load() }
             opened = Date()
-            Analytics.shared.log("paywall_shown", ["source": source, "trial_offered": trialOffered])
+            Analytics.shared.log("paywall_shown", ["source": source])
         }
         .analyticsScreen("paywall")
     }
 
     private var selectedProduct: Product? { store.products.first { $0.id == selected } }
 
-    private var trialOffered: Bool {
-        guard let yearly = store.yearly else { return false }
-        return store.trialEligible && ProStore.offersFreeWeek(yearly)
-    }
-
-    private var ctaTitle: LocalizedStringKey {
-        selected == ProStore.yearlyID && trialOffered ? "Try free for 7 days" : "Continue"
-    }
+    // No free trial: the 3 free explanations are the trial.
+    private var ctaTitle: LocalizedStringKey { "Continue" }
 
     private var finePrint: String {
         guard let product = selectedProduct else { return "" }
         let price = product.displayPrice
         let isYearly = product.id == ProStore.yearlyID
-        if isYearly && trialOffered {
-            return String(localized: "7 days free, then \(price) per year. Renews automatically until cancelled. Cancel anytime in Settings at least 24 hours before the trial ends.")
-        }
         return isYearly
             ? String(localized: "\(price) per year. Renews automatically until cancelled. Cancel anytime in Settings.")
             : String(localized: "\(price) per month. Renews automatically until cancelled. Cancel anytime in Settings.")
@@ -125,7 +116,6 @@ struct PaywallView: View {
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(verbatim: product.displayPrice).font(.headline)
-                    if isYearly && trialOffered { Text("7 days free").font(.caption.bold()).foregroundStyle(Theme.accent) }
                 }
             }
             .padding()

@@ -1,0 +1,100 @@
+{
+  "en": {
+    "home": "Never miss a deadline",
+    "result": "Understand letters from Japan",
+    "steps": "Pay ¥18,400 by June 30. Here's how.",
+    "counter": "Show this at the counter",
+    "scam": "Spots scam letters",
+    "vi": "In your language"
+  },
+  "vi": {
+    "result": "Hiểu thư từ Nhật Bản",
+    "steps": "Nộp ¥18.400 trước 30/6. Làm thế này.",
+    "counter": "Đưa cái này ở quầy",
+    "home": "Không lỡ hạn nào"
+  },
+  "zh-Hans": {
+    "result": "看懂日本寄来的信",
+    "steps": "6月30日前缴纳¥18,400，这样做",
+    "counter": "在窗口出示这个",
+    "home": "不再错过截止日期"
+  },
+  "ko": {
+    "result": "일본에서 온 편지, 쉽게 이해",
+    "steps": "6월 30일까지 ¥18,400 납부. 방법은 이렇게",
+    "counter": "창구에서 이 화면을 보여주세요",
+    "home": "마감일을 놓치지 마세요"
+  },
+  "pt-BR": {
+    "result": "Entenda cartas do Japão",
+    "steps": "Pague ¥18.400 até 30/6. Veja como.",
+    "counter": "Mostre isto no balcão",
+    "home": "Nunca perca um prazo"
+  },
+  "zh-Hant": {
+    "result": "看懂日本寄來的信",
+    "steps": "6月30日前繳納¥18,400，這樣做",
+    "counter": "在窗口出示這個",
+    "home": "不再錯過截止日期"
+  },
+  "id": {
+    "result": "Pahami surat dari Jepang",
+    "steps": "Bayar ¥18.400 sebelum 30 Juni. Begini caranya.",
+    "counter": "Tunjukkan ini di loket",
+    "home": "Tak ada tenggat terlewat"
+  },
+  "th": {
+    "result": "เข้าใจจดหมายจากญี่ปุ่น",
+    "steps": "จ่าย ¥18,400 ก่อน 30 มิ.ย. ทำแบบนี้",
+    "counter": "ยื่นหน้าจอนี้ที่เคาน์เตอร์",
+    "home": "ไม่พลาดกำหนดส่งอีก"
+  },
+  "ja": {
+    "result": "役所の手紙が、わかる",
+    "steps": "いつまでに、いくら、どう払う",
+    "counter": "窓口でこの画面を見せるだけ",
+    "home": "期限を見逃さない"
+  },
+  "ru": {
+    "result": "Понятные письма из Японии",
+    "steps": "Оплатить ¥18 400 до 30 июня. Вот как",
+    "counter": "Покажите это в окошке",
+    "home": "Не пропустите ни одного срока"
+  },
+  "uk": {
+    "result": "Зрозумілі листи з Японії",
+    "steps": "Сплатити ¥18 400 до 30 червня. Ось як",
+    "counter": "Покажіть це у віконці",
+    "home": "Не пропустіть жодного терміну"
+  },
+  "fr-FR": {
+    "result": "Comprenez le courrier japonais",
+    "steps": "Payer 18 400 ¥ avant le 30 juin. Voici comment.",
+    "counter": "Montrez ceci au guichet",
+    "home": "Ne ratez plus aucune date"
+  },
+  "es-MX": {
+    "result": "Entiende las cartas de Japón",
+    "steps": "Paga ¥18,400 antes del 30 de junio. Así se hace.",
+    "counter": "Muestra esto en la ventanilla",
+    "home": "No pierdas ninguna fecha límite"
+  },
+  "hi": {
+    "result": "जापान के पत्र आसानी से समझें",
+    "steps": "30 जून तक ¥18,400 भरें। ऐसे करें",
+    "counter": "काउंटर पर यह दिखाएँ",
+    "home": "कोई भी डेडलाइन न छूटे"
+  },
+  "bn": {
+    "result": "জাপানের চিঠি সহজে বুঝুন",
+    "steps": "৩০ জুনের মধ্যে ¥18,400 দিন। যেভাবে",
+    "counter": "কাউন্টারে এটি দেখান",
+    "home": "কোনো ডেডলাইন মিস নয়"
+  },
+  "ur": {
+    "result": "جاپان کے خط آسانی سے سمجھیں",
+    "steps": "30 جون تک ¥18,400 ادا کریں۔ یوں",
+    "counter": "کاؤنٹر پر یہ دکھائیں",
+    "home": "کوئی آخری تاریخ نہ چھوٹے"
+  }
+}

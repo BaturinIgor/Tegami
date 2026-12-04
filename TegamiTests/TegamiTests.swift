@@ -2,7 +2,7 @@ import XCTest
 @testable import Tegami
 
 final class TegamiTests: XCTestCase {
-    /// A server response in the exact shape of backend/functions/src/schema.ts.
+    /// A server response in the exact shape of backend/worker/src/schema.ts.
     let serverJSON = """
     {"readable":true,"is_official":true,"sender":{"name":"Japan Pension Service","name_ja":"日本年金機構"},
      "doc_type":"Pension payment notice","title_ja":"国民年金保険料納付案内書","category":"pension","urgency":"pay",
@@ -12,7 +12,8 @@ final class TegamiTests: XCTestCase {
      "contact":{"office":null,"office_ja":null,"phone":"0570-05-1165","address_ja":null,"hours":null},
      "if_ignored":null,"key_terms":[{"ja":"年金","reading":"ねんきん (nenkin)","meaning":"pension"}],
      "counter_phrase":{"ja":"免除を申請したいです。","reading":"めんじょを しんせい したいです。","meaning":"I want to apply for an exemption."},
-     "full_translation":"…","uncertain":[],"confidence":"high"}
+     "full_translation":"…","uncertain":[],"confidence":"high",
+     "form_fields":[{"box_ja":"氏名","meaning":"Full name","what_to_write":"In katakana","example":"グエン バン アン"}]}
     """
 
     func testDecodesServerResponse() throws {
@@ -22,6 +23,16 @@ final class TegamiTests: XCTestCase {
         XCTAssertEqual(exp.totalYen, 17510)
         XCTAssertNotNil(exp.deadlineDate)
         XCTAssertNil(exp.contact.office)
+        XCTAssertEqual(exp.formFields?.first?.boxJa, "氏名")
+        XCTAssertEqual(exp.formFields?.first?.example, "グエン バン アン")
+    }
+
+    /// Letters saved before 1.2 have no form_fields key.
+    func testDecodesWithoutFormFields() throws {
+        var dict = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(serverJSON.utf8)) as? [String: Any])
+        dict["form_fields"] = nil
+        let exp = try Explanation.decoder.decode(Explanation.self, from: JSONSerialization.data(withJSONObject: dict))
+        XCTAssertNil(exp.formFields)
     }
 
     func testRoundTripThroughLetterStorage() throws {
@@ -73,6 +84,44 @@ final class TegamiTests: XCTestCase {
         XCTAssertTrue(ReviewPrompt.allowed(explained: 2, promptedVersion: nil, currentVersion: "1.0", lastPrompt: nil))
         XCTAssertFalse(ReviewPrompt.allowed(explained: 5, promptedVersion: "1.0", currentVersion: "1.0", lastPrompt: nil))
         XCTAssertFalse(ReviewPrompt.allowed(explained: 5, promptedVersion: "0.9", currentVersion: "1.0", lastPrompt: .now))
+        // Not right after "Not clear".
+        XCTAssertFalse(ReviewPrompt.allowed(explained: 5, promptedVersion: nil, currentVersion: "1.0", lastPrompt: nil,
+                                            lastNegative: .now.addingTimeInterval(-10 * 86_400)))
+        XCTAssertTrue(ReviewPrompt.allowed(explained: 5, promptedVersion: nil, currentVersion: "1.0", lastPrompt: nil,
+                                           lastNegative: .now.addingTimeInterval(-40 * 86_400)))
+    }
+
+    func testHeadlineAmountIsTheNextPayment() {
+        var e = SampleLetter.explanation
+        e.deadline.date = nil
+        e.amounts = [.init(label: "1", yen: 18400, due: "2026-06-30"), .init(label: "2", yen: 18300, due: "2026-08-31")]
+        let now = Explanation.parseDay("2026-07-10")!
+        XCTAssertEqual(e.headlineAmount(now: now)?.yen, 18300)
+        XCTAssertEqual(e.headlineAmount(now: Explanation.parseDay("2026-06-01")!)?.yen, 18400)
+        // The amount due on the shown deadline wins.
+        e.deadline.date = "2026-08-31"
+        XCTAssertEqual(e.headlineAmount(now: Explanation.parseDay("2026-06-01")!)?.yen, 18300)
+        e.deadline.date = nil
+        e.amounts = [.init(label: "fee", yen: 3289, due: nil)]
+        XCTAssertEqual(e.headlineAmount(now: now)?.yen, 3289)
+    }
+
+    func testSearchMatchesTitleSenderAndJapanese() {
+        let e = SampleLetter.explanation
+        XCTAssertTrue(Letter.matches(e, query: ""))
+        XCTAssertTrue(Letter.matches(e, query: "RESIDENT"))
+        XCTAssertTrue(Letter.matches(e, query: "shinjuku"))
+        XCTAssertTrue(Letter.matches(e, query: "納税"))
+        XCTAssertFalse(Letter.matches(e, query: "pension zzz"))
+    }
+
+    func testServerErrorsMapToWhatTheAppShows() {
+        XCTAssertEqual(ExplainClient.map(status: 429, reason: "free_used_up"), .freeUsedUp)
+        XCTAssertEqual(ExplainClient.map(status: 429, reason: "pro_fair_use"), .fairUse)
+        XCTAssertEqual(ExplainClient.map(status: 429, reason: "pro_only"), .proOnly)
+        XCTAssertEqual(ExplainClient.map(status: 422, reason: "refused"), .refused)
+        XCTAssertEqual(ExplainClient.map(status: 401, reason: "app_check"), .server)
+        XCTAssertEqual(ExplainClient.map(status: 503, reason: "model"), .server)
     }
 
     func testShareTextEndsWithLink() {

@@ -1,0 +1,104 @@
+{
+  "amounts": [
+    {
+      "due": "2026-06-30",
+      "label": "Angsuran ke-1",
+      "yen": 18400
+    },
+    {
+      "due": "2026-08-31",
+      "label": "Angsuran ke-2",
+      "yen": 18300
+    },
+    {
+      "due": "2026-10-31",
+      "label": "Angsuran ke-3",
+      "yen": 18300
+    },
+    {
+      "due": "2027-01-31",
+      "label": "Angsuran ke-4",
+      "yen": 18300
+    }
+  ],
+  "bring_items": [
+    "Slip pembayaran (納付書)",
+    "Uang tunai atau aplikasi pembayaran"
+  ],
+  "category": "resident_tax",
+  "confidence": "high",
+  "contact": {
+    "address_ja": "東京都新宿区歌舞伎町1-4-1",
+    "hours": "Hari kerja, 8.30–17.00",
+    "office": "Kantor Kota Shinjuku, Bagian Pajak",
+    "office_ja": "新宿区役所 税務課",
+    "phone": "03-5273-4139"
+  },
+  "counter_phrase": {
+    "ja": "この住民税の納税通知書について、分割で払えるか相談したいです。",
+    "meaning": "Saya ingin bertanya apakah tagihan pajak penduduk ini bisa dibayar dengan cicilan.",
+    "reading": "この じゅうみんぜいの のうぜいつうちしょに ついて、ぶんかつで はらえるか そうだん したいです。 (Kono juuminzei no nouzei tsuuchisho ni tsuite, bunkatsu de haraeru ka soudan shitai desu.)"
+  },
+  "deadline": {
+    "date": "2026-06-30",
+    "what": "Bayar angsuran ke-1"
+  },
+  "doc_type": "Tagihan pajak penduduk tahun 2026, angsuran ke-1",
+  "full_translation": "Pemberitahuan Pembayaran Pajak Penduduk Distrik Khusus dan Pajak Penduduk Metropolitan Tahun 2026\n\nPajak penduduk Anda untuk tahun 2026 telah ditetapkan seperti di bawah ini, berdasarkan penghasilan Anda tahun 2025. Silakan bayar setiap angsuran sebelum jatuh temponya dengan slip pembayaran terlampir.\n\nJumlah setahun: ¥73.300\nAngsuran ke-1: ¥18.400, jatuh tempo 30 Juni 2026\nAngsuran ke-2: ¥18.300, jatuh tempo 31 Agustus 2026\nAngsuran ke-3: ¥18.300, jatuh tempo 31 Oktober 2026\nAngsuran ke-4: ¥18.300, jatuh tempo 31 Januari 2027\n\nJika tidak membayar sebelum jatuh tempo, akan dikenakan denda keterlambatan. Jika Anda kesulitan membayar, silakan hubungi Bagian Pajak.",
+  "if_ignored": "Setelah tenggat, Anda akan menerima surat peringatan dengan denda keterlambatan (延滞金). Pajak penduduk yang belum dibayar bisa menimbulkan masalah saat memperpanjang visa.",
+  "is_official": true,
+  "key_terms": [
+    {
+      "ja": "住民税",
+      "meaning": "Pajak penduduk, dibayar ke kota dan prefektur tempat Anda tinggal",
+      "reading": "じゅうみんぜい (juuminzei)"
+    },
+    {
+      "ja": "納税通知書",
+      "meaning": "Pemberitahuan pembayaran pajak",
+      "reading": "のうぜいつうちしょ (nouzei tsuuchisho)"
+    },
+    {
+      "ja": "納期限",
+      "meaning": "Batas waktu pembayaran",
+      "reading": "のうきげん (noukigen)"
+    },
+    {
+      "ja": "第1期",
+      "meaning": "Angsuran ke-1",
+      "reading": "だいいっき (dai ikki)"
+    },
+    {
+      "ja": "延滞金",
+      "meaning": "Denda keterlambatan",
+      "reading": "えんたいきん (entaikin)"
+    }
+  ],
+  "readable": true,
+  "sender": {
+    "name": "Kantor Kota Shinjuku, Bagian Pajak",
+    "name_ja": "新宿区役所 税務課"
+  },
+  "steps": [
+    {
+      "detail": "Sobek slip bertanda 第1期 di bagian bawah surat. Setiap angsuran punya slip sendiri.",
+      "title": "Cari slip pembayaran angsuran ke-1"
+    },
+    {
+      "detail": "Bawa slip ke minimarket mana saja (7-Eleven, Lawson, FamilyMart) atau bank dan bayar tunai. Anda juga bisa memindai barcode dengan PayPay atau LINE Pay.",
+      "title": "Bayar sebelum 30 Juni"
+    },
+    {
+      "detail": "Simpan tanda terima yang sudah dicap. Anda mungkin memerlukannya saat memperpanjang visa.",
+      "title": "Simpan tanda terima"
+    },
+    {
+      "detail": "Bayar setiap slip yang tersisa sebelum tanggalnya masing-masing, atau bayar semuanya sekaligus dengan slip untuk satu tahun penuh.",
+      "title": "Ulangi untuk angsuran berikutnya"
+    }
+  ],
+  "summary": "Ini tagihan pajak penduduk Anda untuk tahun ini. Bayar angsuran ke-1 sebesar ¥18.400 paling lambat 30 Juni di minimarket, bank, atau dengan aplikasi pembayaran. Jika sulit membayar, Anda bisa bertanya ke kantor pajak tentang membayar dalam bagian yang lebih kecil.",
+  "title_ja": "令和8年度 特別区民税・都民税 納税通知書",
+  "uncertain": [],
+  "urgency": "pay"
+}

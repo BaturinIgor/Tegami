@@ -1,0 +1,104 @@
+{
+  "amounts": [
+    {
+      "due": "2026-06-30",
+      "label": "Kỳ 1",
+      "yen": 18400
+    },
+    {
+      "due": "2026-08-31",
+      "label": "Kỳ 2",
+      "yen": 18300
+    },
+    {
+      "due": "2026-10-31",
+      "label": "Kỳ 3",
+      "yen": 18300
+    },
+    {
+      "due": "2027-01-31",
+      "label": "Kỳ 4",
+      "yen": 18300
+    }
+  ],
+  "bring_items": [
+    "Phiếu nộp tiền (納付書)",
+    "Tiền mặt hoặc ứng dụng thanh toán"
+  ],
+  "category": "resident_tax",
+  "confidence": "high",
+  "contact": {
+    "address_ja": "東京都新宿区歌舞伎町1-4-1",
+    "hours": "Ngày thường 8:30–17:00",
+    "office": "Phòng Thuế, Văn phòng quận Shinjuku",
+    "office_ja": "新宿区役所 税務課",
+    "phone": "03-5273-4139"
+  },
+  "counter_phrase": {
+    "ja": "この住民税の納税通知書について、分割で払えるか相談したいです。",
+    "meaning": "Tôi muốn hỏi xem có thể chia ra nhiều lần để trả khoản thuế cư trú này không.",
+    "reading": "この じゅうみんぜいの のうぜいつうちしょに ついて、ぶんかつで はらえるか そうだん したいです。 (Kono juuminzei no nouzei tsuuchisho ni tsuite, bunkatsu de haraeru ka soudan shitai desu.)"
+  },
+  "deadline": {
+    "date": "2026-06-30",
+    "what": "Nộp kỳ 1"
+  },
+  "doc_type": "Thông báo nộp thuế cư trú năm 2026, kỳ 1",
+  "full_translation": "Thông báo nộp thuế cư trú đặc khu và thuế cư trú Tokyo năm 2026\n\nThuế cư trú năm 2026 của bạn đã được xác định như dưới đây, dựa trên thu nhập năm 2025. Vui lòng nộp từng kỳ trước hạn bằng các phiếu nộp tiền kèm theo.\n\nSố tiền cả năm: 73.300 yên\nKỳ 1: 18.400 yên, hạn ngày 30/6/2026\nKỳ 2: 18.300 yên, hạn ngày 31/8/2026\nKỳ 3: 18.300 yên, hạn ngày 31/10/2026\nKỳ 4: 18.300 yên, hạn ngày 31/1/2027\n\nNếu không nộp đúng hạn, bạn sẽ bị tính tiền phạt chậm nộp. Nếu gặp khó khăn khi nộp, vui lòng liên hệ Phòng Thuế.",
+  "if_ignored": "Quá hạn, bạn sẽ nhận thư nhắc kèm tiền phạt chậm nộp (延滞金). Thuế cư trú chưa nộp có thể gây khó khăn khi bạn gia hạn visa.",
+  "is_official": true,
+  "key_terms": [
+    {
+      "ja": "住民税",
+      "meaning": "Thuế cư trú, nộp cho thành phố và tỉnh nơi bạn sống",
+      "reading": "じゅうみんぜい (juuminzei)"
+    },
+    {
+      "ja": "納税通知書",
+      "meaning": "Thông báo nộp thuế",
+      "reading": "のうぜいつうちしょ (nouzei tsuuchisho)"
+    },
+    {
+      "ja": "納期限",
+      "meaning": "Hạn nộp",
+      "reading": "のうきげん (noukigen)"
+    },
+    {
+      "ja": "第1期",
+      "meaning": "Kỳ 1 (lần nộp đầu tiên)",
+      "reading": "だいいっき (dai ikki)"
+    },
+    {
+      "ja": "延滞金",
+      "meaning": "Tiền phạt chậm nộp",
+      "reading": "えんたいきん (entaikin)"
+    }
+  ],
+  "readable": true,
+  "sender": {
+    "name": "Phòng Thuế, Văn phòng quận Shinjuku",
+    "name_ja": "新宿区役所 税務課"
+  },
+  "steps": [
+    {
+      "detail": "Xé phiếu có ghi 第1期 ở cuối thư. Mỗi kỳ có một phiếu riêng.",
+      "title": "Tìm phiếu nộp tiền kỳ 1"
+    },
+    {
+      "detail": "Mang phiếu đến bất kỳ cửa hàng tiện lợi nào (7-Eleven, Lawson, FamilyMart) hoặc ngân hàng và trả bằng tiền mặt. Bạn cũng có thể quét mã vạch bằng PayPay hoặc LINE Pay.",
+      "title": "Nộp trước ngày 30 tháng 6"
+    },
+    {
+      "detail": "Giữ lại biên lai có đóng dấu. Bạn có thể cần nó khi gia hạn visa.",
+      "title": "Giữ biên lai"
+    },
+    {
+      "detail": "Nộp từng phiếu còn lại trước hạn của phiếu đó, hoặc nộp hết một lần bằng phiếu cả năm.",
+      "title": "Làm tương tự cho các kỳ sau"
+    }
+  ],
+  "summary": "Đây là thông báo thuế cư trú năm nay của bạn. Hãy nộp kỳ 1 là 18.400 yên trước ngày 30 tháng 6 tại cửa hàng tiện lợi, ngân hàng hoặc bằng ứng dụng thanh toán. Nếu khó trả, bạn có thể hỏi phòng thuế về việc chia nhỏ khoản nộp.",
+  "title_ja": "令和8年度 特別区民税・都民税 納税通知書",
+  "uncertain": [],
+  "urgency": "pay"
+}

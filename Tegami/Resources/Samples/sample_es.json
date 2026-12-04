@@ -1,0 +1,104 @@
+{
+  "amounts": [
+    {
+      "due": "2026-06-30",
+      "label": "1.er plazo",
+      "yen": 18400
+    },
+    {
+      "due": "2026-08-31",
+      "label": "2.º plazo",
+      "yen": 18300
+    },
+    {
+      "due": "2026-10-31",
+      "label": "3.er plazo",
+      "yen": 18300
+    },
+    {
+      "due": "2027-01-31",
+      "label": "4.º plazo",
+      "yen": 18300
+    }
+  ],
+  "bring_items": [
+    "Boleta de pago (納付書)",
+    "Efectivo o una app de pago"
+  ],
+  "category": "resident_tax",
+  "confidence": "high",
+  "contact": {
+    "address_ja": "東京都新宿区歌舞伎町1-4-1",
+    "hours": "Días laborables 8:30–17:00",
+    "office": "Ayuntamiento de Shinjuku, Departamento de Impuestos",
+    "office_ja": "新宿区役所 税務課",
+    "phone": "03-5273-4139"
+  },
+  "counter_phrase": {
+    "ja": "この住民税の納税通知書について、分割で払えるか相談したいです。",
+    "meaning": "Quisiera preguntar si puedo pagar este aviso del impuesto de residente en plazos.",
+    "reading": "この じゅうみんぜいの のうぜいつうちしょに ついて、ぶんかつで はらえるか そうだん したいです。 (Kono juuminzei no nouzei tsuuchisho ni tsuite, bunkatsu de haraeru ka soudan shitai desu.)"
+  },
+  "deadline": {
+    "date": "2026-06-30",
+    "what": "Pagar el 1.er plazo"
+  },
+  "doc_type": "Aviso del impuesto de residente 2026, 1.er plazo",
+  "full_translation": "Aviso de pago del impuesto de residente del distrito especial y del impuesto de residente metropolitano 2026\n\nTu impuesto de residente para 2026 se ha fijado como se indica abajo, según tus ingresos de 2025. Paga cada plazo antes de su fecha límite con las boletas de pago adjuntas.\n\nImporte anual: 73.300 yenes\n1.er plazo: 18.400 yenes, vence el 30 de junio de 2026\n2.º plazo: 18.300 yenes, vence el 31 de agosto de 2026\n3.er plazo: 18.300 yenes, vence el 31 de octubre de 2026\n4.º plazo: 18.300 yenes, vence el 31 de enero de 2027\n\nSi no pagas antes de la fecha límite, se cobrará un recargo por demora. Si tienes dificultades para pagar, contacta con el Departamento de Impuestos.",
+  "if_ignored": "Después de la fecha recibirás un aviso con un recargo por demora (延滞金). Además, el impuesto de residente sin pagar puede causar problemas al renovar tu visa.",
+  "is_official": true,
+  "key_terms": [
+    {
+      "ja": "住民税",
+      "meaning": "Impuesto de residente, que se paga a tu ciudad y a tu prefectura",
+      "reading": "じゅうみんぜい (juuminzei)"
+    },
+    {
+      "ja": "納税通知書",
+      "meaning": "Aviso de pago de impuestos",
+      "reading": "のうぜいつうちしょ (nouzei tsuuchisho)"
+    },
+    {
+      "ja": "納期限",
+      "meaning": "Fecha límite de pago",
+      "reading": "のうきげん (noukigen)"
+    },
+    {
+      "ja": "第1期",
+      "meaning": "1.er plazo",
+      "reading": "だいいっき (dai ikki)"
+    },
+    {
+      "ja": "延滞金",
+      "meaning": "Recargo por pago tardío",
+      "reading": "えんたいきん (entaikin)"
+    }
+  ],
+  "readable": true,
+  "sender": {
+    "name": "Ayuntamiento de Shinjuku, Departamento de Impuestos",
+    "name_ja": "新宿区役所 税務課"
+  },
+  "steps": [
+    {
+      "detail": "Corta la boleta marcada con 第1期 en la parte de abajo de la carta. Cada plazo tiene su propia boleta.",
+      "title": "Busca la boleta de pago del 1.er plazo"
+    },
+    {
+      "detail": "Lleva la boleta a cualquier tienda de conveniencia (7-Eleven, Lawson, FamilyMart) o a un banco y paga en efectivo. También puedes escanear el código de barras con PayPay o LINE Pay.",
+      "title": "Paga antes del 30 de junio"
+    },
+    {
+      "detail": "Guarda el recibo sellado. Puedes necesitarlo para renovar tu visa.",
+      "title": "Guarda el recibo"
+    },
+    {
+      "detail": "Paga cada boleta restante antes de su fecha, o paga todo de una vez con la boleta del año completo.",
+      "title": "Repite con los siguientes plazos"
+    }
+  ],
+  "summary": "Este es el aviso de tu impuesto de residente de este año. Paga el 1.er plazo de 18.400 yenes antes del 30 de junio en una tienda de conveniencia, un banco o con una app de pago. Si te cuesta pagar, puedes pedir en la oficina de impuestos pagar en partes más pequeñas.",
+  "title_ja": "令和8年度 特別区民税・都民税 納税通知書",
+  "uncertain": [],
+  "urgency": "pay"
+}

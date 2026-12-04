@@ -1,0 +1,104 @@
+{
+  "amounts": [
+    {
+      "due": "2026-06-30",
+      "label": "1ª parcela",
+      "yen": 18400
+    },
+    {
+      "due": "2026-08-31",
+      "label": "2ª parcela",
+      "yen": 18300
+    },
+    {
+      "due": "2026-10-31",
+      "label": "3ª parcela",
+      "yen": 18300
+    },
+    {
+      "due": "2027-01-31",
+      "label": "4ª parcela",
+      "yen": 18300
+    }
+  ],
+  "bring_items": [
+    "Boleto de pagamento (納付書)",
+    "Dinheiro ou app de pagamento"
+  ],
+  "category": "resident_tax",
+  "confidence": "high",
+  "contact": {
+    "address_ja": "東京都新宿区歌舞伎町1-4-1",
+    "hours": "Dias úteis, 8:30–17:00",
+    "office": "Prefeitura de Shinjuku, Divisão de Impostos",
+    "office_ja": "新宿区役所 税務課",
+    "phone": "03-5273-4139"
+  },
+  "counter_phrase": {
+    "ja": "この住民税の納税通知書について、分割で払えるか相談したいです。",
+    "meaning": "Gostaria de saber se posso pagar este imposto residencial em parcelas.",
+    "reading": "この じゅうみんぜいの のうぜいつうちしょに ついて、ぶんかつで はらえるか そうだん したいです。 (Kono juuminzei no nouzei tsuuchisho ni tsuite, bunkatsu de haraeru ka soudan shitai desu.)"
+  },
+  "deadline": {
+    "date": "2026-06-30",
+    "what": "Pagar a 1ª parcela"
+  },
+  "doc_type": "Cobrança do imposto residencial de 2026, 1ª parcela",
+  "full_translation": "Aviso de Pagamento do Imposto Residencial do Distrito Especial e do Imposto Residencial Metropolitano de 2026\n\nSeu imposto residencial de 2026 foi definido conforme abaixo, com base na sua renda de 2025. Pague cada parcela até o vencimento usando os boletos anexos.\n\nValor anual: ¥73.300\n1ª parcela: ¥18.400, vencimento 30 de junho de 2026\n2ª parcela: ¥18.300, vencimento 31 de agosto de 2026\n3ª parcela: ¥18.300, vencimento 31 de outubro de 2026\n4ª parcela: ¥18.300, vencimento 31 de janeiro de 2027\n\nSe não pagar até o vencimento, será cobrada multa por atraso. Se tiver dificuldade para pagar, entre em contato com a Divisão de Impostos.",
+  "if_ignored": "Depois do prazo, você recebe um aviso de cobrança com multa por atraso (延滞金). Imposto residencial não pago pode causar problemas na renovação do visto.",
+  "is_official": true,
+  "key_terms": [
+    {
+      "ja": "住民税",
+      "meaning": "Imposto residencial, pago à sua cidade e província",
+      "reading": "じゅうみんぜい (juuminzei)"
+    },
+    {
+      "ja": "納税通知書",
+      "meaning": "Aviso de pagamento de imposto",
+      "reading": "のうぜいつうちしょ (nouzei tsuuchisho)"
+    },
+    {
+      "ja": "納期限",
+      "meaning": "Prazo de pagamento",
+      "reading": "のうきげん (noukigen)"
+    },
+    {
+      "ja": "第1期",
+      "meaning": "1ª parcela",
+      "reading": "だいいっき (dai ikki)"
+    },
+    {
+      "ja": "延滞金",
+      "meaning": "Multa por atraso",
+      "reading": "えんたいきん (entaikin)"
+    }
+  ],
+  "readable": true,
+  "sender": {
+    "name": "Prefeitura de Shinjuku, Divisão de Impostos",
+    "name_ja": "新宿区役所 税務課"
+  },
+  "steps": [
+    {
+      "detail": "Destaque o boleto marcado com 第1期 na parte de baixo da carta. Cada parcela tem seu próprio boleto.",
+      "title": "Encontre o boleto da 1ª parcela"
+    },
+    {
+      "detail": "Leve o boleto a qualquer loja de conveniência (7-Eleven, Lawson, FamilyMart) ou banco e pague em dinheiro. Você também pode ler o código de barras com PayPay ou LINE Pay.",
+      "title": "Pague até 30 de junho"
+    },
+    {
+      "detail": "Guarde o comprovante carimbado. Você pode precisar dele para renovar o visto.",
+      "title": "Guarde o comprovante"
+    },
+    {
+      "detail": "Pague cada boleto restante até a data dele, ou pague tudo de uma vez com o boleto do ano inteiro.",
+      "title": "Repita nas próximas parcelas"
+    }
+  ],
+  "summary": "Esta é a cobrança do seu imposto residencial deste ano. Pague a 1ª parcela de ¥18.400 até 30 de junho em uma loja de conveniência, um banco ou com um app de pagamento. Se for difícil pagar, você pode pedir à divisão de impostos para pagar em partes menores.",
+  "title_ja": "令和8年度 特別区民税・都民税 納税通知書",
+  "uncertain": [],
+  "urgency": "pay"
+}
