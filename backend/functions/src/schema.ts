@@ -21,7 +21,7 @@ export const explanationSchema = {
       required: ["name", "name_ja"],
       properties: { name: str, name_ja: str },
     },
-    doc_type: { type: "string", description: "Short plain title in the target language, e.g. 'Resident tax bill, 1st installment'." },
+    doc_type: { type: "string", description: "Short plain title in the target language, at most 6 words, e.g. 'Resident tax bill, 1st installment'." },
     title_ja: str,
     category: {
       type: "string",
@@ -38,7 +38,7 @@ export const explanationSchema = {
         "pay: money must be paid. act: a visit, form or procedure is required. reply: send something back. " +
         "keep: keep this document (certificate, card, receipt). info: nothing to do. suspicious: signs of a scam.",
     },
-    summary: { type: "string", description: "2-3 short sentences: what this is and what the reader must do." },
+    summary: { type: "string", description: "At most 2 short sentences (about 30 words): what this is and the one thing the reader must do. No dates or amounts here: they are shown separately." },
     deadline: {
       type: "object",
       additionalProperties: false,
@@ -63,12 +63,15 @@ export const explanationSchema = {
     },
     steps: {
       type: "array",
-      description: "Ordered, concrete steps. Empty if nothing to do.",
+      description: "Ordered, concrete steps, at most 4, most important first. Empty if nothing to do.",
       items: {
         type: "object",
         additionalProperties: false,
         required: ["title", "detail"],
-        properties: { title: str, detail: str },
+        properties: {
+          title: { type: "string", description: "The action in 2-6 words, e.g. 'Pay at a convenience store'." },
+          detail: { type: "string", description: "One sentence: where, what to take, or how." },
+        },
       },
     },
     bring_items: { type: "array", items: str },

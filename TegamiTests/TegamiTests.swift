@@ -84,6 +84,35 @@ final class TegamiTests: XCTestCase {
         XCTAssertTrue(ReviewPrompt.allowed(explained: 2, promptedVersion: nil, currentVersion: "1.0", lastPrompt: nil))
         XCTAssertFalse(ReviewPrompt.allowed(explained: 5, promptedVersion: "1.0", currentVersion: "1.0", lastPrompt: nil))
         XCTAssertFalse(ReviewPrompt.allowed(explained: 5, promptedVersion: "0.9", currentVersion: "1.0", lastPrompt: .now))
+        // Not right after "Not clear".
+        XCTAssertFalse(ReviewPrompt.allowed(explained: 5, promptedVersion: nil, currentVersion: "1.0", lastPrompt: nil,
+                                            lastNegative: .now.addingTimeInterval(-10 * 86_400)))
+        XCTAssertTrue(ReviewPrompt.allowed(explained: 5, promptedVersion: nil, currentVersion: "1.0", lastPrompt: nil,
+                                           lastNegative: .now.addingTimeInterval(-40 * 86_400)))
+    }
+
+    func testHeadlineAmountIsTheNextPayment() {
+        var e = SampleLetter.explanation
+        e.deadline.date = nil
+        e.amounts = [.init(label: "1", yen: 18400, due: "2026-06-30"), .init(label: "2", yen: 18300, due: "2026-08-31")]
+        let now = Explanation.parseDay("2026-07-10")!
+        XCTAssertEqual(e.headlineAmount(now: now)?.yen, 18300)
+        XCTAssertEqual(e.headlineAmount(now: Explanation.parseDay("2026-06-01")!)?.yen, 18400)
+        // The amount due on the shown deadline wins.
+        e.deadline.date = "2026-08-31"
+        XCTAssertEqual(e.headlineAmount(now: Explanation.parseDay("2026-06-01")!)?.yen, 18300)
+        e.deadline.date = nil
+        e.amounts = [.init(label: "fee", yen: 3289, due: nil)]
+        XCTAssertEqual(e.headlineAmount(now: now)?.yen, 3289)
+    }
+
+    func testSearchMatchesTitleSenderAndJapanese() {
+        let e = SampleLetter.explanation
+        XCTAssertTrue(Letter.matches(e, query: ""))
+        XCTAssertTrue(Letter.matches(e, query: "RESIDENT"))
+        XCTAssertTrue(Letter.matches(e, query: "shinjuku"))
+        XCTAssertTrue(Letter.matches(e, query: "納税"))
+        XCTAssertFalse(Letter.matches(e, query: "pension zzz"))
     }
 
     func testShareTextEndsWithLink() {

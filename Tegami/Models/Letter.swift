@@ -18,6 +18,8 @@ final class Letter {
     @Attribute(.externalStorage) var thumbnail: Data?
     /// Follow-up questions and answers, JSON of [LetterQuestion]. Added in 1.1: optional, so old stores migrate.
     var questionsData: Data?
+    /// "up" or "down_<reason>" from "Was this clear?". Added in 1.2: optional, so old stores migrate.
+    var feedback: String?
 
     var questions: [LetterQuestion] {
         get { questionsData.flatMap { try? JSONDecoder().decode([LetterQuestion].self, from: $0) } ?? [] }
@@ -30,6 +32,14 @@ final class Letter {
         self.deadline = explanation.deadlineDate
         self.thumbnail = thumbnail
         self.isSample = isSample
+    }
+
+    /// Search in the letters list: title, sender (both scripts), Japanese title and summary, case- and width-insensitive.
+    nonisolated static func matches(_ exp: Explanation, query: String) -> Bool {
+        let q = query.trimmingCharacters(in: .whitespaces)
+        guard !q.isEmpty else { return true }
+        let fields = [exp.docType, exp.sender.name, exp.sender.nameJa, exp.titleJa, exp.summary]
+        return fields.contains { $0.range(of: q, options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]) != nil }
     }
 
     var explanation: Explanation? { try? Explanation.decoder.decode(Explanation.self, from: explanationData) }

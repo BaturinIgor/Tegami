@@ -18,6 +18,8 @@ enum ExplainError: Error, Equatable {
 final class ExplainClient {
     static let shared = ExplainClient()
     static let freeRemainingKey = "scans.freeRemaining"
+    /// Which model answered the last letter ("haiku" or "opus"), for analytics only.
+    private(set) var lastModel: String?
     static let freeScans = 3
 
     /// Free explanations left, as last reported by the server (the server is the source of truth).
@@ -41,6 +43,7 @@ final class ExplainClient {
             let result = try await callable.call(payload)
             guard let dict = result.data as? [String: Any], let raw = dict["explanation"] else { throw ExplainError.server }
             if let remaining = dict["remainingFree"] as? Int { freeRemaining = remaining }
+            lastModel = dict["model"] as? String
             let data = try JSONSerialization.data(withJSONObject: raw)
             return try Explanation.decoder.decode(Explanation.self, from: data)
         } catch let error as ExplainError {

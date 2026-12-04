@@ -3,7 +3,7 @@ import SwiftUI
 import VisionKit
 
 struct ScanRequest: Identifiable {
-    enum Source: String { case camera, photos, files }
+    enum Source: String { case camera, photos, files, share }
     let id = UUID()
     let source: Source
     let pages: [UIImage]
@@ -179,7 +179,7 @@ struct ScanFlow: View {
                 "has_deadline": explanation.deadlineDate != nil,
                 "has_amount": !explanation.amounts.isEmpty,
                 "is_pro": store.isPro,
-                "engine": engine,
+                "engine": appleEngine == nil ? "claude_\(ExplainClient.shared.lastModel ?? "unknown")" : engine,
             ])
             done(letter)
         } catch let error as ExplainError {

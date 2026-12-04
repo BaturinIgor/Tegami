@@ -15,7 +15,8 @@ final class LocalizationTests: XCTestCase {
     }
 
     func testAppIsLocalized() {
-        for lang in ["vi", "zh-Hans", "zh-Hant", "ko", "pt-BR", "id", "th", "ne", "fil", "es"] {
+        for lang in ["vi", "zh-Hans", "zh-Hant", "ko", "pt-BR", "id", "th", "ne", "fil", "es",
+                     "my", "si", "bn", "hi", "ur", "mn", "ru", "uk", "fr", "ja"] {
             XCTAssertTrue(Bundle.main.localizations.contains(lang), lang)
         }
     }
@@ -26,5 +27,6 @@ final class YenFormatTests: XCTestCase {
     func testYenUsesSign() {
         XCTAssertTrue(Explanation.formatYen(18_400).hasPrefix("¥"))
         XCTAssertFalse(Explanation.formatYen(18_400).contains("JP"))
+        XCTAssertEqual(Explanation.formatYen(18_400), "¥18,400")
     }
 }

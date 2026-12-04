@@ -31,6 +31,7 @@ targets:
       - Shared
     dependencies:
       - target: TegamiWidget
+      - target: TegamiShare
       # FirebaseAnalyticsCore, not FirebaseAnalytics: no IDFA, no ATT prompt.
       - package: Firebase
         product: FirebaseAnalyticsCore
@@ -53,7 +54,7 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: en
         CFBundleAllowMixedLocalizations: true
-        CFBundleLocalizations: [en, vi, zh-Hans, zh-Hant, ko, pt-BR, es, id, th, ne, fil]
+        CFBundleLocalizations: [en, vi, zh-Hans, zh-Hant, ko, pt-BR, es, id, th, ne, fil, my, si, bn, hi, ur, mn, ru, uk, fr, ja]
         ITSAppUsesNonExemptEncryption: false
         NSCameraUsageDescription: Tegami uses the camera to scan a letter so it can explain it to you.
         NSPhotoLibraryUsageDescription: Choose a photo of a letter for Tegami to explain.
@@ -68,6 +69,13 @@ targets:
         FIREBASE_ANALYTICS_COLLECTION_ENABLED: false
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+        # "Open in Tegami" for PDFs and pictures from Files and Mail.
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Letter
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [com.adobe.pdf, public.image]
+        LSSupportsOpeningDocumentsInPlace: false
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.tegami.tegami
@@ -96,6 +104,42 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.tegami.tegami.widget
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+  TegamiShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - TegamiShare
+      - Shared/SharedInbox.swift
+      - Shared/NextDeadline.swift
+      - path: Tegami/Resources/Localizable.xcstrings
+    entitlements:
+      path: TegamiShare/TegamiShare.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.tegami.tegami]
+    info:
+      path: TegamiShare/Info.plist
+      properties:
+        CFBundleDisplayName: Tegami
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleAllowMixedLocalizations: true
+        CFBundleLocalizations: [en, vi, zh-Hans, zh-Hant, ko, pt-BR, es, id, th, ne, fil, my, si, bn, hi, ur, mn, ru, uk, fr, ja]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            # Photos or PDFs, up to 4: the same as a scan.
+            NSExtensionActivationRule: >-
+              SUBQUERY (extensionItems, $item, SUBQUERY ($item.attachments, $a,
+              ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO "com.adobe.pdf"
+              || ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO "public.image").@count BETWEEN {1, 4}).@count >= 1
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tegami.tegami.share
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: NO
         SKIP_INSTALL: YES

@@ -29,7 +29,7 @@
    cd functions && npm install && npm run deploy
    ```
    Если хотите, утром это сделаю я: нужен только `firebase login` в вашем терминале (`! firebase login`) и ключ, введённый вами в запрос `secrets:set`.
-8. Google Analytics → Admin → Custom definitions → Create custom dimension, scope **User**: `build_type` (обязательно, иначе DevDash покажет предупреждение), а также `plan`, `explain_language`, `app_language`, `first_seen_week`. В Events пометить как key events: `scan_completed`, `trial_started`, `purchase`.
+8. Google Analytics → Admin → Custom definitions → Create custom dimension, scope **User**: `build_type` (обязательно, иначе DevDash покажет предупреждение), а также `plan`, `explain_language`, `app_language`, `first_seen_week`. В Events пометить как key events: `scan_completed`, `purchase`. Пользовательский параметр события (Custom dimension, scope **Event**): `reason` — для причин 👎 (если ещё не заведён).
 9. DevDash: Analytics → Property access management → добавить email сервисного аккаунта DevDash с ролью Viewer; в карточке Tegami → Изменить → GA4 Property ID (Firebase → Project settings → Integrations → Google Analytics).
 
 Проверка в симуляторе: собрать в Xcode, при первом запуске в консоли будет строка `App Check debug token: …` → Firebase → App Check → Apps → ⋮ → Manage debug tokens → добавить. После этого сканирование из «Choose photos» работает в симуляторе.

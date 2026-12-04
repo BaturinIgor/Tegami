@@ -16,9 +16,7 @@ final class ProStore {
     private(set) var products: [Product] = []
     private(set) var isPro = false
     private(set) var loadFailed = false
-    private(set) var trialEligible = true
     private(set) var activeExpiration: Date?
-    private(set) var activeIsTrial = false
     /// Signed transaction for the server (Transaction.jwsRepresentation).
     private(set) var transactionJWS: String?
     private var updates: Task<Void, Never>?
@@ -41,7 +39,6 @@ final class ProStore {
         do {
             products = try await Product.products(for: Self.productIDs).sorted { $0.price > $1.price }
             loadFailed = products.isEmpty
-            if let sub = yearly?.subscription { trialEligible = await sub.isEligibleForIntroOffer }
         } catch {
             loadFailed = true
         }
@@ -59,13 +56,7 @@ final class ProStore {
         isPro = best != nil
         transactionJWS = best?.1
         activeExpiration = best?.0.expirationDate
-        activeIsTrial = best.map { $0.0.offer?.type == .introductory && $0.0.offer?.paymentMode == .freeTrial } ?? false
-        Analytics.shared.setPlan(best == nil ? "free" : activeIsTrial ? "trial" : "pro")
-    }
-
-    static func offersFreeWeek(_ product: Product) -> Bool {
-        guard let offer = product.subscription?.introductoryOffer, offer.paymentMode == .freeTrial else { return false }
-        return (offer.period.unit == .week && offer.period.value == 1) || (offer.period.unit == .day && offer.period.value == 7)
+        Analytics.shared.setPlan(best == nil ? "free" : "pro")
     }
 
     enum Outcome { case purchased, cancelled, pending, failed }
@@ -81,11 +72,7 @@ final class ProStore {
                 }
                 await t.finish()
                 await refresh()
-                if activeIsTrial {
-                    Analytics.shared.log("trial_started", ["item_id": product.id, "source": source])
-                } else {
-                    Analytics.shared.purchase(product)
-                }
+                Analytics.shared.purchase(product)
                 return .purchased
             case .userCancelled:
                 Analytics.shared.log("purchase_cancelled", ["item_id": product.id])

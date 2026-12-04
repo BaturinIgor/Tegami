@@ -4,7 +4,7 @@ import SwiftUI
 import UIKit
 import UserNotifications
 
-/// Language of the explanation. Independent of the app's UI language: the UI has 15 localizations,
+/// Language of the explanation. Independent of the app's UI language: the UI has 21 localizations (project.yml),
 /// explanations come in any of these, including languages iOS has no UI for (Nepali, Burmese, Sinhala…).
 struct ExplainLanguage: Identifiable, Hashable {
     let code: String
@@ -114,6 +114,7 @@ enum ReviewPrompt {
         static let explained = "review.explained"
         static let version = "review.version"
         static let date = "review.date"
+        static let negative = "review.negative"
     }
 
     static var currentVersion: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "" }
@@ -122,16 +123,22 @@ enum ReviewPrompt {
         defaults.set(defaults.integer(forKey: Key.explained) + 1, forKey: Key.explained)
     }
 
-    nonisolated static func allowed(explained: Int, promptedVersion: String?, currentVersion: String, lastPrompt: Date?, now: Date = .now) -> Bool {
+    /// "Not clear" on a result: no review request for 30 days, so we never ask right after a bad experience.
+    static func negativeMoment() { defaults.set(Date(), forKey: Key.negative) }
+
+    nonisolated static func allowed(explained: Int, promptedVersion: String?, currentVersion: String, lastPrompt: Date?,
+                                    lastNegative: Date? = nil, now: Date = .now) -> Bool {
         guard explained >= 2, promptedVersion != currentVersion else { return false }
         if let lastPrompt, now.timeIntervalSince(lastPrompt) < 60 * 86_400 { return false }
+        if let lastNegative, now.timeIntervalSince(lastNegative) < 30 * 86_400 { return false }
         return true
     }
 
     static func goodMoment() {
         guard !Screenshots.isActive,
               allowed(explained: defaults.integer(forKey: Key.explained), promptedVersion: defaults.string(forKey: Key.version),
-                      currentVersion: currentVersion, lastPrompt: defaults.object(forKey: Key.date) as? Date) else { return }
+                      currentVersion: currentVersion, lastPrompt: defaults.object(forKey: Key.date) as? Date,
+                      lastNegative: defaults.object(forKey: Key.negative) as? Date) else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
             guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
                 .first(where: { $0.activationState == .foregroundActive }) else { return }

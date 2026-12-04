@@ -49,8 +49,24 @@ Privacy: https://baturinigor.github.io/Tegami/privacy
 | pt-BR | Entenda cartas do Japão | traduzir,japonês,imposto,pensão,seguro,prefeitura,visto,conta,dekassegui,escanear,documento |
 | id | Pahami surat dari Jepang | terjemah,jepang,pajak,pensiun,asuransi,kantor kota,visa,tagihan,magang,pelajar,pindai,dokumen |
 | th | เข้าใจจดหมายจากญี่ปุ่น | แปล,ภาษาญี่ปุ่น,ภาษี,บำนาญ,ประกัน,ที่ว่าการ,วีซ่า,บิล,ฝึกงาน,นักเรียน,สแกน,เอกสาร |
+| ja | 外国人向け 役所の手紙を多言語で説明 | 翻訳,郵便,税金,年金,保険,在留,ビザ,住民税,納付書,ベトナム語,中国語,ネパール語,英語,やさしい日本語,区役所,市役所,通知,書類,スキャン,韓国語,タガログ語,ポルトガル語 |
+| ru | Понятные письма из Японии | перевод,японский,налог,пенсия,страховка,мэрия,виза,счёт,документы,иммиграция,оплата,квитанция,сканер |
+| uk | Зрозумілі листи з Японії | переклад,японська,податок,пенсія,страховка,мерія,віза,рахунок,документи,імміграція,оплата,квитанція |
+| fr | Courrier japonais expliqué | lettre,traduction,impôts,mairie,retraite,assurance,visa,immigration,facture,expatrié,administration |
+| hi | जापान के पत्र आसानी से समझें | अनुवाद,जापानी,टैक्स,पेंशन,बीमा,सिटी ऑफ़िस,वीज़ा,बिल,छात्र,इंजीनियर,चिट्ठी,स्कैन,इमिग्रेशन |
+| bn | জাপানের চিঠি সহজে বুঝুন | অনুবাদ,জাপানি,ট্যাক্স,পেনশন,বীমা,সিটি অফিস,ভিসা,বিল,ছাত্র,ইঞ্জিনিয়ার,প্রবাসী,স্ক্যান,ইমিগ্রেশন |
+| ur | جاپان کے خط آسانی سے سمجھیں | ترجمہ,جاپانی,ٹیکس,پنشن,انشورنس,سٹی آفس,ویزا,بل,طالب علم,امیگریشن,ڈاک,دستاویز,translate |
 
 Name stays "Tegami: Japan Mail Explained" in every locale (brand + English keyword phrase people search for in Japan).
+
+
+**Japan storefront search uses only the Japanese and English (U.S.) listings.** The other localized listings show up only for people whose App Store is set to that language. So `ja` keywords are where search in Japan is won: keep them on words foreigners and their helpers type (翻訳, 役所, 税金, ベトナム語…).
+
+No App Store locale exists for Burmese (my), Sinhala (si) or Mongolian (mn): the app UI is translated, and the store page shows the English listing. Their store texts, for a later locale or for ads/social posts:
+
+- my: ဂျပန်စာ နားလည်အောင် ရှင်းပြ — ဘာသာပြန်,အခွန်,ပင်စင်,အာမခံ,မြို့ရုံး,ဗီဇာ,ငွေတောင်းခံလွှာ,အလုပ်သင်,ကျောင်းသား,နေထိုင်ခွင့်
+- si: ජපන් ලිපි පහසුවෙන් තේරුම් ගන්න — පරිවර්තනය,බදු,විශ්‍රාම වැටුප,රක්ෂණය,නගර කාර්යාලය,වීසා,බිල්පත,පුහුණු,ශිෂ්‍ය,ජපානය,බලපත්‍ර
+- mn: Японы захидлыг амархан ойлго — орчуулга,татвар,тэтгэвэр,даатгал,виз,төлбөр,оюутан,цагаачлал,хотын захиргаа,шуудан,бичиг,translate
 
 ## Subscriptions
 

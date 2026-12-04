@@ -191,6 +191,7 @@ struct LanguagePickerRow: View {
 struct HomeView: View {
     @Binding var path: [Letter]
     @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
     @Query(filter: #Predicate<Letter> { $0.deletedAt == nil }, sort: \Letter.createdAt, order: .reverse)
     private var letters: [Letter]
     @State private var scan: ScanRequest?
@@ -198,7 +199,39 @@ struct HomeView: View {
     @State private var showSettings = false
     @State private var showPaywall = false
     @State private var showFileImporter = false
+    @State private var query = ""
+    @State private var filter = LetterFilter.all
     private let store = ProStore.shared
+
+    enum LetterFilter: String, CaseIterable, Identifiable {
+        case all, pay, todo, done
+        var id: String { rawValue }
+        var title: LocalizedStringKey {
+            switch self {
+            case .all: "All"
+            case .pay: "To pay"
+            case .todo: "To do"
+            case .done: "Done"
+            }
+        }
+        func keeps(_ letter: Letter, _ exp: Explanation) -> Bool {
+            switch self {
+            case .all: true
+            case .pay: letter.isOpen && exp.urgency == .pay
+            case .todo: letter.isOpen && [.pay, .act, .reply].contains(exp.urgency)
+            case .done: letter.doneAt != nil
+            }
+        }
+    }
+
+    private var isFiltering: Bool { !query.trimmingCharacters(in: .whitespaces).isEmpty || filter != .all }
+
+    private var found: [Letter] {
+        letters.filter { letter in
+            guard let exp = letter.explanation else { return false }
+            return filter.keeps(letter, exp) && Letter.matches(exp, query: query)
+        }
+    }
 
     private var upcoming: [Letter] {
         letters.filter { $0.isOpen && $0.deadline != nil && !$0.isSample }
@@ -214,6 +247,14 @@ struct HomeView: View {
                             isPayment: exp.urgency == .pay, moreCount: future.count - 1)
     }
 
+    /// A letter shared from another app (share extension) waits in the App Group until the app comes to the front.
+    private func takeShared() {
+        guard scan == nil, !Screenshots.isActive, let waiting = SharedInbox.oldest() else { return }
+        let pages = FileImport.pages(from: waiting.files)
+        try? FileManager.default.removeItem(at: waiting.batch)
+        if !pages.isEmpty { scan = ScanRequest(source: .share, pages: pages) }
+    }
+
     var body: some View {
         NavigationStack(path: $path) {
             List {
@@ -224,14 +265,33 @@ struct HomeView: View {
                         freeFooter
                     }
                 }
-                if !upcoming.isEmpty {
+                if letters.count >= 4 {
+                    Picker("Show", selection: $filter) {
+                        ForEach(LetterFilter.allCases) { Text($0.title).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
+                }
+                if isFiltering {
+                    Section {
+                        ForEach(found) { letter in
+                            NavigationLink(value: letter) { LetterRow(letter: letter, showCountdown: letter.isOpen) }
+                        }
+                        if found.isEmpty {
+                            Text("No letters found").foregroundStyle(.secondary)
+                        }
+                    }
+                } else if !upcoming.isEmpty {
                     Section("Coming up") {
                         ForEach(upcoming) { letter in
                             NavigationLink(value: letter) { LetterRow(letter: letter, showCountdown: true) }
                         }
                     }
                 }
-                if !letters.isEmpty {
+                if isFiltering {
+                    EmptyView()
+                } else if !letters.isEmpty {
                     let upcomingIDs = Set(upcoming.map(\.id))
                     Section(upcoming.isEmpty ? LocalizedStringKey("Letters") : LocalizedStringKey("Other letters")) {
                         ForEach(letters.filter { !upcomingIDs.contains($0.id) }) { letter in
@@ -260,6 +320,9 @@ struct HomeView: View {
                 }
             }
             .navigationTitle("Tegami")
+            .searchable(text: $query, prompt: Text("Search letters"))
+            .onSubmit(of: .search) { Analytics.shared.log("result_action", ["action": "search"]) }
+            .onChange(of: filter) { _, f in Analytics.shared.log("result_action", ["action": "filter_\(f.rawValue)"]) }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showSettings = true } label: { Image(systemName: "gearshape") }
@@ -288,6 +351,15 @@ struct HomeView: View {
             }
         }
         .analyticsScreen("home")
+        .onAppear { takeShared() }
+        .onChange(of: scenePhase) { _, phase in if phase == .active { takeShared() } }
+        // "Open in Tegami" from Files or Mail: iOS hands over a copy.
+        .onOpenURL { url in
+            guard url.isFileURL, scan == nil, !Screenshots.isActive else { return }
+            let pages = FileImport.pages(from: [url])
+            try? FileManager.default.removeItem(at: url)
+            if !pages.isEmpty { scan = ScanRequest(source: .share, pages: pages) }
+        }
         .task(id: nextDeadline) {
             guard !Screenshots.isActive else { return }
             if NextDeadline.save(nextDeadline) { WidgetCenter.shared.reloadAllTimelines() }

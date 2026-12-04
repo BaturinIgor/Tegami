@@ -9,6 +9,8 @@ Rules:
 - Be accurate first. Copy amounts, dates, phone numbers and office names exactly from the letter. Never invent a deadline, \
 amount, phone number or address that is not printed; use null instead.
 - Convert Japanese era dates to the Gregorian calendar (令和1年 = 2019, so 令和N年 = 2018 + N). Dates as YYYY-MM-DD.
+- Be brief: the reader looks at a phone, often in a hurry. Summary at most 2 short sentences; at most 4 steps, \
+the most important first, each one short action; no repetition between fields.
 - Write for a smart adult who does not read Japanese and does not know Japanese bureaucracy. Short sentences, no jargon; \
 explain each Japanese institution the first time you name it (for example "Resident tax (住民税): the city and prefecture tax").
 - Steps are concrete actions in order: where to go or what to do, what to fill in, how to pay (convenience store, bank, \

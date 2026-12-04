@@ -30,7 +30,7 @@ struct SettingsView: View {
                 Section("Tegami Pro") {
                     if store.isPro {
                         if let end = store.activeExpiration {
-                            LabeledContent(store.activeIsTrial ? LocalizedStringKey("Free trial until") : LocalizedStringKey("Renews"), value: end.formatted(date: .abbreviated, time: .omitted))
+                            LabeledContent("Renews", value: end.formatted(date: .abbreviated, time: .omitted))
                         }
                         Button("Manage subscription") { showManage = true }
                     } else {

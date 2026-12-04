@@ -54,6 +54,15 @@ struct Explanation: Codable, Hashable {
 
     var totalYen: Int { amounts.reduce(0) { $0 + $1.yen } }
 
+    /// The amount to show big at the top, next to the deadline: the one due on the deadline, else the next one still due,
+    /// else the first.
+    func headlineAmount(now: Date = .now) -> Amount? {
+        if let date = deadline.date, let match = amounts.first(where: { $0.due == date }) { return match }
+        let today = Calendar(identifier: .gregorian).startOfDay(for: now)
+        let upcoming = amounts.compactMap { a in Self.parseDay(a.due).map { (a, $0) } }.filter { $0.1 >= today }.min { $0.1 < $1.1 }
+        return upcoming?.0 ?? amounts.first
+    }
+
     static func parseDay(_ text: String?) -> Date? {
         guard let text, text.count == 10 else { return nil }
         var calendar = Calendar(identifier: .gregorian)
@@ -64,7 +73,8 @@ struct Explanation: Codable, Hashable {
     }
 
     static func formatYen(_ yen: Int) -> String {
-        // "¥" + the locale's digit grouping: currency styles print "JPY" or "JP¥" in many locales.
-        "¥" + yen.formatted(.number.grouping(.automatic))
+        // "¥18,400" as printed on the letter, so it is easy to match with the paper (and with the model's text).
+        // Not a currency style: that prints "JPY" or "JP¥" in many locales.
+        "¥" + yen.formatted(.number.grouping(.automatic).locale(Locale(identifier: "ja_JP")))
     }
 }

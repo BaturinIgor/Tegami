@@ -81,7 +81,7 @@ export const explainLetter = onCall(
       logger.info("explained", {
         pages: input.pages.length, lang: input.languageCode, plan: decision.plan, ms: Date.now() - started, model, escalated,
       });
-      return { explanation, plan: decision.plan, remainingFree: decision.remainingFree };
+      return { explanation, plan: decision.plan, remainingFree: decision.remainingFree, model };
     } catch (err) {
       await ref.set(refund(decision.next, decision.plan));
       if (err instanceof HttpsError) throw err;
