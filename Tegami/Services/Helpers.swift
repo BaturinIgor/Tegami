@@ -155,7 +155,7 @@ enum Support {
     static let privacyURL = URL(string: "https://baturinigor.github.io/Tegami/privacy")!
     static let termsURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
     /// Numeric Apple ID from App Store Connect -> App Information. Fill in before release.
-    static let appStoreID = ""
+    static let appStoreID = "6842664294"
 
     static var appStoreURL: URL {
         appStoreID.isEmpty ? URL(string: "https://baturinigor.github.io/Tegami/")! : URL(string: "https://apps.apple.com/app/id\(appStoreID)")!
@@ -166,13 +166,50 @@ enum Support {
         return "\(info?["CFBundleShortVersionString"] as? String ?? "?") (\(info?["CFBundleVersion"] as? String ?? "?"))"
     }
 
+    /// What the person wants to tell us; picks the mail subject and the form prompt.
+    enum Kind: String, Identifiable {
+        case idea, problem
+        var id: String { rawValue }
+    }
+
+    static var deviceModel: String {
+        if let sim = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] { return sim }
+        var info = utsname()
+        uname(&info)
+        return withUnsafeBytes(of: &info.machine) { raw in String(decoding: raw.prefix { $0 != 0 }, as: UTF8.self) }
+    }
+
+    /// Technical details added under the message. Never letter content.
     @MainActor
-    static func mailURL() -> URL? {
+    static var deviceInfo: String {
+        [
+            "Tegami \(appVersion)",
+            "\(deviceModel), iOS \(UIDevice.current.systemVersion)",
+            "Language: \(ExplainLanguage.current.code)",
+            "Pro: \(ProStore.shared.isPro ? "yes" : "no")",
+        ].joined(separator: "\n")
+    }
+
+    static func subject(_ kind: Kind) -> String {
+        switch kind {
+        case .idea: String(localized: "Tegami: an idea")
+        case .problem: String(localized: "Tegami: something's not working")
+        }
+    }
+
+    @MainActor
+    static func mailURL(_ kind: Kind, message: String) -> URL? {
         var parts = URLComponents()
         parts.scheme = "mailto"
         parts.path = email
-        let body = "\n\n\n---\nTegami \(appVersion)\niOS \(UIDevice.current.systemVersion)\nLanguage: \(ExplainLanguage.current.code)\nPro: \(ProStore.shared.isPro ? "yes" : "no")"
-        parts.queryItems = [URLQueryItem(name: "subject", value: String(localized: "Tegami feedback")), URLQueryItem(name: "body", value: body)]
+        parts.queryItems = [
+            URLQueryItem(name: "subject", value: subject(kind)),
+            URLQueryItem(name: "body", value: message + "\n\n\n---\n" + deviceInfo),
+        ]
         return parts.url
+    }
+
+    static var writeReviewURL: URL? {
+        appStoreID.isEmpty ? nil : URL(string: "https://apps.apple.com/app/id\(appStoreID)?action=write-review")
     }
 }
