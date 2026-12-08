@@ -123,6 +123,12 @@
             "state" : "translated",
             "value" : "Tegami آپ کے خط کی آخری تاریخ آپ کے کیلنڈر میں شامل کرتا ہے۔"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami adds the deadline from your letter to your calendar."
+          }
         }
       }
     },
@@ -248,130 +254,11 @@
             "state" : "translated",
             "value" : "Tegami خط اسکین کرنے کے لیے کیمرا استعمال کرتا ہے تاکہ آپ کو اس کی وضاحت کر سکے۔"
           }
-        }
-      }
-    },
-    "NSPhotoLibraryUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige la foto de una carta para que Tegami la explique."
-          }
         },
-        "fil" : {
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pumili ng larawan ng sulat para ipaliwanag ng Tegami."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih foto surat untuk dijelaskan oleh Tegami."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tegami가 설명할 우편물 사진을 선택하세요."
-          }
-        },
-        "ne" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tegami ले व्याख्या गर्ने चिठीको फोटो छान्नुहोस्।"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolha a foto de uma carta para o Tegami explicar."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เลือกรูปภาพจดหมายให้ Tegami อธิบาย"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chọn ảnh chụp thư để Tegami giải thích."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择一张信件照片，让 Tegami 为你解读。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選擇一張信件照片，讓 Tegami 為你解說。"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tegami দিয়ে বোঝার জন্য চিঠির ছবি বেছে নিন।"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisissez la photo d’une lettre que Tegami doit expliquer."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "पत्र की फ़ोटो चुनें, Tegami उसे समझाएगा।"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tegamiに説明してもらう手紙の写真を選んでください。"
-          }
-        },
-        "mn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tegami-д тайлбарлуулах захидлын зургийг сонгоно уу."
-          }
-        },
-        "my" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tegami ရှင်းပြနိုင်ရန် စာ၏ ဓာတ်ပုံများကို ရွေးပါ။"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите фото письма, и Tegami его объяснит."
-          }
-        },
-        "si" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tegami මගින් පැහැදිලි කිරීමට ලිපියේ ඡායාරූප තෝරන්න."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Виберіть фото листа, і Tegami його пояснить."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "خط کی تصویر چنیں تاکہ Tegami اسے سمجھا سکے۔"
+            "value" : "Tegami uses the camera to scan a letter so it can explain it to you."
           }
         }
       }

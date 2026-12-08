@@ -55,7 +55,6 @@ targets:
         CFBundleLocalizations: [en, vi, zh-Hans, zh-Hant, ko, pt-BR, es, id, th, ne, fil, my, si, bn, hi, ur, mn, ru, uk, fr, ja]
         ITSAppUsesNonExemptEncryption: false
         NSCameraUsageDescription: Tegami uses the camera to scan a letter so it can explain it to you.
-        NSPhotoLibraryUsageDescription: Choose a photo of a letter for Tegami to explain.
         NSCalendarsWriteOnlyAccessUsageDescription: Tegami adds the deadline from your letter to your calendar.
         UILaunchScreen:
           UIColorName: LaunchBackground

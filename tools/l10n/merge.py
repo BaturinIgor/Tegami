@@ -13,7 +13,6 @@ CAT = os.path.join(ROOT, 'Tegami/Resources/Localizable.xcstrings')
 INFO = os.path.join(ROOT, 'Tegami/Resources/InfoPlist.xcstrings')
 PLIST = {
     'Tegami uses the camera to scan a letter so it can explain it to you.': 'NSCameraUsageDescription',
-    'Choose a photo of a letter for Tegami to explain.': 'NSPhotoLibraryUsageDescription',
     'Tegami adds the deadline from your letter to your calendar.': 'NSCalendarsWriteOnlyAccessUsageDescription',
 }
 
@@ -33,6 +32,9 @@ def load(path):
 
 src = sys.argv[1]
 cat, info = load(CAT), load(INFO)
+# InfoPlist keys are names, not English text: without an "en" value Xcode ships the key name itself.
+for text, key in PLIST.items():
+    info['strings'].setdefault(key, {}).setdefault('localizations', {})['en'] = unit(text)
 for name in sorted(os.listdir(src)):
     if not (name.startswith('tr_') and name.endswith('.json')):
         continue

@@ -14,6 +14,18 @@ final class LocalizationTests: XCTestCase {
         }
     }
 
+    /// A missing value ships the key name as the permission prompt, and App Review rejects the build.
+    func testPurposeStringsAreText() throws {
+        for lang in Bundle.main.localizations where lang != "Base" {
+            let path = try XCTUnwrap(Bundle.main.path(forResource: lang, ofType: "lproj"), lang)
+            let bundle = try XCTUnwrap(Bundle(path: path), lang)
+            for key in ["NSCameraUsageDescription", "NSCalendarsWriteOnlyAccessUsageDescription"] {
+                let text = bundle.localizedString(forKey: key, value: nil, table: "InfoPlist")
+                XCTAssertNotEqual(text, key, "\(lang) \(key)")
+            }
+        }
+    }
+
     func testAppIsLocalized() {
         for lang in ["vi", "zh-Hans", "zh-Hant", "ko", "pt-BR", "id", "th", "ne", "fil", "es",
                      "my", "si", "bn", "hi", "ur", "mn", "ru", "uk", "fr", "ja"] {
