@@ -1,0 +1,154 @@
+{
+  "group": {
+    "referenceName": "Tegami Pro",
+    "displayName": "Tegami Pro"
+  },
+  "subscriptions": [
+    {
+      "productId": "com.tegami.pro.yearly",
+      "referenceName": "Tegami Pro Yearly",
+      "period": "ONE_YEAR",
+      "groupLevel": 1,
+      "usd": "29.99",
+      "localizations": {
+        "en-US": {
+          "name": "Tegami Pro Yearly",
+          "description": "Explain every letter, all year"
+        },
+        "vi": {
+          "name": "Tegami Pro theo năm",
+          "description": "Giải thích mọi lá thư cả năm"
+        },
+        "zh-Hans": {
+          "name": "Tegami Pro 年度",
+          "description": "全年解释每一封信"
+        },
+        "zh-Hant": {
+          "name": "Tegami Pro 年方案",
+          "description": "全年解釋每一封信"
+        },
+        "ko": {
+          "name": "Tegami Pro 연간",
+          "description": "1년 내내 모든 편지를 설명"
+        },
+        "pt-BR": {
+          "name": "Tegami Pro Anual",
+          "description": "Explica todas as cartas o ano todo"
+        },
+        "id": {
+          "name": "Tegami Pro Tahunan",
+          "description": "Jelaskan setiap surat sepanjang tahun"
+        },
+        "th": {
+          "name": "Tegami Pro รายปี",
+          "description": "อธิบายจดหมายทุกฉบับตลอดปี"
+        },
+        "ja": {
+          "name": "Tegami Pro 年額",
+          "description": "1年間、すべての手紙を説明"
+        },
+        "ru": {
+          "name": "Tegami Pro на год",
+          "description": "Объяснение каждого письма весь год"
+        },
+        "uk": {
+          "name": "Tegami Pro на рік",
+          "description": "Пояснення кожного листа весь рік"
+        },
+        "fr-FR": {
+          "name": "Tegami Pro Annuel",
+          "description": "Chaque lettre expliquée, toute l'année"
+        },
+        "es-MX": {
+          "name": "Tegami Pro Anual",
+          "description": "Explica cada carta todo el año"
+        },
+        "hi": {
+          "name": "Tegami Pro वार्षिक",
+          "description": "पूरे साल हर पत्र समझाए"
+        },
+        "bn-BD": {
+          "name": "Tegami Pro বার্ষিক",
+          "description": "সারা বছর প্রতিটি চিঠি বুঝিয়ে দেয়"
+        },
+        "ur-PK": {
+          "name": "Tegami Pro سالانہ",
+          "description": "سارا سال ہر خط سمجھائے"
+        }
+      }
+    },
+    {
+      "productId": "com.tegami.pro.monthly",
+      "referenceName": "Tegami Pro Monthly",
+      "period": "ONE_MONTH",
+      "groupLevel": 2,
+      "usd": "4.99",
+      "localizations": {
+        "en-US": {
+          "name": "Tegami Pro Monthly",
+          "description": "Explain every letter you get"
+        },
+        "vi": {
+          "name": "Tegami Pro theo tháng",
+          "description": "Giải thích mọi lá thư bạn nhận"
+        },
+        "zh-Hans": {
+          "name": "Tegami Pro 月度",
+          "description": "解释你收到的每一封信"
+        },
+        "zh-Hant": {
+          "name": "Tegami Pro 月方案",
+          "description": "解釋你收到的每一封信"
+        },
+        "ko": {
+          "name": "Tegami Pro 월간",
+          "description": "받는 모든 편지를 설명"
+        },
+        "pt-BR": {
+          "name": "Tegami Pro Mensal",
+          "description": "Explica todas as cartas que você recebe"
+        },
+        "id": {
+          "name": "Tegami Pro Bulanan",
+          "description": "Jelaskan setiap surat yang Anda terima"
+        },
+        "th": {
+          "name": "Tegami Pro รายเดือน",
+          "description": "อธิบายจดหมายทุกฉบับที่คุณได้รับ"
+        },
+        "ja": {
+          "name": "Tegami Pro 月額",
+          "description": "届いた手紙をすべて説明"
+        },
+        "ru": {
+          "name": "Tegami Pro на месяц",
+          "description": "Объяснение каждого письма"
+        },
+        "uk": {
+          "name": "Tegami Pro на місяць",
+          "description": "Пояснення кожного листа"
+        },
+        "fr-FR": {
+          "name": "Tegami Pro Mensuel",
+          "description": "Chaque lettre expliquée"
+        },
+        "es-MX": {
+          "name": "Tegami Pro Mensual",
+          "description": "Explica cada carta que recibes"
+        },
+        "hi": {
+          "name": "Tegami Pro मासिक",
+          "description": "हर आने वाला पत्र समझाए"
+        },
+        "bn-BD": {
+          "name": "Tegami Pro মাসিক",
+          "description": "প্রতিটি চিঠি বুঝিয়ে দেয়"
+        },
+        "ur-PK": {
+          "name": "Tegami Pro ماہانہ",
+          "description": "ہر آنے والا خط سمجھائے"
+        }
+      }
+    }
+  ]
+}

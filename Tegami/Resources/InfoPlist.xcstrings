@@ -1,0 +1,268 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCalendarsWriteOnlyAccessUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami agrega a tu calendario la fecha límite de tu carta."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idinadagdag ng Tegami sa iyong calendar ang deadline mula sa iyong sulat."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami menambahkan tenggat dari surat Anda ke kalender."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami는 우편물의 기한을 캘린더에 추가합니다."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami ले तपाईंको चिठीको अन्तिम मिति क्यालेन्डरमा थप्छ।"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Tegami adiciona o prazo da sua carta ao seu calendário."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami เพิ่มกำหนดเวลาจากจดหมายของคุณลงในปฏิทิน"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami thêm hạn chót trong thư vào lịch của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami 会将信中的截止日期添加到你的日历。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami 會將信中的截止日期加入你的行事曆。"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami আপনার চিঠির শেষ তারিখ ক্যালেন্ডারে যোগ করে।"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami ajoute à votre calendrier l’échéance indiquée dans votre lettre."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami आपके पत्रों की आख़िरी तारीखें आपके कैलेंडर में जोड़ता है।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegamiは手紙の期限をカレンダーに追加します。"
+          }
+        },
+        "mn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami таны захидлын эцсийн хугацааг хуанлид тань нэмнэ."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami သည် စာပါ နောက်ဆုံးရက်များကို သင့်ပြက္ခဒိန်တွင် ထည့်ပေးပါသည်။"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami добавит срок из письма в ваш календарь."
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami ලිපිවල ඇති අවසන් දින ඔබගේ දින දර්ශනයට එක් කරයි."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami додасть термін із листа до вашого календаря."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami آپ کے خط کی آخری تاریخ آپ کے کیلنڈر میں شامل کرتا ہے۔"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami adds the deadline from your letter to your calendar."
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami usa la cámara para escanear una carta y explicártela."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ginagamit ng Tegami ang camera para i-scan ang sulat at maipaliwanag ito sa iyo."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami menggunakan kamera untuk memindai surat agar dapat menjelaskannya kepada Anda."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami는 우편물을 스캔하여 설명하기 위해 카메라를 사용합니다."
+          }
+        },
+        "ne" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami ले चिठी स्क्यान गरेर तपाईंलाई व्याख्या गर्न क्यामेरा प्रयोग गर्छ।"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Tegami usa a câmera para escanear uma carta e explicá-la para você."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami ใช้กล้องเพื่อสแกนจดหมายและอธิบายให้คุณ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami dùng camera để quét thư và giải thích cho bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami 使用相机扫描信件，以便为你解读。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami 使用相機掃描信件，以便為你解說。"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "চিঠি স্ক্যান করে আপনাকে বুঝিয়ে দিতে Tegami ক্যামেরা ব্যবহার করে।"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami utilise la caméra pour scanner une lettre et vous l’expliquer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami पत्र स्कैन करके आपको समझाने के लिए कैमरा इस्तेमाल करता है।"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegamiは手紙をスキャンして説明するためにカメラを使います。"
+          }
+        },
+        "mn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami захидлыг скан хийж танд тайлбарлахын тулд камер ашиглана."
+          }
+        },
+        "my" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami သည် စာများကို စကင်ဖတ်ပြီး ရှင်းပြရန် ကင်မရာကို သုံးပါသည်။"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami использует камеру, чтобы отсканировать письмо и объяснить его вам."
+          }
+        },
+        "si" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ලිපි ස්කෑන් කර ඔබට පැහැදිලි කිරීමට Tegami කැමරාව භාවිත කරයි."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami використовує камеру, щоб відсканувати лист і пояснити його вам."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami خط اسکین کرنے کے لیے کیمرا استعمال کرتا ہے تاکہ آپ کو اس کی وضاحت کر سکے۔"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tegami uses the camera to scan a letter so it can explain it to you."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

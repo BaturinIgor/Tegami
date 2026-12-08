@@ -1,0 +1,104 @@
+{
+  "amounts": [
+    {
+      "due": "2026-06-30",
+      "label": "1-bo‘lak",
+      "yen": 18400
+    },
+    {
+      "due": "2026-08-31",
+      "label": "2-bo‘lak",
+      "yen": 18300
+    },
+    {
+      "due": "2026-10-31",
+      "label": "3-bo‘lak",
+      "yen": 18300
+    },
+    {
+      "due": "2027-01-31",
+      "label": "4-bo‘lak",
+      "yen": 18300
+    }
+  ],
+  "bring_items": [
+    "To‘lov varaqasi (納付書)",
+    "Naqd pul yoki to‘lov ilovasi"
+  ],
+  "category": "resident_tax",
+  "confidence": "high",
+  "contact": {
+    "address_ja": "東京都新宿区歌舞伎町1-4-1",
+    "hours": "Ish kunlari 8:30–17:00",
+    "office": "Shinjuku shahar hokimiyati, Soliq bo‘limi",
+    "office_ja": "新宿区役所 税務課",
+    "phone": "03-5273-4139"
+  },
+  "counter_phrase": {
+    "ja": "この住民税の納税通知書について、分割で払えるか相談したいです。",
+    "meaning": "Bu rezident solig‘ini bo‘lib-bo‘lib to‘lasam bo‘ladimi, maslahatlashmoqchiman.",
+    "reading": "この じゅうみんぜいの のうぜいつうちしょに ついて、ぶんかつで はらえるか そうだん したいです。 (Kono juuminzei no nouzei tsuuchisho ni tsuite, bunkatsu de haraeru ka soudan shitai desu.)"
+  },
+  "deadline": {
+    "date": "2026-06-30",
+    "what": "1-bo‘lakni to‘lash"
+  },
+  "doc_type": "2026-yil uchun rezident solig‘i to‘lovnomasi, 1-bo‘lak",
+  "full_translation": "2026-yil uchun maxsus tuman rezident solig‘i va metropoliya rezident solig‘ini to‘lash haqida bildirishnoma\n\n2025-yildagi daromadingiz asosida 2026-yil uchun rezident solig‘ingiz quyidagicha belgilandi. Iltimos, ilova qilingan to‘lov varaqalari bilan har bir bo‘lakni o‘z muddatigacha to‘lang.\n\nYillik summa: 73 300 iyena\n1-bo‘lak: 18 400 iyena, muddati 2026-yil 30-iyun\n2-bo‘lak: 18 300 iyena, muddati 2026-yil 31-avgust\n3-bo‘lak: 18 300 iyena, muddati 2026-yil 31-oktabr\n4-bo‘lak: 18 300 iyena, muddati 2027-yil 31-yanvar\n\nMuddatgacha to‘lamasangiz, kechikish jarimasi olinadi. To‘lash qiyin bo‘lsa, Soliq bo‘limiga murojaat qiling.",
+  "if_ignored": "Muddat o‘tgach, kechikish jarimasi (延滞金) bilan eslatma keladi. To‘lanmagan rezident solig‘i vizani uzaytirishda muammo tug‘dirishi mumkin.",
+  "is_official": true,
+  "key_terms": [
+    {
+      "ja": "住民税",
+      "meaning": "Rezident solig‘i, shahar va prefekturangizga to‘lanadi",
+      "reading": "じゅうみんぜい (juuminzei)"
+    },
+    {
+      "ja": "納税通知書",
+      "meaning": "Soliq to‘lash haqida bildirishnoma",
+      "reading": "のうぜいつうちしょ (nouzei tsuuchisho)"
+    },
+    {
+      "ja": "納期限",
+      "meaning": "To‘lov muddati",
+      "reading": "のうきげん (noukigen)"
+    },
+    {
+      "ja": "第1期",
+      "meaning": "1-bo‘lak",
+      "reading": "だいいっき (dai ikki)"
+    },
+    {
+      "ja": "延滞金",
+      "meaning": "Kechikib to‘lash jarimasi",
+      "reading": "えんたいきん (entaikin)"
+    }
+  ],
+  "readable": true,
+  "sender": {
+    "name": "Shinjuku shahar hokimiyati, Soliq bo‘limi",
+    "name_ja": "新宿区役所 税務課"
+  },
+  "steps": [
+    {
+      "detail": "Xatning pastidagi 第1期 deb yozilgan varaqani yirtib oling. Har bir bo‘lakning o‘z varaqasi bor.",
+      "title": "1-bo‘lak uchun to‘lov varaqasini toping"
+    },
+    {
+      "detail": "Varaqani istalgan do‘konga (7-Eleven, Lawson, FamilyMart) yoki bankka olib boring va naqd to‘lang. Shtrix-kodni PayPay yoki LINE Pay bilan skanerlab ham to‘lashingiz mumkin.",
+      "title": "30-iyundan oldin to‘lang"
+    },
+    {
+      "detail": "Muhr bosilgan kvitansiyani saqlab qo‘ying. U vizani uzaytirishda kerak bo‘lishi mumkin.",
+      "title": "Kvitansiyani saqlang"
+    },
+    {
+      "detail": "Qolgan har bir varaqani o‘z muddatigacha to‘lang yoki butun yillik varaqa bilan hammasini birdaniga to‘lang.",
+      "title": "Keyingi bo‘laklar uchun takrorlang"
+    }
+  ],
+  "summary": "Bu sizning shu yilgi rezident solig‘i to‘lovnomangiz. 1-bo‘lak – 18 400 iyenani 30-iyungacha do‘konda (konbini), bankda yoki to‘lov ilovasi orqali to‘lang. To‘lash qiyin bo‘lsa, soliq idorasidan kichikroq bo‘laklarga bo‘lib to‘lash mumkinligini so‘rashingiz mumkin.",
+  "title_ja": "令和8年度 特別区民税・都民税 納税通知書",
+  "uncertain": [],
+  "urgency": "pay"
+}

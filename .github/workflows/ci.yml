@@ -20,6 +20,8 @@ jobs:
           X=$(ls -d /Applications/Xcode_*.app | grep -E '/Xcode_(2[6-9]|[3-9][0-9])[0-9.]*\.app$' | sort -V | tail -1)
           [ -n "$X" ] || { echo "::error::No Xcode 26 or later on this runner"; exit 1; }
           sudo xcode-select -s "$X"
+          ls -d /Applications/Xcode_*.app
+          xcodebuild -version
       - name: Generate project
         run: |
           brew install xcodegen
@@ -29,13 +31,15 @@ jobs:
           set -o pipefail
           DEVICE=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+ Pro' | sort -V | tail -1)
           xcodebuild test -project Tegami.xcodeproj -scheme Tegami \
-            -destination "platform=iOS Simulator,name=$DEVICE" CODE_SIGNING_ALLOWED=NO | tail -40
+            -destination "platform=iOS Simulator,name=$DEVICE" CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/test.log" 2>&1 \
+            || { grep -E "error:|failed" "$RUNNER_TEMP/test.log" | head -60; exit 1; }
+          tail -20 "$RUNNER_TEMP/test.log"
 
   backend:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: backend/functions
+        working-directory: backend/worker
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

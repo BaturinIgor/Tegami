@@ -10,7 +10,9 @@ struct ResultView: View {
     @Environment(\.openURL) private var openURL
     @State private var showCounter = false
     @State private var showCalendar = false
-    @State private var showTranslation = false
+    @State private var expanded: Set<String> = []
+    @State private var askReason = false
+    @State private var titleInBar = false
     @State private var reminderDenied = false
 
     var body: some View {
@@ -23,7 +25,7 @@ struct ResultView: View {
 
     private func content(_ exp: Explanation) -> some View {
         let style = Theme.style(exp.urgency)
-        return ScrollView {
+        return ScrollViewReader { proxy in ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 if letter.isSample {
                     Label("This is an example. Scan your own letter from the home screen.", systemImage: "sparkles")
@@ -45,19 +47,9 @@ struct ResultView: View {
                         .background(Color.orange.opacity(0.15), in: RoundedRectangle(cornerRadius: 12))
                 }
 
-                VStack(alignment: .leading, spacing: 6) {
-                    Label { Text(style.label) } icon: { Image(systemName: style.icon) }
-                        .font(.subheadline.bold()).foregroundStyle(style.color)
-                    Text(verbatim: exp.docType).font(.title2.bold())
-                    Text(verbatim: exp.sender.name).font(.subheadline).foregroundStyle(.secondary)
-                    Text(verbatim: exp.titleJa).font(.footnote).foregroundStyle(.tertiary).textSelection(.enabled)
-                }
+                answerCard(exp, style: style)
 
-                Card { Text(verbatim: exp.summary).font(.body) }
-
-                if let deadline = exp.deadlineDate { deadlineCard(exp, deadline: deadline) }
-                if !exp.amounts.isEmpty { amountsCard(exp) }
-                if !exp.steps.isEmpty { stepsCard(exp) }
+                if !exp.steps.isEmpty { stepsCard(exp).id("steps") }
                 if !exp.bringItems.isEmpty {
                     Card(title: "What to bring") {
                         ForEach(exp.bringItems, id: \.self) { item in
@@ -66,36 +58,62 @@ struct ResultView: View {
                     }
                 }
 
-                Button {
-                    Analytics.shared.log("result_action", ["action": "counter"])
-                    showCounter = true
-                } label: {
-                    Label("Show at the counter", systemImage: "person.wave.2").frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent).controlSize(.large)
-
-                contactCard(exp)
-
-                if let ignored = exp.ifIgnored {
-                    Card(title: "If you do nothing") { Text(verbatim: ignored) }
-                }
-                if !exp.keyTerms.isEmpty {
-                    Card(title: "Words in this letter") {
-                        ForEach(exp.keyTerms, id: \.self) { term in
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(verbatim: term.ja).font(.headline)
-                                Text(verbatim: term.reading).font(.caption).foregroundStyle(.secondary)
-                                Text(verbatim: term.meaning).font(.subheadline)
-                            }
-                            .padding(.vertical, 2)
+                HStack(spacing: 10) {
+                    Button {
+                        Analytics.shared.log("result_action", ["action": "counter"])
+                        showCounter = true
+                    } label: {
+                        Label("Show at the counter", systemImage: "person.wave.2").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    // No one-tap call for a possible scam: the number on the letter may be the scammer's.
+                    if exp.urgency != .suspicious, let phone = exp.contact.phone, let url = URL(string: "tel:\(phone.filter { $0.isNumber })") {
+                        Button {
+                            Analytics.shared.log("result_action", ["action": "call"])
+                            openURL(url)
+                        } label: {
+                            Label("Call", systemImage: "phone").frame(maxWidth: .infinity)
                         }
+                        .buttonStyle(.bordered)
+                        .accessibilityHint(Text(verbatim: phone))
                     }
                 }
-                DisclosureGroup("Full translation", isExpanded: $showTranslation) {
-                    Text(verbatim: exp.fullTranslation).font(.callout).textSelection(.enabled).padding(.top, 8)
+                .controlSize(.large)
+
+                // Everything else is one tap away, so the answer above stays short.
+                VStack(spacing: 0) {
+                    if exp.amounts.count > 1 {
+                        more("All payments (\(exp.amounts.count))", id: "payments") { amountsList(exp) }
+                    }
+                    if let fields = exp.formFields, !fields.isEmpty {
+                        more("How to fill in the form", id: "form") { formList(fields) }
+                    }
+                    if let ignored = exp.ifIgnored {
+                        more("If you do nothing", id: "ignored") { Text(verbatim: ignored) }
+                    }
+                    if hasContact(exp) {
+                        more("Contact", id: "contact") { contactList(exp) }
+                    }
+                    if !exp.keyTerms.isEmpty {
+                        more("Words in this letter", id: "words") {
+                            ForEach(exp.keyTerms, id: \.self) { term in
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(verbatim: term.ja).font(.headline)
+                                    Text(verbatim: term.reading).font(.caption).foregroundStyle(.secondary)
+                                    Text(verbatim: term.meaning).font(.subheadline)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.vertical, 2)
+                            }
+                        }
+                    }
+                    more("Full translation", id: "translation") {
+                        Text(verbatim: exp.fullTranslation).font(.callout).textSelection(.enabled)
+                    }
                 }
-                .onChange(of: showTranslation) { _, open in if open { Analytics.shared.log("result_action", ["action": "translation"]) } }
-                .padding().background(.background.secondary, in: RoundedRectangle(cornerRadius: 14))
+                .background(.background.secondary, in: RoundedRectangle(cornerRadius: 14))
+
+                if !letter.isSample { AskCard(letter: letter, explanation: exp).id("ask") }
 
                 if !exp.uncertain.isEmpty || exp.confidence != .high {
                     Card(title: "Please double-check") {
@@ -103,14 +121,28 @@ struct ResultView: View {
                         if exp.confidence == .low { Text("Parts of this letter were hard to read. Check the important details with the office.") }
                     }
                 }
+
+                if !letter.isSample { feedbackRow }
+
                 Text("Tegami explains letters to help you understand them. It is not legal or tax advice. For anything important, confirm with the office that sent the letter.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             .padding()
         }
+        .onAppear {
+            // App Store screenshots (-Screenshots steps|counter).
+            if Screenshots.scene == "steps" { proxy.scrollTo("steps", anchor: .top) }
+            if Screenshots.scene == "ask" { proxy.scrollTo("ask", anchor: .top) }
+            if Screenshots.scene == "counter" { showCounter = true }
+        }
+        }
         .background(Color(.systemGroupedBackground))
-        .navigationTitle(exp.docType)
+        // The title is already big in the answer card: the bar shows it only once that card scrolls away.
+        .navigationTitle(titleInBar ? exp.docType : "")
         .navigationBarTitleDisplayMode(.inline)
+        .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 140 } action: { _, past in
+            titleInBar = past
+        }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 ShareLink(item: Self.shareText(exp)) { Image(systemName: "square.and.arrow.up") }
@@ -122,6 +154,7 @@ struct ResultView: View {
                     if letter.doneAt != nil { Reminders.cancel(letterID: letter.id) }
                     try? context.save()
                     Analytics.shared.log("result_action", ["action": letter.doneAt == nil ? "undone" : "done"])
+                    if letter.doneAt != nil { ReviewPrompt.goodMoment() }
                 } label: {
                     Image(systemName: letter.doneAt == nil ? "checkmark.circle" : "checkmark.circle.fill")
                 }
@@ -143,17 +176,35 @@ struct ResultView: View {
         .environment(\.locale, ExplainLanguage.locale(for: letter.languageCode))
     }
 
-    private func deadlineCard(_ exp: Explanation, deadline: Date) -> some View {
-        Card(title: "Deadline") {
-            HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading) {
-                    Text(deadline, format: .dateTime.weekday(.wide).day().month(.wide).year()).font(.title3.bold())
-                    if let what = exp.deadline.what { Text(verbatim: what).foregroundStyle(.secondary) }
+    /// The answer in one card, visible without scrolling: what to do, how much, by when, in two sentences.
+    private func answerCard(_ exp: Explanation, style: (label: LocalizedStringKey, icon: String, color: Color)) -> some View {
+        let deadline = exp.deadlineDate
+        let amount = exp.headlineAmount()
+        return VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Label { Text(style.label) } icon: { Image(systemName: style.icon) }
+                        .font(.subheadline.bold()).foregroundStyle(style.color)
+                    Spacer()
+                    if let deadline, letter.doneAt == nil { CountdownBadge(deadline: deadline) }
                 }
-                Spacer()
-                CountdownBadge(deadline: deadline)
+                Text(verbatim: exp.docType).font(.title2.bold())
+                Text(verbatim: exp.sender.name).font(.subheadline).foregroundStyle(.secondary)
+                Text(verbatim: exp.titleJa).font(.footnote).foregroundStyle(.tertiary).textSelection(.enabled)
             }
-            if letter.doneAt == nil && deadline > .now && !letter.isSample {
+            .accessibilityElement(children: .combine)
+
+            if amount != nil || deadline != nil {
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: 12) { moneyAndDate(exp, amount: amount, deadline: deadline) }
+                    VStack(alignment: .leading, spacing: 4) { moneyAndDate(exp, amount: amount, deadline: deadline) }
+                }
+                .accessibilityElement(children: .combine)
+            }
+
+            Text(verbatim: exp.summary).font(.body)
+
+            if let deadline, letter.doneAt == nil && deadline > .now && !letter.isSample {
                 HStack {
                     Button {
                         Task {
@@ -165,9 +216,9 @@ struct ResultView: View {
                             if ok { ReviewPrompt.goodMoment() }
                         }
                     } label: {
-                        Label(letter.reminderSet ? LocalizedStringKey("Reminder set") : LocalizedStringKey("Remind me"), systemImage: letter.reminderSet ? "bell.fill" : "bell")
+                        Label(letter.reminderSet ? LocalizedStringKey("Reminder set") : LocalizedStringKey("Remind me"),
+                              systemImage: letter.reminderSet ? "bell.fill" : "bell")
                     }
-                    .buttonStyle(.bordered)
                     .disabled(letter.reminderSet)
                     Button {
                         Analytics.shared.log("result_action", ["action": "calendar"])
@@ -175,25 +226,57 @@ struct ResultView: View {
                     } label: {
                         Label("Calendar", systemImage: "calendar.badge.plus")
                     }
-                    .buttonStyle(.bordered)
                 }
+                .buttonStyle(.bordered)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(.background.secondary, in: RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(style.color.opacity(0.5), lineWidth: 1.5))
+        .accessibilitySortPriority(1)
+    }
+
+    @ViewBuilder private func moneyAndDate(_ exp: Explanation, amount: Explanation.Amount?, deadline: Date?) -> some View {
+        if let amount {
+            Text(verbatim: Explanation.formatYen(amount.yen)).font(.title.bold().monospacedDigit())
+        }
+        if let deadline {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(deadline, format: .dateTime.weekday(.abbreviated).day().month(.wide).year()).font(.title3.bold())
+                if let what = exp.deadline.what { Text(verbatim: what).font(.caption).foregroundStyle(.secondary) }
             }
         }
     }
 
-    private func amountsCard(_ exp: Explanation) -> some View {
-        Card(title: "Amount") {
-            ForEach(exp.amounts, id: \.self) { amount in
-                HStack {
-                    VStack(alignment: .leading) {
-                        Text(verbatim: amount.label)
-                        if let due = Explanation.parseDay(amount.due) {
-                            Text(due, format: .dateTime.day().month().year()).font(.caption).foregroundStyle(.secondary)
-                        }
+    /// A collapsed section. Opening one is logged as the existing "result_action" event: no new analytics names.
+    private func more<Content: View>(_ title: LocalizedStringKey, id: String, @ViewBuilder content: @escaping () -> Content) -> some View {
+        DisclosureGroup(isExpanded: Binding(
+            get: { expanded.contains(id) },
+            set: { open in
+                if open { expanded.insert(id); Analytics.shared.log("result_action", ["action": "open_\(id)"]) } else { expanded.remove(id) }
+            }
+        )) {
+            VStack(alignment: .leading, spacing: 8) { content() }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 8)
+        } label: {
+            Text(title).font(.headline).foregroundStyle(.primary)
+        }
+        .padding(.horizontal).padding(.vertical, 12)
+    }
+
+    private func amountsList(_ exp: Explanation) -> some View {
+        ForEach(exp.amounts, id: \.self) { amount in
+            HStack {
+                VStack(alignment: .leading) {
+                    Text(verbatim: amount.label)
+                    if let due = Explanation.parseDay(amount.due) {
+                        Text(due, format: .dateTime.day().month().year()).font(.caption).foregroundStyle(.secondary)
                     }
-                    Spacer()
-                    Text(Decimal(amount.yen), format: .currency(code: "JPY").precision(.fractionLength(0))).font(.headline.monospacedDigit())
                 }
+                Spacer()
+                Text(verbatim: Explanation.formatYen(amount.yen)).font(.headline.monospacedDigit())
             }
         }
     }
@@ -219,31 +302,89 @@ struct ResultView: View {
                 }
                 .buttonStyle(.plain)
                 .padding(.vertical, 2)
+                .accessibilityAddTraits(done ? .isSelected : [])
             }
         }
     }
 
-    @ViewBuilder private func contactCard(_ exp: Explanation) -> some View {
-        let c = exp.contact
-        if c.office != nil || c.phone != nil || c.addressJa != nil {
-            Card(title: "Contact") {
-                if let office = c.office { Text(verbatim: office).font(.headline) }
-                if let officeJa = c.officeJa { Text(verbatim: officeJa).font(.subheadline).foregroundStyle(.secondary).textSelection(.enabled) }
-                if let hours = c.hours { Label { Text(verbatim: hours) } icon: { Image(systemName: "clock") } }
-                if let phone = c.phone, let url = URL(string: "tel:\(phone.filter { $0.isNumber })") {
-                    Button {
-                        Analytics.shared.log("result_action", ["action": "call"])
-                        openURL(url)
-                    } label: { Label { Text(verbatim: phone) } icon: { Image(systemName: "phone") } }
+    /// How to fill in the form that came with the letter, box by box.
+    private func formList(_ fields: [Explanation.FormField]) -> some View {
+        ForEach(Array(fields.enumerated()), id: \.offset) { _, field in
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(verbatim: field.boxJa).font(.headline)
+                    Text(verbatim: field.meaning).font(.subheadline).foregroundStyle(.secondary)
                 }
-                if let address = c.addressJa,
-                   let url = URL(string: "maps://?q=\(address.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")") {
-                    Button {
-                        Analytics.shared.log("result_action", ["action": "map"])
-                        openURL(url)
-                    } label: { Label { Text(verbatim: address) } icon: { Image(systemName: "map") } }
+                Text(verbatim: field.whatToWrite).font(.callout)
+                if let example = field.example {
+                    Text(verbatim: example)
+                        .font(.callout.monospaced()).textSelection(.enabled)
+                        .padding(.horizontal, 8).padding(.vertical, 4)
+                        .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 6))
                 }
             }
+            .padding(.vertical, 2)
+        }
+    }
+
+    private func hasContact(_ exp: Explanation) -> Bool {
+        exp.contact.office != nil || exp.contact.phone != nil || exp.contact.addressJa != nil
+    }
+
+    @ViewBuilder private func contactList(_ exp: Explanation) -> some View {
+        let c = exp.contact
+        if let office = c.office { Text(verbatim: office).font(.headline) }
+        if let officeJa = c.officeJa { Text(verbatim: officeJa).font(.subheadline).foregroundStyle(.secondary).textSelection(.enabled) }
+        if let hours = c.hours { Label { Text(verbatim: hours) } icon: { Image(systemName: "clock") } }
+        if let phone = c.phone { Label { Text(verbatim: phone).textSelection(.enabled) } icon: { Image(systemName: "phone") } }
+        if let address = c.addressJa,
+           let url = URL(string: "maps://?q=\(address.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")") {
+            Button {
+                Analytics.shared.log("result_action", ["action": "map"])
+                openURL(url)
+            } label: { Label { Text(verbatim: address) } icon: { Image(systemName: "map") } }
+        }
+    }
+
+    /// "Was this clear?" The only quality signal we get: letters never reach us. Only the reason code is logged.
+    @ViewBuilder private var feedbackRow: some View {
+        if let given = letter.feedback {
+            Label(given == "up" ? LocalizedStringKey("Thanks for the feedback!") : LocalizedStringKey("Thanks. We'll use this to improve Tegami."),
+                  systemImage: "heart")
+                .font(.subheadline).foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity)
+        } else {
+            HStack(spacing: 16) {
+                Text("Was this clear?").font(.subheadline.bold())
+                Spacer()
+                Button { sendFeedback("up") } label: { Image(systemName: "hand.thumbsup").font(.title3) }
+                    .accessibilityLabel(Text("Yes, clear"))
+                Button { askReason = true } label: { Image(systemName: "hand.thumbsdown").font(.title3) }
+                    .accessibilityLabel(Text("No, not clear"))
+            }
+            .buttonStyle(.bordered)
+            .padding()
+            .background(.background.secondary, in: RoundedRectangle(cornerRadius: 14))
+            .confirmationDialog("What went wrong?", isPresented: $askReason, titleVisibility: .visible) {
+                Button("A date or amount is wrong") { sendFeedback("wrong_fact") }
+                Button("Hard to understand") { sendFeedback("unclear") }
+                Button("Too long") { sendFeedback("too_long") }
+                Button("Not what the letter is about") { sendFeedback("wrong_letter") }
+                Button("Something else") { sendFeedback("other") }
+                Button("Cancel", role: .cancel) {}
+            }
+        }
+    }
+
+    private func sendFeedback(_ value: String) {
+        letter.feedback = value == "up" ? "up" : "down_\(value)"
+        try? context.save()
+        if value == "up" {
+            Analytics.shared.log("result_action", ["action": "feedback_up"])
+            ReviewPrompt.goodMoment()
+        } else {
+            Analytics.shared.log("result_action", ["action": "feedback_down", "reason": value])
+            ReviewPrompt.negativeMoment()
         }
     }
 

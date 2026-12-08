@@ -4,7 +4,7 @@ import SwiftUI
 import UIKit
 import UserNotifications
 
-/// Language of the explanation. Independent of the app's UI language: the UI has 15 localizations,
+/// Language of the explanation. Independent of the app's UI language: the UI has 21 localizations (project.yml),
 /// explanations come in any of these, including languages iOS has no UI for (Nepali, Burmese, Sinhala…).
 struct ExplainLanguage: Identifiable, Hashable {
     let code: String
@@ -114,6 +114,7 @@ enum ReviewPrompt {
         static let explained = "review.explained"
         static let version = "review.version"
         static let date = "review.date"
+        static let negative = "review.negative"
     }
 
     static var currentVersion: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "" }
@@ -122,16 +123,22 @@ enum ReviewPrompt {
         defaults.set(defaults.integer(forKey: Key.explained) + 1, forKey: Key.explained)
     }
 
-    nonisolated static func allowed(explained: Int, promptedVersion: String?, currentVersion: String, lastPrompt: Date?, now: Date = .now) -> Bool {
+    /// "Not clear" on a result: no review request for 30 days, so we never ask right after a bad experience.
+    static func negativeMoment() { defaults.set(Date(), forKey: Key.negative) }
+
+    nonisolated static func allowed(explained: Int, promptedVersion: String?, currentVersion: String, lastPrompt: Date?,
+                                    lastNegative: Date? = nil, now: Date = .now) -> Bool {
         guard explained >= 2, promptedVersion != currentVersion else { return false }
         if let lastPrompt, now.timeIntervalSince(lastPrompt) < 60 * 86_400 { return false }
+        if let lastNegative, now.timeIntervalSince(lastNegative) < 30 * 86_400 { return false }
         return true
     }
 
     static func goodMoment() {
         guard !Screenshots.isActive,
               allowed(explained: defaults.integer(forKey: Key.explained), promptedVersion: defaults.string(forKey: Key.version),
-                      currentVersion: currentVersion, lastPrompt: defaults.object(forKey: Key.date) as? Date) else { return }
+                      currentVersion: currentVersion, lastPrompt: defaults.object(forKey: Key.date) as? Date,
+                      lastNegative: defaults.object(forKey: Key.negative) as? Date) else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
             guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
                 .first(where: { $0.activationState == .foregroundActive }) else { return }
@@ -148,7 +155,7 @@ enum Support {
     static let privacyURL = URL(string: "https://baturinigor.github.io/Tegami/privacy")!
     static let termsURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
     /// Numeric Apple ID from App Store Connect -> App Information. Fill in before release.
-    static let appStoreID = ""
+    static let appStoreID = "6842664294"
 
     static var appStoreURL: URL {
         appStoreID.isEmpty ? URL(string: "https://baturinigor.github.io/Tegami/")! : URL(string: "https://apps.apple.com/app/id\(appStoreID)")!
@@ -159,13 +166,50 @@ enum Support {
         return "\(info?["CFBundleShortVersionString"] as? String ?? "?") (\(info?["CFBundleVersion"] as? String ?? "?"))"
     }
 
+    /// What the person wants to tell us; picks the mail subject and the form prompt.
+    enum Kind: String, Identifiable {
+        case idea, problem
+        var id: String { rawValue }
+    }
+
+    static var deviceModel: String {
+        if let sim = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] { return sim }
+        var info = utsname()
+        uname(&info)
+        return withUnsafeBytes(of: &info.machine) { raw in String(decoding: raw.prefix { $0 != 0 }, as: UTF8.self) }
+    }
+
+    /// Technical details added under the message. Never letter content.
     @MainActor
-    static func mailURL() -> URL? {
+    static var deviceInfo: String {
+        [
+            "Tegami \(appVersion)",
+            "\(deviceModel), iOS \(UIDevice.current.systemVersion)",
+            "Language: \(ExplainLanguage.current.code)",
+            "Pro: \(ProStore.shared.isPro ? "yes" : "no")",
+        ].joined(separator: "\n")
+    }
+
+    static func subject(_ kind: Kind) -> String {
+        switch kind {
+        case .idea: String(localized: "Tegami: an idea")
+        case .problem: String(localized: "Tegami: something's not working")
+        }
+    }
+
+    @MainActor
+    static func mailURL(_ kind: Kind, message: String) -> URL? {
         var parts = URLComponents()
         parts.scheme = "mailto"
         parts.path = email
-        let body = "\n\n\n---\nTegami \(appVersion)\niOS \(UIDevice.current.systemVersion)\nLanguage: \(ExplainLanguage.current.code)\nPro: \(ProStore.shared.isPro ? "yes" : "no")"
-        parts.queryItems = [URLQueryItem(name: "subject", value: String(localized: "Tegami feedback")), URLQueryItem(name: "body", value: body)]
+        parts.queryItems = [
+            URLQueryItem(name: "subject", value: subject(kind)),
+            URLQueryItem(name: "body", value: message + "\n\n\n---\n" + deviceInfo),
+        ]
         return parts.url
+    }
+
+    static var writeReviewURL: URL? {
+        appStoreID.isEmpty ? nil : URL(string: "https://apps.apple.com/app/id\(appStoreID)?action=write-review")
     }
 }

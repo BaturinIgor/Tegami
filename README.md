@@ -15,7 +15,7 @@ Explanations in 23 languages (Vietnamese, Chinese, Korean, Filipino, Portuguese,
 ## Layout
 
 - `Tegami/` — iOS app (SwiftUI, SwiftData, StoreKit 2, Firebase)
-- `backend/` — Firebase project files and the `explainLetter` Cloud Function (TypeScript, Claude API)
+- `backend/worker` — the server: a Cloudflare Worker (TypeScript, Claude API, free plan)
 - `docs/` — setup checklist, App Store listing, privacy policy, growth plan, roadmap
 - `tools/` — icon renderer, Firebase config injector
 

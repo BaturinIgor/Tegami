@@ -33,18 +33,20 @@ Nobody searches for "letter explainer" on a quiet day. People install **the mome
 | Saw value | `sample_opened`, `screen_view` result_sample | `source` |
 | Started a scan | `scan_started` | `source` (camera / photos) |
 | Sent it | `scan_submitted` | `pages`, `language` |
-| Got it | `scan_completed` | `seconds`, `urgency`, `category`, `confidence`, `readable`, `has_deadline`, `has_amount` |
+| Got it | `scan_completed` | `seconds`, `urgency`, `category`, `confidence`, `readable`, `has_deadline`, `has_amount`, `engine` (claude_haiku / claude_opus / apple engine) |
 | Failed | `scan_failed` | `reason`, `seconds` |
-| Used it | `result_action` | `action` (remind, calendar, share, counter, call, map, translation, step_checked, done) |
-| Paywall | `paywall_shown`, `paywall_plan_selected`, `paywall_closed` | `source` (scan_limit, home_footer, settings), `trial_offered`, `purchased`, `seconds` |
-| Paid | `trial_started`, `purchase`, `purchase_cancelled`, `purchase_failed`, `purchase_restored` | `item_id`, `source` |
+| Used it | `result_action` | `action` (remind, calendar, share, counter, call, map, step_checked, done, open_payments / open_form / open_ignored / open_contact / open_words / open_translation) |
+| Was it clear | `result_action` | `action` feedback_up / feedback_down, `reason` (wrong_fact, unclear, too_long, wrong_letter, other) |
+| Rating | `review_prompt_shown` | — (after done / reminder / 👍, from the 2nd letter, never within 30 days of 👎) |
+| Paywall | `paywall_shown`, `paywall_plan_selected`, `paywall_closed` | `source` (scan_limit, home_footer, settings), `purchased`, `seconds` |
+| Paid | `purchase`, `purchase_cancelled`, `purchase_failed`, `purchase_restored` | `item_id`, `source` |
 | Habit | `active_day` | `open_letters`, `days_since_first_seen` |
 
-User properties: `build_type` (DevDash keeps only `appstore`), `plan` (free / trial / pro), `explain_language`, `app_language`, `first_seen_week`.
+User properties: `build_type` (DevDash keeps only `appstore`), `plan` (free / pro), `explain_language`, `app_language`, `first_seen_week`.
 
-DevDash funnel steps: `onboarding_completed → scan_submitted → scan_completed → paywall_shown → trial_started`.
+DevDash funnel steps: `onboarding_completed → scan_submitted → scan_completed → paywall_shown → purchase`. No free trial: the 3 free letters are the trial. No new event names: the GA4 property is close to its limit, new signals go into `result_action` parameters.
 
-Targets for the first month: 60% of installs see a full explanation (sample or real); 35% submit a real letter; scan success ≥ 95%; paywall → trial ≥ 15%; trial → paid ≥ 40%.
+Targets for the first month: 60% of installs see a full explanation (sample or real); 35% submit a real letter; scan success ≥ 95%; paywall → purchase ≥ 6%; 👍 share of answered "Was this clear?" ≥ 85%.
 
 ## Roadmap (DevDash format)
 
@@ -56,19 +58,24 @@ Targets for the first month: 60% of installs see a full explanation (sample or r
 - [x] Counter card in Japanese
 - [x] Deadline reminders and calendar
 - [x] Scam warning
-- [x] 3 free letters, Tegami Pro (monthly, yearly with 1-week trial), server-side checks
+- [x] 3 free letters, Tegami Pro (monthly, yearly; no trial, the free letters are the trial), server-side checks
 - [x] Firebase Analytics with build_type
 - [ ] Firebase project, Anthropic key, first deploy
 - [ ] Quality check on 15 real letters in 4 languages
-- [ ] Screenshots and listing in en, vi, zh-Hans, ko, pt-BR
+- [x] Screenshots and listing in en, vi, zh-Hans, ko, pt-BR (`tools/screenshots/shots.sh`)
 ## 1.1
-- [ ] App UI localized: vi, zh-Hans, zh-Hant, ko, pt-BR, id, th, ne, fil, es
-- [ ] Example letter in the chosen language (not only English)
-- [ ] Ask a follow-up question about a letter ("can I pay in installments?")
-- [ ] Widget: next deadline
+- [x] App UI localized: vi, zh-Hans, zh-Hant, ko, pt-BR, id, th, ne, fil, es
+- [x] Example letter in the chosen language (not only English)
+- [x] Ask a follow-up question about a letter ("can I pay in installments?"): Pro via Claude (`askLetter`), free via Apple Intelligence
+- [x] Widget: next deadline (home and lock screen)
 ## 1.2
-- [ ] Draft the reply form (書き方): what to write in each box
-- [ ] PDF and multi-letter import from Files
+- [x] Draft the reply form (書き方): what to write in each box (needs the docs/quality.md check on real forms)
+- [x] PDF and image import from Files (several files become pages of one letter; separate letters per file: later)
+- [x] Answer-first result: one card with action, amount, date and 2 sentences; the rest folded
+- [x] "Was this clear?" 👍/👎 with a reason; rating request at good moments
+- [x] Search and filters in letters
+- [x] Share to Tegami from Mail, Files, LINE (share extension)
+- [x] UI in 10 more languages
 - [ ] Family sharing of letters with a partner
 ## Later
 - [?] Pay-per-letter pack for people with 1–2 letters a year

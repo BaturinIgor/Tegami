@@ -16,7 +16,7 @@
           "familyShareable" : false,
           "groupNumber" : 1,
           "internalID" : "6750000002",
-          "introductoryOffer" : { "internalID" : "6750000012", "paymentMode" : "free", "subscriptionPeriod" : "P1W" },
+          "introductoryOffer" : null,
           "localizations" : [ { "description" : "Explain every letter, all year", "displayName" : "Pro Yearly", "locale" : "en_US" } ],
           "productID" : "com.tegami.pro.yearly",
           "recurringSubscriptionPeriod" : "P1Y",

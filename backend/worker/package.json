@@ -1,0 +1,26 @@
+{
+  "name": "tegami-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test lib/*.test.js",
+    "certs": "sh scripts/fetch_apple_certs.sh",
+    "dev": "wrangler dev",
+    "db:create": "wrangler d1 create tegami",
+    "db:migrate": "wrangler d1 migrations apply tegami --remote",
+    "deploy": "npm test && wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@peculiar/x509": "^3.1.0",
+    "jose": "^6.2.19",
+    "reflect-metadata": "^0.2.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261202.1",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.171.0"
+  }
+}

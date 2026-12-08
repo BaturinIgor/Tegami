@@ -1,0 +1,104 @@
+{
+  "amounts": [
+    {
+      "due": "2026-06-30",
+      "label": "1re échéance",
+      "yen": 18400
+    },
+    {
+      "due": "2026-08-31",
+      "label": "2e échéance",
+      "yen": 18300
+    },
+    {
+      "due": "2026-10-31",
+      "label": "3e échéance",
+      "yen": 18300
+    },
+    {
+      "due": "2027-01-31",
+      "label": "4e échéance",
+      "yen": 18300
+    }
+  ],
+  "bring_items": [
+    "Bordereau de paiement (納付書)",
+    "Espèces ou appli de paiement"
+  ],
+  "category": "resident_tax",
+  "confidence": "high",
+  "contact": {
+    "address_ja": "東京都新宿区歌舞伎町1-4-1",
+    "hours": "En semaine, 8 h 30–17 h",
+    "office": "Mairie de Shinjuku, service des impôts",
+    "office_ja": "新宿区役所 税務課",
+    "phone": "03-5273-4139"
+  },
+  "counter_phrase": {
+    "ja": "この住民税の納税通知書について、分割で払えるか相談したいです。",
+    "meaning": "J'aimerais savoir si je peux payer cet avis d'impôt de résident en plusieurs fois.",
+    "reading": "この じゅうみんぜいの のうぜいつうちしょに ついて、ぶんかつで はらえるか そうだん したいです。 (Kono juuminzei no nouzei tsuuchisho ni tsuite, bunkatsu de haraeru ka soudan shitai desu.)"
+  },
+  "deadline": {
+    "date": "2026-06-30",
+    "what": "Payer la 1re échéance"
+  },
+  "doc_type": "Avis d'impôt de résident 2026, 1re échéance",
+  "full_translation": "Avis de paiement 2026 de l'impôt de résident d'arrondissement spécial et de l'impôt de résident métropolitain\n\nVotre impôt de résident pour 2026 a été fixé comme indiqué ci-dessous, sur la base de vos revenus de 2025. Veuillez payer chaque échéance avant sa date limite avec les bordereaux joints.\n\nMontant annuel : 73 300 yens\n1re échéance : 18 400 yens, à payer avant le 30 juin 2026\n2e échéance : 18 300 yens, à payer avant le 31 août 2026\n3e échéance : 18 300 yens, à payer avant le 31 octobre 2026\n4e échéance : 18 300 yens, à payer avant le 31 janvier 2027\n\nEn cas de non-paiement avant la date limite, des pénalités de retard seront appliquées. Si vous avez du mal à payer, contactez le service des impôts.",
+  "if_ignored": "Après la date, vous recevez un rappel avec des pénalités de retard (延滞金). Un impôt de résident impayé peut poser problème lors du renouvellement de votre visa.",
+  "is_official": true,
+  "key_terms": [
+    {
+      "ja": "住民税",
+      "meaning": "Impôt de résident, payé à votre ville et à votre préfecture",
+      "reading": "じゅうみんぜい (juuminzei)"
+    },
+    {
+      "ja": "納税通知書",
+      "meaning": "Avis de paiement d'impôt",
+      "reading": "のうぜいつうちしょ (nouzei tsuuchisho)"
+    },
+    {
+      "ja": "納期限",
+      "meaning": "Date limite de paiement",
+      "reading": "のうきげん (noukigen)"
+    },
+    {
+      "ja": "第1期",
+      "meaning": "1re échéance",
+      "reading": "だいいっき (dai ikki)"
+    },
+    {
+      "ja": "延滞金",
+      "meaning": "Pénalité de retard",
+      "reading": "えんたいきん (entaikin)"
+    }
+  ],
+  "readable": true,
+  "sender": {
+    "name": "Mairie de Shinjuku, service des impôts",
+    "name_ja": "新宿区役所 税務課"
+  },
+  "steps": [
+    {
+      "detail": "Détachez le bordereau marqué 第1期 en bas de la lettre. Chaque échéance a son propre bordereau.",
+      "title": "Trouvez le bordereau de la 1re échéance"
+    },
+    {
+      "detail": "Apportez le bordereau dans n'importe quel konbini (7-Eleven, Lawson, FamilyMart) ou à la banque et payez en espèces. Vous pouvez aussi scanner le code-barres avec PayPay ou LINE Pay.",
+      "title": "Payez avant le 30 juin"
+    },
+    {
+      "detail": "Gardez le reçu tamponné. Il peut servir pour renouveler votre visa.",
+      "title": "Gardez le reçu"
+    },
+    {
+      "detail": "Payez chaque bordereau restant avant sa date, ou payez tout d'un coup avec le bordereau de l'année entière.",
+      "title": "Faites de même pour les échéances suivantes"
+    }
+  ],
+  "summary": "Voici votre avis d'impôt de résident pour cette année. Payez la 1re échéance de 18 400 yens avant le 30 juin dans un konbini, à la banque ou avec une appli de paiement. Si payer est difficile, vous pouvez demander au service des impôts de payer en plus petites parts.",
+  "title_ja": "令和8年度 特別区民税・都民税 納税通知書",
+  "uncertain": [],
+  "urgency": "pay"
+}
